@@ -20,9 +20,9 @@ if SYSTEM_MODE not in ["playback", "live"]:
 # Higher = faster but less temporal resolution
 FRAME_SKIP = int(os.getenv("FRAME_SKIP", "2"))  # Default: skip every other frame (2x speed)
 
-# Multi-scale detection: Run 2 passes (normal + low confidence for far objects)
-# Disable for 2x speed improvement
-MULTI_SCALE_DETECTION = os.getenv("MULTI_SCALE_DETECTION", "false").lower() == "true"
+# Multi-scale detection: second pass at lower confidence for small/far people.
+# Enabled by default after P0 beach eval showed high precision / weak recall on crowds.
+MULTI_SCALE_DETECTION = os.getenv("MULTI_SCALE_DETECTION", "true").lower() == "true"
 
 # ===== Detection Configuration =====
 # Detector type: "yolo" (local YOLOv8) or "roboflow" (Roboflow Inference API)
@@ -36,8 +36,10 @@ _MODEL_DEFAULT = str(_FINETUNED_WEIGHTS) if _FINETUNED_WEIGHTS.exists() else "yo
 MODEL_NAME = os.getenv("MODEL_NAME", _MODEL_DEFAULT)
 
 # Detection confidence threshold (0.0 to 1.0)
-# Higher = fewer false positives but might miss some swimmers
-CONF_THRESHOLD = float(os.getenv("CONF_THRESHOLD", "0.5"))
+# P0 stock-beach eval (2026-12): conf 0.35 → recall ~0.29–0.35 on crowds (P≈0.95).
+# 0.22 recovers more distant/partial people while multi-scale + size floor control FPs.
+# Raise toward 0.4–0.5 only if false positives become unacceptable on your camera.
+CONF_THRESHOLD = float(os.getenv("CONF_THRESHOLD", "0.22"))
 
 # IOU threshold for non-maximum suppression
 IOU_THRESHOLD = float(os.getenv("IOU_THRESHOLD", "0.5"))
@@ -51,19 +53,26 @@ ROBOFLOW_VERSION = int(os.getenv("ROBOFLOW_VERSION", "1"))
 # Filter strictness: False = lenient (only size/position), True = strict (requires water detection)
 FILTER_STRICT_MODE = os.getenv("FILTER_STRICT_MODE", "false").lower() == "true"
 
-# Size filter: minimum and maximum bounding box size as ratio of frame
-MIN_SIZE_RATIO = float(os.getenv("MIN_SIZE_RATIO", "0.005"))  # 0.5% of frame
+# Size filter: minimum and maximum bounding box size as ratio of frame.
+# P0 crowded aerial/vertical beach clips: 0.0015 dropped ~70–98% of people boxes
+# (heads/torsos << 0.15% of frame). 0.00035 ≈ 0.035% keeps ~25–40px subjects
+# on 1080p while still rejecting 1–2px noise.
+MIN_SIZE_RATIO = float(os.getenv("MIN_SIZE_RATIO", "0.00035"))
 MAX_SIZE_RATIO = float(os.getenv("MAX_SIZE_RATIO", "0.6"))    # 60% of frame
 
-# Position filter: water zone ratio (fraction of frame height from bottom)
-WATER_ZONE_RATIO = float(os.getenv("WATER_ZONE_RATIO", "0.8"))  # 80% from bottom
+# Position filter: fraction of frame height from the bottom treated as valid.
+# 0.95 keeps upper-beach / elevated-camera people that 0.8 incorrectly killed.
+WATER_ZONE_RATIO = float(os.getenv("WATER_ZONE_RATIO", "0.95"))
 
 # ===== Tracking Configuration =====
-# Maximum time (seconds) without detection before removing a track
-MAX_STALENESS = float(os.getenv("MAX_STALENESS", "1.0"))
+# Keep tracks alive longer when detections flicker (common with low recall).
+MAX_STALENESS = float(os.getenv("MAX_STALENESS", "1.5"))
 
-# IOU threshold for track-to-detection association
-TRACKER_IOU_THRESHOLD = float(os.getenv("TRACKER_IOU_THRESHOLD", "0.2"))
+# IOU threshold for track-to-detection association (Norfair distance_threshold)
+TRACKER_IOU_THRESHOLD = float(os.getenv("TRACKER_IOU_THRESHOLD", "0.25"))
+
+# Tracker backend: "norfair" (default, Python 3.9+) or "botsort" | "bytetrack" | "ocsort" (requires Python 3.10+ & `trackers`)
+TRACKER_BACKEND = os.getenv("TRACKER_BACKEND", "norfair").strip().lower()
 
 # ===== Video Input Configuration =====
 # Default video source (can be overridden via command line argument)

@@ -1,13 +1,18 @@
-# Beach Safety AI Pipeline
-# Install: python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt
+# Beach Safety AI Pipeline (production baseline)
+# Install: cd ai && python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt
+# See docs/eval/environment-setup.md for the verified local environment.
 
-# Detection (YOLOv8 + pose)
-ultralytics>=8.0.0
+# Detection (YOLOv8 + pose) — pin ranges only; do not upgrade casually
+ultralytics>=8.0.0,<9.0.0
 torch>=2.0.0
 # Use GUI-enabled OpenCV so `SHOW_WINDOW=true` can open cv2.imshow windows on desktop.
 # If you are running on a headless server/container, you can swap this for:
 # opencv-python-headless>=4.8.0
 opencv-python>=4.8.0
+
+# Tracking (Norfair IoU tracker — production baseline; not ByteTrack)
+# Declared here so `ai/venv` installs match what ai/tracker.py imports.
+norfair==2.2.0
 
 # Pipeline
 numpy>=1.24.0
