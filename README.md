@@ -1,17 +1,21 @@
-# 🏖️ Beach Safety Monitor - AI Swimmer Detection System
+# Beach Assistant — AI Swimmer Safety Research Prototype
 
-A comprehensive AI-powered beach safety monitoring system that detects, tracks, and analyzes swimmers in real-time with intelligent risk assessment and water condition analysis.
+Decision-support computer vision for beach/pool video: detect, track, score risk, and surface alerts for a human operator.
 
-## 🌟 Features
+**Not** a proven autonomous drowning-rescue or certified real-world beach safety system. Keep a lifeguard / operator in the loop.
 
-### Core Capabilities
-- **Real-time Swimmer Detection**: YOLOv8-based person detection with high accuracy
-- **Multi-Object Tracking**: ByteTrack algorithm for persistent track IDs
-- **Intelligent Scene Analysis**: Automatic shore/beach line detection and horizon recognition
-- **Water Zone Mapping**: Safe/Caution/Danger zones based on actual shore position
-- **Behavior Analysis**: Motion tracking, trajectory analysis, and pattern detection
-- **Risk Assessment**: Multi-factor risk scoring (0-100) with automatic alert generation
-- **Water Conditions**: Visibility, wave activity, and calm score analysis
+Software architecture: [`docs/architecture/`](docs/architecture/README.md).  
+Evaluation lab (Intelligence Upgrade 1.0): [`docs/eval/`](docs/eval/) · [Upgrade report](docs/eval/intelligence-upgrade-1.0-report.md).
+
+## Features
+
+### Core capabilities (implemented)
+- **Swimmer detection**: Ultralytics YOLOv8; fine-tuned `best.pt` when present (production baseline)
+- **Multi-object tracking**: **Norfair IoU** via `PersonTracker` (not ByteTrack — ByteTrack is a future experiment only)
+- **Scene analysis**: Shore/horizon heuristics and Safe/Caution/Danger zones
+- **Behavior + risk heuristics**: Motion/trajectory cues and 0–100 risk scoring with alert hysteresis
+- **Water condition proxies**: Visibility / wave / calm-style signals where enabled
+- **Web dashboard**: React + WebSocket frame delivery for operator review
 
 ### Advanced Features
 - **Multi-Scale Detection**: Detects swimmers both near and far (background)
@@ -47,7 +51,7 @@ Beach Assistant/
 ├── ai/                      # AI Pipeline
 │   ├── main.py             # Main processing pipeline
 │   ├── detector.py          # YOLOv8 detection (supports Roboflow)
-│   ├── tracker.py           # ByteTrack multi-object tracking
+│   ├── tracker.py           # Norfair IoU multi-object tracking (production)
 │   ├── filter.py            # Detection filtering (size, position, water)
 │   ├── water_analyzer.py    # Water detection & zone mapping
 │   ├── behavior_analyzer.py # Motion & trajectory analysis
@@ -72,9 +76,13 @@ Beach Assistant/
 │   │   └── store/         # Zustand state management
 │   └── package.json
 │
-└── tests/
-    └── data/               # Test videos
+├── tests/
+│   ├── eval/               # Evaluation lab (detection / tracking / risk)
+│   ├── scripts/            # Legacy smoke scripts
+│   └── data/               # Test videos
+└── docs/eval/              # Eval methodology, baseline, Upgrade 1.0 report
 ```
+
 
 ## 🚀 Quick Start
 

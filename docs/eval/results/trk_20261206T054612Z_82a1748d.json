@@ -1,0 +1,45 @@
+{
+  "run_id": "trk_20261206T054612Z_82a1748d",
+  "timestamp_utc": "2026-12-06T05:46:12Z",
+  "dataset_id": "real_beach_crowd_sunny_waves_v1",
+  "dataset_version": "v1-stock-curated",
+  "source_type": "real_annotated",
+  "model": {
+    "identifier": "crowd_sunny_waves_v1_old",
+    "weights_path": "",
+    "pretrained_note": "v1_old"
+  },
+  "tracker": {
+    "name": "norfair_iou",
+    "max_staleness": 1.0,
+    "iou_threshold": 0.2
+  },
+  "thresholds": {
+    "iou_match": 0.5
+  },
+  "software": {
+    "python": "3.13.5",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "ultralytics": "not_installed",
+    "torch": "not_installed",
+    "norfair": "not_installed",
+    "opencv": "not_installed",
+    "numpy": "not_installed"
+  },
+  "results": {
+    "tracking": {
+      "metric_family": "beach_assistant_simplified_tracking_v1",
+      "disclaimer": "Not official MOTA/IDF1. Simplified continuity / ID-switch / fragmentation metrics for research comparison only.",
+      "iou_threshold": 0.5,
+      "id_switches": 6,
+      "track_fragmentation_events": 0,
+      "continuity_ratio": 0.35384615384615387,
+      "missed_associations": 84,
+      "false_track_observations": 31,
+      "matched_pairs": 46,
+      "num_frames": 8,
+      "num_gt_tracks": 91
+    }
+  },
+  "disclaimer": "Beach Assistant research evaluation. Not a certified autonomous drowning-rescue validation."
+}

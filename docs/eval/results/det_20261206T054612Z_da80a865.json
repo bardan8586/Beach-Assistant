@@ -1,0 +1,50 @@
+{
+  "run_id": "det_20261206T054612Z_da80a865",
+  "timestamp_utc": "2026-12-06T05:46:12Z",
+  "dataset_id": "real_beach_children_ocean_swim_v1",
+  "dataset_version": "v1-stock-curated",
+  "source_type": "real_annotated",
+  "model": {
+    "identifier": "children_ocean_swim_v1_old",
+    "weights_path": "",
+    "pretrained_note": "v1_old",
+    "weights_bytes": null
+  },
+  "tracker": {
+    "name": "n/a_detection_only"
+  },
+  "thresholds": {
+    "confidence": 0.0,
+    "iou_match": 0.5
+  },
+  "software": {
+    "python": "3.13.5",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "ultralytics": "not_installed",
+    "torch": "not_installed",
+    "norfair": "not_installed",
+    "opencv": "not_installed",
+    "numpy": "not_installed"
+  },
+  "results": {
+    "detection": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 8,
+      "precision": 1.0,
+      "recall": 0.5555555555555556,
+      "f1": 0.7142857142857143,
+      "iou_threshold": 0.5,
+      "num_frames": 8
+    },
+    "mAP": {
+      "mAP": 0.5454545454545454,
+      "AP_per_class": {
+        "person": 0.5454545454545454
+      },
+      "iou_threshold": 0.5,
+      "num_classes": 1
+    }
+  },
+  "disclaimer": "Beach Assistant research evaluation. Not a certified autonomous drowning-rescue validation."
+}

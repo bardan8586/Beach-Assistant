@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "beach-assistant-annotations-v1",
+  "title": "Beach Assistant Frame Annotations",
+  "description": "Ground-truth schema for detection, tracking, and risk evaluation. Distinguishes simulated vs real footage via dataset.meta.source_type.",
+  "type": "object",
+  "required": ["dataset_id", "source_type", "frames"],
+  "properties": {
+    "dataset_id": { "type": "string" },
+    "source_type": {
+      "type": "string",
+      "enum": ["simulated", "real_annotated", "mixed_unknown"],
+      "description": "simulated = synthetic/generated; real_annotated = human-labelled real beach footage"
+    },
+    "video_path": { "type": "string" },
+    "fps": { "type": "number" },
+    "notes": { "type": "string" },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["frame_index", "objects"],
+        "properties": {
+          "frame_index": { "type": "integer", "minimum": 0 },
+          "timestamp_ms": { "type": "number" },
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["bbox", "class_name"],
+              "properties": {
+                "bbox": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": { "type": "number" },
+                  "description": "[x1, y1, x2, y2] absolute pixels"
+                },
+                "class_name": { "type": "string" },
+                "track_id": {
+                  "type": ["integer", "null"],
+                  "description": "Ground-truth identity — must stay consistent across frames for the same person"
+                },
+                "visibility": {
+                  "type": ["string", "null"],
+                  "enum": [null, "clear", "partial", "difficult"],
+                  "description": "clear | partially occluded | difficult to see"
+                },
+                "in_water": {
+                  "type": ["boolean", "null"],
+                  "description": "true if person is in water; false if on land/shore; null if unknown"
+                },
+                "risk_label": {
+                  "type": ["string", "null"],
+                  "enum": [null, "safe", "watch", "alert", "emergency"],
+                  "description": "Only when supported by visible evidence — never invent distress"
+                }
+              }
+            }
+          },
+          "risk_events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label"],
+              "properties": {
+                "label": { "type": "string" },
+                "track_id": { "type": ["integer", "null"] },
+                "severity_ms": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,454 @@
+{
+  "0": [
+    {
+      "bbox": [
+        1106,
+        405,
+        1145,
+        449
+      ],
+      "confidence": 0.3589135408401489,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        761,
+        369,
+        821,
+        401
+      ],
+      "confidence": 0.33635711669921875,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        750,
+        375,
+        842,
+        423
+      ],
+      "confidence": 0.33456701040267944,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        742,
+        462,
+        774,
+        496
+      ],
+      "confidence": 0.2613590359687805,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        505,
+        515,
+        553,
+        583
+      ],
+      "confidence": 0.2525593042373657,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        454,
+        440,
+        530,
+        474
+      ],
+      "confidence": 0.19652703404426575,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        443,
+        436,
+        578,
+        480
+      ],
+      "confidence": 0.19328506290912628,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        291,
+        452,
+        376,
+        495
+      ],
+      "confidence": 0.16882304847240448,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        416,
+        358,
+        471,
+        391
+      ],
+      "confidence": 0.15790300071239471,
+      "class_name": "swimming"
+    }
+  ],
+  "24": [
+    {
+      "bbox": [
+        763,
+        368,
+        839,
+        403
+      ],
+      "confidence": 0.38801321387290955,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        753,
+        371,
+        852,
+        420
+      ],
+      "confidence": 0.34106066823005676,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        1103,
+        405,
+        1139,
+        450
+      ],
+      "confidence": 0.32824718952178955,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        738,
+        461,
+        773,
+        494
+      ],
+      "confidence": 0.23779921233654022,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        747,
+        397,
+        805,
+        425
+      ],
+      "confidence": 0.20633038878440857,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        493,
+        515,
+        540,
+        585
+      ],
+      "confidence": 0.20379768311977386,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1194,
+        339,
+        1218,
+        369
+      ],
+      "confidence": 0.16777920722961426,
+      "class_name": "swimming"
+    }
+  ],
+  "48": [
+    {
+      "bbox": [
+        1103,
+        404,
+        1130,
+        450
+      ],
+      "confidence": 0.2972033619880676,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        735,
+        457,
+        776,
+        491
+      ],
+      "confidence": 0.28993234038352966,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        767,
+        368,
+        862,
+        401
+      ],
+      "confidence": 0.2718143165111542,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        747,
+        374,
+        869,
+        423
+      ],
+      "confidence": 0.23864471912384033,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        1101,
+        404,
+        1133,
+        460
+      ],
+      "confidence": 0.17905257642269135,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        741,
+        392,
+        851,
+        427
+      ],
+      "confidence": 0.1625787913799286,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        450,
+        511,
+        491,
+        588
+      ],
+      "confidence": 0.15621134638786316,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        745,
+        399,
+        810,
+        426
+      ],
+      "confidence": 0.15582586824893951,
+      "class_name": "swimming"
+    }
+  ],
+  "72": [
+    {
+      "bbox": [
+        407,
+        516,
+        446,
+        607
+      ],
+      "confidence": 0.8100665807723999,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1097,
+        404,
+        1131,
+        449
+      ],
+      "confidence": 0.26137858629226685,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        747,
+        374,
+        882,
+        424
+      ],
+      "confidence": 0.2402740716934204,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        806,
+        369,
+        879,
+        401
+      ],
+      "confidence": 0.18389751017093658,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        735,
+        454,
+        777,
+        493
+      ],
+      "confidence": 0.17449960112571716,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        310,
+        364,
+        355,
+        396
+      ],
+      "confidence": 0.16360007226467133,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        406,
+        355,
+        449,
+        379
+      ],
+      "confidence": 0.1594667285680771,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        745,
+        400,
+        799,
+        426
+      ],
+      "confidence": 0.15603937208652496,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        740,
+        396,
+        856,
+        426
+      ],
+      "confidence": 0.15477988123893738,
+      "class_name": "swimming"
+    }
+  ],
+  "120": [
+    {
+      "bbox": [
+        727,
+        440,
+        784,
+        480
+      ],
+      "confidence": 0.5983445644378662,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        1100,
+        401,
+        1138,
+        449
+      ],
+      "confidence": 0.4551611840724945,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        202,
+        440,
+        254,
+        475
+      ],
+      "confidence": 0.2227552980184555,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        356,
+        354,
+        405,
+        380
+      ],
+      "confidence": 0.1959318220615387,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        195,
+        439,
+        302,
+        476
+      ],
+      "confidence": 0.18257853388786316,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        834,
+        368,
+        909,
+        402
+      ],
+      "confidence": 0.17007160186767578,
+      "class_name": "swimming"
+    }
+  ],
+  "239": [
+    {
+      "bbox": [
+        376,
+        510,
+        417,
+        616
+      ],
+      "confidence": 0.9285410642623901,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        727,
+        433,
+        769,
+        483
+      ],
+      "confidence": 0.312879353761673,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        1098,
+        482,
+        1130,
+        525
+      ],
+      "confidence": 0.2717268168926239,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        930,
+        377,
+        976,
+        414
+      ],
+      "confidence": 0.20078642666339874,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        1201,
+        350,
+        1220,
+        382
+      ],
+      "confidence": 0.17915421724319458,
+      "class_name": "out of water"
+    }
+  ]
+}

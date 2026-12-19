@@ -49,7 +49,7 @@ Beach Assistant is a **real-world computer vision application** for lifeguard de
 |-----------|--------|-------------|
 | **YOLOv8 object detection** | ✅ Done | Person detection via Ultralytics YOLOv8. Default: fine-tuned `best.pt` (Roboflow drowning dataset) when present; else `yolov8s.pt`. Supports custom 7-class model (Drowning/Swimming/Out of Water/person). |
 | **YOLOv8-Pose** | ✅ Done | Pose estimation for drowning-related behaviour (`yolov8n-pose.pt`) |
-| **Multi-object tracking** | ✅ Done | ByteTrack-style tracking via Norfair; persistent track IDs |
+| **Multi-object tracking** | ✅ Done | Norfair IoU `PersonTracker` (not ByteTrack); persistent track IDs |
 | **Scene analysis** | ✅ Done | Shore line and horizon detection (`scene_analyzer.py`); water zones |
 | **Water zone mapping** | ✅ Done | Safe/Caution/Danger zones from shore line (`water_analyzer.py`) |
 | **Behaviour analysis** | ✅ Done | Motion, trajectory, velocity (`behavior_analyzer.py`); patterns (stationary, erratic, rapid) |

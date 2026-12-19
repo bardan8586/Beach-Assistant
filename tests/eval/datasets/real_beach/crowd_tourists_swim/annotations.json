@@ -1,0 +1,1922 @@
+{
+  "dataset_id": "real_beach_crowd_tourists_swim_v1",
+  "dataset_version": "v1-stock-curated",
+  "source_type": "real_annotated",
+  "video_path": "tests/data/real_beach/crowd_tourists_swim.mp4",
+  "fps": 60.0,
+  "width": 1080,
+  "height": 1920,
+  "notes": "Stock free footage; proposal-aided GT (not CVAT-grade). See LICENSES.md. No safety events.",
+  "frames": [
+    {
+      "frame_index": 0,
+      "timestamp_ms": 0.0,
+      "image": "frames/frame_000000.jpg",
+      "objects": [
+        {
+          "bbox": [
+            364,
+            1312,
+            412,
+            1435
+          ],
+          "class_name": "person",
+          "track_id": 1,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            338,
+            1321,
+            374,
+            1420
+          ],
+          "class_name": "person",
+          "track_id": 2,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            1045,
+            1226,
+            1078,
+            1313
+          ],
+          "class_name": "person",
+          "track_id": 3,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            815,
+            1354,
+            842,
+            1423
+          ],
+          "class_name": "person",
+          "track_id": 4,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            135,
+            1332,
+            158,
+            1408
+          ],
+          "class_name": "person",
+          "track_id": 5,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            745,
+            1201,
+            771,
+            1260
+          ],
+          "class_name": "person",
+          "track_id": 6,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            866,
+            1282,
+            894,
+            1336
+          ],
+          "class_name": "person",
+          "track_id": 7,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            680,
+            1283,
+            708,
+            1335
+          ],
+          "class_name": "person",
+          "track_id": 8,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            6,
+            1307,
+            29,
+            1364
+          ],
+          "class_name": "person",
+          "track_id": 9,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            799,
+            1237,
+            824,
+            1283
+          ],
+          "class_name": "person",
+          "track_id": 10,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            382,
+            1237,
+            397,
+            1282
+          ],
+          "class_name": "person",
+          "track_id": 11,
+          "visibility": "difficult",
+          "in_water": true,
+          "risk_label": null
+        }
+      ],
+      "risk_events": []
+    },
+    {
+      "frame_index": 120,
+      "timestamp_ms": 2000.0,
+      "image": "frames/frame_000120.jpg",
+      "objects": [
+        {
+          "bbox": [
+            298,
+            1258,
+            362,
+            1398
+          ],
+          "class_name": "person",
+          "track_id": 2,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            349,
+            1311,
+            399,
+            1439
+          ],
+          "class_name": "person",
+          "track_id": 1,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            306,
+            1311,
+            347,
+            1420
+          ],
+          "class_name": "person",
+          "track_id": 12,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            291,
+            1256,
+            331,
+            1350
+          ],
+          "class_name": "person",
+          "track_id": 13,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            191,
+            1287,
+            228,
+            1368
+          ],
+          "class_name": "person",
+          "track_id": 14,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            747,
+            1228,
+            801,
+            1274
+          ],
+          "class_name": "person",
+          "track_id": 6,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            1042,
+            1239,
+            1075,
+            1309
+          ],
+          "class_name": "person",
+          "track_id": 3,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            285,
+            1271,
+            314,
+            1349
+          ],
+          "class_name": "person",
+          "track_id": 15,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            968,
+            1286,
+            998,
+            1353
+          ],
+          "class_name": "person",
+          "track_id": 16,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            828,
+            1367,
+            854,
+            1441
+          ],
+          "class_name": "person",
+          "track_id": 4,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            311,
+            1354,
+            338,
+            1420
+          ],
+          "class_name": "person",
+          "track_id": 17,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            611,
+            1280,
+            638,
+            1344
+          ],
+          "class_name": "person",
+          "track_id": 18,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            275,
+            1231,
+            305,
+            1287
+          ],
+          "class_name": "person",
+          "track_id": 19,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            722,
+            1285,
+            752,
+            1340
+          ],
+          "class_name": "person",
+          "track_id": 20,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            118,
+            1344,
+            137,
+            1410
+          ],
+          "class_name": "person",
+          "track_id": 21,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            868,
+            1311,
+            893,
+            1353
+          ],
+          "class_name": "person",
+          "track_id": 7,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        }
+      ],
+      "risk_events": []
+    },
+    {
+      "frame_index": 240,
+      "timestamp_ms": 4000.0,
+      "image": "frames/frame_000240.jpg",
+      "objects": [
+        {
+          "bbox": [
+            947,
+            1389,
+            992,
+            1502
+          ],
+          "class_name": "person",
+          "track_id": 22,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            312,
+            1350,
+            360,
+            1451
+          ],
+          "class_name": "person",
+          "track_id": 12,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            161,
+            1302,
+            204,
+            1413
+          ],
+          "class_name": "person",
+          "track_id": 14,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            340,
+            1338,
+            378,
+            1438
+          ],
+          "class_name": "person",
+          "track_id": 1,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            345,
+            1303,
+            380,
+            1403
+          ],
+          "class_name": "person",
+          "track_id": 2,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            688,
+            1281,
+            722,
+            1368
+          ],
+          "class_name": "person",
+          "track_id": 8,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            753,
+            1388,
+            781,
+            1491
+          ],
+          "class_name": "person",
+          "track_id": 23,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            1047,
+            1274,
+            1079,
+            1362
+          ],
+          "class_name": "person",
+          "track_id": 3,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            0,
+            1315,
+            35,
+            1392
+          ],
+          "class_name": "person",
+          "track_id": 9,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            699,
+            1293,
+            733,
+            1370
+          ],
+          "class_name": "person",
+          "track_id": 20,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            139,
+            1344,
+            170,
+            1419
+          ],
+          "class_name": "person",
+          "track_id": 5,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            770,
+            1254,
+            810,
+            1306
+          ],
+          "class_name": "person",
+          "track_id": 6,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            611,
+            1301,
+            639,
+            1375
+          ],
+          "class_name": "person",
+          "track_id": 18,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            205,
+            1229,
+            229,
+            1291
+          ],
+          "class_name": "person",
+          "track_id": 24,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            355,
+            1303,
+            379,
+            1363
+          ],
+          "class_name": "person",
+          "track_id": 25,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            541,
+            1232,
+            565,
+            1290
+          ],
+          "class_name": "person",
+          "track_id": 26,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            299,
+            1259,
+            325,
+            1311
+          ],
+          "class_name": "person",
+          "track_id": 13,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            795,
+            1257,
+            819,
+            1303
+          ],
+          "class_name": "person",
+          "track_id": 10,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            855,
+            1305,
+            874,
+            1352
+          ],
+          "class_name": "person",
+          "track_id": 7,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            477,
+            1298,
+            492,
+            1347
+          ],
+          "class_name": "person",
+          "track_id": 27,
+          "visibility": "difficult",
+          "in_water": true,
+          "risk_label": null
+        }
+      ],
+      "risk_events": []
+    },
+    {
+      "frame_index": 360,
+      "timestamp_ms": 6000.0,
+      "image": "frames/frame_000360.jpg",
+      "objects": [
+        {
+          "bbox": [
+            214,
+            1365,
+            266,
+            1480
+          ],
+          "class_name": "person",
+          "track_id": 28,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            326,
+            1349,
+            373,
+            1475
+          ],
+          "class_name": "person",
+          "track_id": 12,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            807,
+            1379,
+            857,
+            1493
+          ],
+          "class_name": "person",
+          "track_id": 4,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            159,
+            1290,
+            198,
+            1423
+          ],
+          "class_name": "person",
+          "track_id": 14,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            241,
+            1391,
+            277,
+            1487
+          ],
+          "class_name": "person",
+          "track_id": 29,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            743,
+            1375,
+            770,
+            1492
+          ],
+          "class_name": "person",
+          "track_id": 23,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            334,
+            1350,
+            366,
+            1431
+          ],
+          "class_name": "person",
+          "track_id": 1,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            64,
+            1295,
+            95,
+            1377
+          ],
+          "class_name": "person",
+          "track_id": 30,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            383,
+            1295,
+            419,
+            1365
+          ],
+          "class_name": "person",
+          "track_id": 31,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            166,
+            1289,
+            195,
+            1367
+          ],
+          "class_name": "person",
+          "track_id": 32,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            861,
+            1299,
+            888,
+            1366
+          ],
+          "class_name": "person",
+          "track_id": 7,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            608,
+            1299,
+            635,
+            1361
+          ],
+          "class_name": "person",
+          "track_id": 18,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            314,
+            1255,
+            347,
+            1304
+          ],
+          "class_name": "person",
+          "track_id": 13,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            246,
+            1241,
+            276,
+            1290
+          ],
+          "class_name": "person",
+          "track_id": 33,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            655,
+            1298,
+            679,
+            1353
+          ],
+          "class_name": "person",
+          "track_id": 34,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            212,
+            1239,
+            231,
+            1292
+          ],
+          "class_name": "person",
+          "track_id": 24,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            307,
+            1259,
+            326,
+            1305
+          ],
+          "class_name": "person",
+          "track_id": 35,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            0,
+            1331,
+            13,
+            1385
+          ],
+          "class_name": "person",
+          "track_id": 9,
+          "visibility": "difficult",
+          "in_water": true,
+          "risk_label": null
+        }
+      ],
+      "risk_events": []
+    },
+    {
+      "frame_index": 420,
+      "timestamp_ms": 7000.0,
+      "image": "frames/frame_000420.jpg",
+      "objects": [
+        {
+          "bbox": [
+            265,
+            1340,
+            348,
+            1490
+          ],
+          "class_name": "person",
+          "track_id": 12,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            257,
+            1330,
+            302,
+            1483
+          ],
+          "class_name": "person",
+          "track_id": 29,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            718,
+            1360,
+            772,
+            1480
+          ],
+          "class_name": "person",
+          "track_id": 23,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            157,
+            1285,
+            197,
+            1408
+          ],
+          "class_name": "person",
+          "track_id": 14,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            100,
+            1291,
+            129,
+            1402
+          ],
+          "class_name": "person",
+          "track_id": 21,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            323,
+            1343,
+            357,
+            1429
+          ],
+          "class_name": "person",
+          "track_id": 1,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            664,
+            1284,
+            698,
+            1339
+          ],
+          "class_name": "person",
+          "track_id": 34,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            392,
+            1290,
+            419,
+            1351
+          ],
+          "class_name": "person",
+          "track_id": 31,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            307,
+            1250,
+            329,
+            1299
+          ],
+          "class_name": "person",
+          "track_id": 35,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            211,
+            1231,
+            231,
+            1284
+          ],
+          "class_name": "person",
+          "track_id": 24,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            249,
+            1234,
+            265,
+            1289
+          ],
+          "class_name": "person",
+          "track_id": 33,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            59,
+            1288,
+            78,
+            1329
+          ],
+          "class_name": "person",
+          "track_id": 30,
+          "visibility": "difficult",
+          "in_water": true,
+          "risk_label": null
+        }
+      ],
+      "risk_events": []
+    },
+    {
+      "frame_index": 540,
+      "timestamp_ms": 9000.0,
+      "image": "frames/frame_000540.jpg",
+      "objects": [
+        {
+          "bbox": [
+            122,
+            1270,
+            194,
+            1459
+          ],
+          "class_name": "person",
+          "track_id": 14,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            317,
+            1339,
+            374,
+            1480
+          ],
+          "class_name": "person",
+          "track_id": 1,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            150,
+            1301,
+            200,
+            1448
+          ],
+          "class_name": "person",
+          "track_id": 32,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            560,
+            1366,
+            609,
+            1492
+          ],
+          "class_name": "person",
+          "track_id": 36,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            136,
+            1274,
+            189,
+            1385
+          ],
+          "class_name": "person",
+          "track_id": 5,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            334,
+            1335,
+            386,
+            1441
+          ],
+          "class_name": "person",
+          "track_id": 2,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            116,
+            1274,
+            174,
+            1364
+          ],
+          "class_name": "person",
+          "track_id": 21,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            298,
+            1349,
+            340,
+            1471
+          ],
+          "class_name": "person",
+          "track_id": 12,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            270,
+            1342,
+            301,
+            1422
+          ],
+          "class_name": "person",
+          "track_id": 29,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            164,
+            1305,
+            194,
+            1386
+          ],
+          "class_name": "person",
+          "track_id": 37,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            689,
+            1359,
+            716,
+            1446
+          ],
+          "class_name": "person",
+          "track_id": 38,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            291,
+            1227,
+            325,
+            1294
+          ],
+          "class_name": "person",
+          "track_id": 35,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            433,
+            1284,
+            464,
+            1354
+          ],
+          "class_name": "person",
+          "track_id": 39,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            576,
+            1207,
+            622,
+            1253
+          ],
+          "class_name": "person",
+          "track_id": 40,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            600,
+            1181,
+            631,
+            1247
+          ],
+          "class_name": "person",
+          "track_id": 41,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            838,
+            1251,
+            863,
+            1331
+          ],
+          "class_name": "person",
+          "track_id": 42,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            203,
+            1235,
+            236,
+            1284
+          ],
+          "class_name": "person",
+          "track_id": 24,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            545,
+            1322,
+            569,
+            1388
+          ],
+          "class_name": "person",
+          "track_id": 43,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            320,
+            1239,
+            343,
+            1292
+          ],
+          "class_name": "person",
+          "track_id": 13,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            526,
+            1232,
+            544,
+            1283
+          ],
+          "class_name": "person",
+          "track_id": 44,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        }
+      ],
+      "risk_events": []
+    },
+    {
+      "frame_index": 660,
+      "timestamp_ms": 11000.0,
+      "image": "frames/frame_000660.jpg",
+      "objects": [
+        {
+          "bbox": [
+            644,
+            1315,
+            688,
+            1431
+          ],
+          "class_name": "person",
+          "track_id": 45,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            389,
+            1334,
+            432,
+            1442
+          ],
+          "class_name": "person",
+          "track_id": 46,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            524,
+            1253,
+            575,
+            1330
+          ],
+          "class_name": "person",
+          "track_id": 26,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            128,
+            1272,
+            170,
+            1362
+          ],
+          "class_name": "person",
+          "track_id": 21,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            379,
+            1332,
+            414,
+            1434
+          ],
+          "class_name": "person",
+          "track_id": 47,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            626,
+            1348,
+            661,
+            1440
+          ],
+          "class_name": "person",
+          "track_id": 48,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            508,
+            1273,
+            543,
+            1364
+          ],
+          "class_name": "person",
+          "track_id": 49,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            956,
+            1285,
+            999,
+            1356
+          ],
+          "class_name": "person",
+          "track_id": 16,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            116,
+            1261,
+            143,
+            1354
+          ],
+          "class_name": "person",
+          "track_id": 14,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            853,
+            1275,
+            891,
+            1339
+          ],
+          "class_name": "person",
+          "track_id": 7,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            156,
+            1287,
+            185,
+            1370
+          ],
+          "class_name": "person",
+          "track_id": 5,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            558,
+            1259,
+            596,
+            1319
+          ],
+          "class_name": "person",
+          "track_id": 50,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            257,
+            1341,
+            286,
+            1419
+          ],
+          "class_name": "person",
+          "track_id": 29,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            793,
+            1221,
+            834,
+            1275
+          ],
+          "class_name": "person",
+          "track_id": 10,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            1048,
+            1254,
+            1076,
+            1328
+          ],
+          "class_name": "person",
+          "track_id": 3,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            662,
+            1308,
+            691,
+            1379
+          ],
+          "class_name": "person",
+          "track_id": 34,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            674,
+            1203,
+            700,
+            1272
+          ],
+          "class_name": "person",
+          "track_id": 51,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            580,
+            1263,
+            612,
+            1311
+          ],
+          "class_name": "person",
+          "track_id": 52,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            963,
+            1281,
+            989,
+            1334
+          ],
+          "class_name": "person",
+          "track_id": 53,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            1030,
+            1246,
+            1055,
+            1301
+          ],
+          "class_name": "person",
+          "track_id": 54,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            850,
+            1283,
+            874,
+            1338
+          ],
+          "class_name": "person",
+          "track_id": 42,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            758,
+            1236,
+            784,
+            1282
+          ],
+          "class_name": "person",
+          "track_id": 6,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            916,
+            1236,
+            937,
+            1292
+          ],
+          "class_name": "person",
+          "track_id": 55,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            425,
+            1197,
+            447,
+            1250
+          ],
+          "class_name": "person",
+          "track_id": 56,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            874,
+            1230,
+            892,
+            1285
+          ],
+          "class_name": "person",
+          "track_id": 57,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            729,
+            1240,
+            748,
+            1286
+          ],
+          "class_name": "person",
+          "track_id": 58,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            1063,
+            1283,
+            1080,
+            1328
+          ],
+          "class_name": "person",
+          "track_id": 59,
+          "visibility": "difficult",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            406,
+            1266,
+            419,
+            1304
+          ],
+          "class_name": "person",
+          "track_id": 60,
+          "visibility": "difficult",
+          "in_water": true,
+          "risk_label": null
+        }
+      ],
+      "risk_events": []
+    },
+    {
+      "frame_index": 721,
+      "timestamp_ms": 12016.7,
+      "image": "frames/frame_000721.jpg",
+      "objects": [
+        {
+          "bbox": [
+            296,
+            1330,
+            356,
+            1473
+          ],
+          "class_name": "person",
+          "track_id": 12,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            112,
+            1259,
+            174,
+            1378
+          ],
+          "class_name": "person",
+          "track_id": 21,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            512,
+            1264,
+            561,
+            1369
+          ],
+          "class_name": "person",
+          "track_id": 49,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            100,
+            1266,
+            138,
+            1378
+          ],
+          "class_name": "person",
+          "track_id": 14,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            480,
+            1236,
+            525,
+            1325
+          ],
+          "class_name": "person",
+          "track_id": 61,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            370,
+            1318,
+            408,
+            1423
+          ],
+          "class_name": "person",
+          "track_id": 47,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            138,
+            1290,
+            173,
+            1386
+          ],
+          "class_name": "person",
+          "track_id": 5,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            568,
+            1336,
+            602,
+            1423
+          ],
+          "class_name": "person",
+          "track_id": 36,
+          "visibility": "clear",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            697,
+            1303,
+            731,
+            1371
+          ],
+          "class_name": "person",
+          "track_id": 20,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            571,
+            1186,
+            603,
+            1255
+          ],
+          "class_name": "person",
+          "track_id": 40,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            520,
+            1284,
+            543,
+            1374
+          ],
+          "class_name": "person",
+          "track_id": 26,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            488,
+            1204,
+            514,
+            1269
+          ],
+          "class_name": "person",
+          "track_id": 62,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            745,
+            1229,
+            770,
+            1282
+          ],
+          "class_name": "person",
+          "track_id": 6,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            161,
+            1267,
+            180,
+            1334
+          ],
+          "class_name": "person",
+          "track_id": 37,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            862,
+            1281,
+            880,
+            1340
+          ],
+          "class_name": "person",
+          "track_id": 7,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            1065,
+            1284,
+            1080,
+            1342
+          ],
+          "class_name": "person",
+          "track_id": 59,
+          "visibility": "partial",
+          "in_water": true,
+          "risk_label": null
+        },
+        {
+          "bbox": [
+            391,
+            1261,
+            409,
+            1300
+          ],
+          "class_name": "person",
+          "track_id": 63,
+          "visibility": "difficult",
+          "in_water": true,
+          "risk_label": null
+        }
+      ],
+      "risk_events": []
+    }
+  ]
+}

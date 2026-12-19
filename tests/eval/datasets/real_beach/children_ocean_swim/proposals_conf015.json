@@ -1,0 +1,198 @@
+{
+  "0": [
+    {
+      "bbox": [
+        509,
+        539,
+        551,
+        666
+      ],
+      "confidence": 0.8581217527389526,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        518,
+        562,
+        584,
+        665
+      ],
+      "confidence": 0.16385909914970398,
+      "class_name": "out of water"
+    }
+  ],
+  "24": [
+    {
+      "bbox": [
+        505,
+        535,
+        547,
+        666
+      ],
+      "confidence": 0.6686474084854126,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        513,
+        586,
+        535,
+        665
+      ],
+      "confidence": 0.19021545350551605,
+      "class_name": "out of water"
+    }
+  ],
+  "72": [
+    {
+      "bbox": [
+        478,
+        543,
+        511,
+        667
+      ],
+      "confidence": 0.8098103404045105,
+      "class_name": "out of water"
+    }
+  ],
+  "120": [
+    {
+      "bbox": [
+        482,
+        547,
+        513,
+        665
+      ],
+      "confidence": 0.7080211639404297,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        466,
+        568,
+        491,
+        611
+      ],
+      "confidence": 0.1884516030550003,
+      "class_name": "out of water"
+    }
+  ],
+  "121": [
+    {
+      "bbox": [
+        482,
+        547,
+        512,
+        663
+      ],
+      "confidence": 0.7436113953590393,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        467,
+        567,
+        493,
+        614
+      ],
+      "confidence": 0.20888613164424896,
+      "class_name": "out of water"
+    }
+  ],
+  "168": [
+    {
+      "bbox": [
+        479,
+        546,
+        510,
+        665
+      ],
+      "confidence": 0.6159602999687195,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        465,
+        570,
+        495,
+        634
+      ],
+      "confidence": 0.29284483194351196,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        486,
+        587,
+        504,
+        668
+      ],
+      "confidence": 0.15092317759990692,
+      "class_name": "out of water"
+    }
+  ],
+  "216": [
+    {
+      "bbox": [
+        475,
+        548,
+        508,
+        676
+      ],
+      "confidence": 0.8066431283950806,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        347,
+        589,
+        382,
+        649
+      ],
+      "confidence": 0.5075156688690186,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        481,
+        547,
+        506,
+        620
+      ],
+      "confidence": 0.1513279378414154,
+      "class_name": "out of water"
+    }
+  ],
+  "241": [
+    {
+      "bbox": [
+        478,
+        550,
+        511,
+        669
+      ],
+      "confidence": 0.743243396282196,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        386,
+        576,
+        409,
+        645
+      ],
+      "confidence": 0.4721977412700653,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        358,
+        571,
+        395,
+        645
+      ],
+      "confidence": 0.30347633361816406,
+      "class_name": "out of water"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "beach-assistant-eval-run-manifest-v1",
+  "title": "Evaluation Run Manifest",
+  "type": "object",
+  "required": [
+    "run_id",
+    "timestamp_utc",
+    "dataset_id",
+    "dataset_version",
+    "model",
+    "tracker",
+    "thresholds",
+    "software",
+    "results"
+  ],
+  "properties": {
+    "run_id": { "type": "string" },
+    "timestamp_utc": { "type": "string" },
+    "dataset_id": { "type": "string" },
+    "dataset_version": { "type": "string" },
+    "source_type": { "type": "string" },
+    "model": {
+      "type": "object",
+      "required": ["identifier", "weights_path", "pretrained_note"],
+      "properties": {
+        "identifier": { "type": "string" },
+        "weights_path": { "type": "string" },
+        "pretrained_note": { "type": "string" },
+        "weights_bytes": { "type": ["integer", "null"] }
+      }
+    },
+    "tracker": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "max_staleness": { "type": "number" },
+        "iou_threshold": { "type": "number" }
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "properties": {
+        "confidence": { "type": "number" },
+        "iou_match": { "type": "number" }
+      }
+    },
+    "software": {
+      "type": "object",
+      "properties": {
+        "python": { "type": "string" },
+        "ultralytics": { "type": "string" },
+        "torch": { "type": "string" },
+        "norfair": { "type": "string" },
+        "opencv": { "type": "string" },
+        "numpy": { "type": "string" }
+      }
+    },
+    "results": { "type": "object" }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "tracker": "fixture",
+  "notes": "Includes one intentional ID switch on GT track 2 for metric smoke test.",
+  "frames": [
+    {
+      "frame_index": 0,
+      "objects": [
+        { "bbox": [98, 198, 162, 322], "track_id": 10, "class_name": "person" },
+        { "bbox": [402, 218, 458, 338], "track_id": 20, "class_name": "person" }
+      ]
+    },
+    {
+      "frame_index": 1,
+      "objects": [
+        { "bbox": [104, 204, 166, 326], "track_id": 10, "class_name": "person" },
+        { "bbox": [408, 228, 472, 352], "track_id": 99, "class_name": "person" }
+      ]
+    },
+    {
+      "frame_index": 2,
+      "objects": [
+        { "bbox": [108, 208, 172, 332], "track_id": 10, "class_name": "person" },
+        { "bbox": [418, 238, 482, 362], "track_id": 99, "class_name": "person" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Optional local visualisation only — NOT required for production Beach Assistant.
+# Install into a separate venv or: pip install -r tests/eval/fiftyone/requirements-fiftyone.txt
+# Licence: FiftyOne is Apache-2.0 (Voxel51).
+fiftyone>=1.0.0,<2.0.0
