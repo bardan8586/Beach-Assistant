@@ -71,13 +71,22 @@ class ApiService {
   }
 
   /**
-   * Acknowledge an alert
+   * Acknowledge an alert. Best-effort: AI-generated alerts may not exist in DB yet
+   * (we keep WS-only optimistic ack in App.tsx). Backend not-found is non-fatal.
    */
-  async acknowledgeAlert(alertId: string): Promise<void> {
-    await apiClient.patch(`/alerts/${alertId}`, {
-      status: 'acknowledged',
-      acknowledged_at: new Date().toISOString(),
-    })
+  async acknowledgeAlert(alertId: string, acknowledgedBy?: string): Promise<{ ok: boolean }> {
+    try {
+      const body: Record<string, unknown> = {
+        status: 'acknowledged',
+        acknowledged_at: new Date().toISOString(),
+      }
+      if (acknowledgedBy) body.acknowledged_by = acknowledgedBy
+      await apiClient.patch(`/alerts/${alertId}`, body)
+      return { ok: true }
+    } catch (err) {
+      console.warn('[apiService] acknowledgeAlert non-fatal failure:', err)
+      return { ok: false }
+    }
   }
 
   /**

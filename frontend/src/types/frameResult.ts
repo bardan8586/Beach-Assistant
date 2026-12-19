@@ -155,46 +155,6 @@ export interface FrameResult {
 }
 
 /**
- * Helper function to convert legacy swimmer data to FrameResult format
- * For backward compatibility during migration
- */
-export function legacyToFrameResult(legacyData: any): FrameResult {
-  const videoWidth = legacyData.video_width || 1280;
-  const videoHeight = legacyData.video_height || 720;
-  
-  const swimmers: SwimmerData[] = (legacyData.swimmers || []).map((s: any) => ({
-    track_id: s.id || 0,
-    bbox: {
-      x: s.bbox?.x || 0,
-      y: s.bbox?.y || 0,
-      w: s.bbox?.w || 0,
-      h: s.bbox?.h || 0,
-    },
-    confidence: s.confidence || 0.0,
-    risk_score: s.risk_score || 0,
-    risk_level: s.risk_level || 'LOW',
-    behavior: s.behavior || 'NORMAL',
-    zone: s.zone || 'SAFE',
-    time_in_water: s.time_in_water || 0.0,
-    distance_from_shore: s.distance_from_shore,
-    velocity: s.velocity || 0.0,
-  }));
-  
-  return {
-    video_id: legacyData.video_id || 'unknown',
-    camera_id: legacyData.camera_id || 'cam_001',
-    frame_index: legacyData.frame_index || 0,
-    timestamp_ms: legacyData.timestamp_ms || 0,
-    video_width: videoWidth,
-    video_height: videoHeight,
-    swimmers,
-    scene: legacyData.scene,
-    metrics: legacyData.metrics,
-    system_mode: legacyData.system_mode || 'playback',
-  };
-}
-
-/**
  * Convert FrameResult to legacy Swimmer format for backward compatibility
  */
 export function frameResultToLegacySwimmers(frameResult: FrameResult) {

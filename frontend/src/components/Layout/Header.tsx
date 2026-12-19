@@ -7,11 +7,19 @@ import { useState, useEffect } from 'react'
 interface HeaderProps {
   selectedCamera: string
   isConnected: boolean
+  /** Real backend reachability (independent of WebSocket). Pass null while unknown. */
+  apiHealthy?: boolean | null
   processingStatus?: string
   frameCount?: number
 }
 
-export default function Header({ selectedCamera, isConnected, processingStatus, frameCount = 0 }: HeaderProps) {
+export default function Header({
+  selectedCamera,
+  isConnected,
+  apiHealthy,
+  processingStatus,
+  frameCount = 0,
+}: HeaderProps) {
   const [currentTime, setCurrentTime] = useState(new Date())
 
   useEffect(() => {
@@ -19,8 +27,18 @@ export default function Header({ selectedCamera, isConnected, processingStatus, 
     return () => clearInterval(timer)
   }, [])
 
-  const statusLabel = isConnected ? 'Live' : 'Offline'
-  const statusAria = isConnected ? 'System connected' : 'System disconnected'
+  // System is "Live" only when both API and WS are healthy. WS without API is
+  // a misleading green light during outages.
+  const apiReady = apiHealthy !== false
+  const fullyConnected = isConnected && apiReady
+  const statusLabel = fullyConnected
+    ? 'Live'
+    : apiHealthy === false
+      ? 'API down'
+      : isConnected
+        ? 'Live'
+        : 'Offline'
+  const statusAria = fullyConnected ? 'System connected' : 'System disconnected'
   const hasLiveData = frameCount > 0
 
   return (
@@ -63,7 +81,13 @@ export default function Header({ selectedCamera, isConnected, processingStatus, 
             aria-label={statusAria}
           >
             <span
-              className={`h-2 w-2 shrink-0 rounded-full ${isConnected ? 'bg-emerald-400 shadow-[0_0_8px_rgb(52_211_153)]' : 'bg-red-400'}`}
+              className={`h-2 w-2 shrink-0 rounded-full ${
+                fullyConnected
+                  ? 'bg-emerald-400 shadow-[0_0_8px_rgb(52_211_153)]'
+                  : apiHealthy === false
+                    ? 'bg-red-500'
+                    : 'bg-amber-400'
+              }`}
             />
             <span className="text-xs font-semibold text-white sm:text-sm">{statusLabel}</span>
             {hasLiveData && (

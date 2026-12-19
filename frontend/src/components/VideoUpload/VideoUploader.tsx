@@ -8,11 +8,13 @@ export type UploadStage = 'idle' | 'selecting' | 'uploading' | 'ready'
 
 interface VideoUploaderProps {
   onVideoSelected: (file: File) => void
-  uploadProgress?: number      // 0-100, driven by parent during upload
-  stage?: UploadStage          // external state (set by parent App)
-  statusMessage?: string       // short sublabel e.g. "Uploading 42%"
+  uploadProgress?: number
+  stage?: UploadStage
+  statusMessage?: string
   /** From GET /api/video/limits — client-side guard before upload */
   maxUploadBytes?: number | null
+  /** Pushes inline validation errors to the parent so we never block with alert(). */
+  onValidationError?: (message: string) => void
 }
 
 function formatBytes(bytes: number): string {
@@ -27,6 +29,7 @@ export default function VideoUploader({
   stage = 'idle',
   statusMessage,
   maxUploadBytes = null,
+  onValidationError,
 }: VideoUploaderProps) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [isDragging, setIsDragging] = useState(false)
@@ -36,18 +39,20 @@ export default function VideoUploader({
     (file: File | undefined) => {
       if (!file) return
       if (!file.type.startsWith('video/')) {
-        alert('Please select a video file (MP4, MOV, AVI, MKV).')
+        onValidationError?.('Please select a video file (MP4, MOV, AVI, MKV).')
         return
       }
       if (maxUploadBytes != null && file.size > maxUploadBytes) {
         const mb = Math.max(1, Math.round(maxUploadBytes / (1024 * 1024)))
-        alert(`This file is over the ${mb} MB limit. Choose a shorter or more compressed video.`)
+        onValidationError?.(
+          `That file is over the ${mb} MB limit. Try a shorter clip or lower bitrate.`,
+        )
         return
       }
       setSelectedFile(file)
       onVideoSelected(file)
     },
-    [onVideoSelected, maxUploadBytes],
+    [onVideoSelected, maxUploadBytes, onValidationError],
   )
 
   const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {

@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.js";
 
 /* ============================================
    Beach Assistant — command-centre design system
@@ -32,12 +31,8 @@
   --shadow-inset: inset 0 1px 0 rgb(255 255 255 / 0.04);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
+/* Unlayered CSS beats Tailwind v4's layered utilities, so globals and component classes live in layers. */
+@layer base {
 html {
   scroll-behavior: smooth;
 }
@@ -49,7 +44,9 @@ body {
   color: rgb(var(--cc-text-primary));
   background-color: rgb(var(--cc-bg-deep));
 }
+}
 
+@layer components {
 /* Page shell */
 .app-bg {
   min-height: 100vh;
@@ -239,6 +236,7 @@ body {
   box-shadow: var(--shadow-panel);
   border: 1px solid rgb(var(--cc-border) / 0.4);
   overflow: hidden;
+}
 }
 
 @keyframes pulse-slow {

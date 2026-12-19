@@ -90,15 +90,29 @@ export const useAppStore = create<AppState>((set) => ({
 }))
 
 /**
- * Merge swimmers by track_id, keeping most recent data
+ * Merge swimmers by track_id, keeping the most recent payload per track and
+ * dropping any track that hasn't been re-observed in the last STALE_MS.
+ *
+ * Without this, every track_id the pipeline ever assigned accumulates forever
+ * (e.g. "Active swimmers (107)" on a clip that only ever has 8 people on screen).
+ * The operator board needs current-frame semantics with a small grace window so
+ * a one-frame miss doesn't blink rows out.
  */
+const STALE_MS = 3000
+
 function mergeSwimmers(existing: Swimmer[], incoming: Swimmer[]): Swimmer[] {
+  const now = Date.now()
   const merged = new Map<number, Swimmer>()
 
-  // Add existing swimmers
-  existing.forEach((s) => merged.set(s.track_id, s))
+  // Carry over existing entries only if they're still fresh.
+  existing.forEach((s) => {
+    const seen = s.last_seen ? Date.parse(s.last_seen) : 0
+    if (Number.isFinite(seen) && now - seen <= STALE_MS) {
+      merged.set(s.track_id, s)
+    }
+  })
 
-  // Update with incoming swimmers (overwrite)
+  // Incoming detections always win (and stamp `last_seen` upstream in App.tsx).
   incoming.forEach((s) => merged.set(s.track_id, s))
 
   return Array.from(merged.values())
