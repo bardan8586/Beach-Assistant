@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     
     # -------------------- CORS Configuration --------------------
     # Allow frontend to connect from these origins (Vite may use 5173, 5174, 5175, etc.)
+    # Override as a JSON list, e.g. ALLOWED_ORIGINS='["https://beach.example.com"]'
     ALLOWED_ORIGINS: List[str] = [
         "http://localhost:3000",
         "http://localhost:5173",
@@ -80,9 +81,20 @@ class Settings(BaseSettings):
     BEACH_DEFAULT_LABEL: str = "Bondi Beach, NSW"
     
     # -------------------- Server Configuration --------------------
+    # "production" refuses to start without INGEST_TOKEN.
+    ENVIRONMENT: str = "development"
     HOST: str = "0.0.0.0"
     PORT: int = 8000
-    DEBUG: bool = True
+    DEBUG: bool = False
+
+    # Shared secret the AI pipeline sends as X-Ingest-Token. Unset = ingest is open (dev only).
+    INGEST_TOKEN: Optional[str] = None
+
+    # AI pipeline processes allowed to run at once; extra /process calls get 429.
+    MAX_CONCURRENT_JOBS: int = 1
+
+    # Python interpreter for the AI subprocess. Unset = ai/venv/bin/python, else python3.
+    AI_PYTHON: Optional[str] = None
 
     # Where the AI subprocess POSTs FrameResult ingest (same machine: defaults to this server’s PORT).
     # Override when the API is behind a proxy or reachable only at a public URL.

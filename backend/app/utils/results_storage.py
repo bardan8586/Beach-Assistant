@@ -11,12 +11,21 @@ Why this exists:
 
 import json
 import os
+import re
 from pathlib import Path
 from typing import List, Optional
 from datetime import datetime
 import logging
 
 logger = logging.getLogger(__name__)
+
+
+VIDEO_ID_PATTERN = r"^[A-Za-z0-9_-]{1,64}$"
+_VIDEO_ID_RE = re.compile(VIDEO_ID_PATTERN)
+
+
+def is_valid_video_id(video_id: str) -> bool:
+    return isinstance(video_id, str) and bool(_VIDEO_ID_RE.match(video_id))
 
 
 def _default_uploads_dir() -> Path:
@@ -48,7 +57,9 @@ class ResultsStorage:
         logger.info(f"Results storage using: {self.base_dir}")
     
     def get_video_dir(self, video_id: str) -> Path:
-        """Get directory for a specific video"""
+        """Get directory for a specific video. Raises ValueError for unsafe IDs."""
+        if not is_valid_video_id(video_id):
+            raise ValueError(f"Invalid video_id: {video_id!r}")
         return self.base_dir / video_id
     
     def get_results_file(self, video_id: str) -> Path:

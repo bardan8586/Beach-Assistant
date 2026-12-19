@@ -11,6 +11,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from contextlib import asynccontextmanager
+import asyncio
 import logging
 
 from app.config import settings
@@ -34,6 +35,10 @@ async def lifespan(app: FastAPI):
     """
     # Startup
     logger.info("🚀 Starting Beach Safety Monitor Backend...")
+    if settings.ENVIRONMENT.lower() == "production" and not settings.INGEST_TOKEN:
+        raise RuntimeError("INGEST_TOKEN must be set when ENVIRONMENT=production")
+    if not settings.INGEST_TOKEN:
+        logger.warning("⚠ INGEST_TOKEN not set: /api/data/ingest is unauthenticated (dev only)")
     
     try:
         # Connect to MongoDB (non-blocking, won't fail if connection fails)
@@ -117,13 +122,16 @@ async def health_check():
     
     Used by load balancers and monitoring tools.
     """
-    try:
-        db_status = "connected" if database.database is not None else "disconnected"
-    except Exception:
-        db_status = "unknown"
-    
+    db_status = "disconnected"
+    if database.client is not None:
+        try:
+            await asyncio.wait_for(database.client.admin.command("ping"), timeout=2.0)
+            db_status = "connected"
+        except Exception:
+            db_status = "unreachable"
+
     return {
-        "status": "healthy",
+        "status": "healthy" if db_status == "connected" else "degraded",
         "database": db_status
     }
 

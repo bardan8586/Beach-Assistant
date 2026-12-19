@@ -14,6 +14,8 @@ from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any
 from datetime import datetime
 
+from app.utils.results_storage import VIDEO_ID_PATTERN
+
 
 class BoundingBox(BaseModel):
     """Bounding box in absolute video pixel coordinates (x, y, w, h)"""
@@ -161,7 +163,7 @@ class FrameResult(BaseModel):
     """
     
     # Video identification
-    video_id: str = Field(..., description="Unique video/upload ID")
+    video_id: str = Field(..., pattern=VIDEO_ID_PATTERN, description="Unique video/upload ID")
     camera_id: str = Field(..., description="Camera ID (e.g., 'cam_001')")
     
     # Frame identification & timing
