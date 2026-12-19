@@ -79,7 +79,13 @@ ai/runs/detect/runs-mai600/roboflow_v2_yolov8n_e5/train_batch1.jpg
 ai/runs/detect/runs-mai600/roboflow_v2_yolov8n_e5/train_batch2.jpg
 
 # -------------------- Test Data (LARGE FILES) --------------------
-# Video files
+# Video files (including nested real_beach/)
+tests/data/**/*.mp4
+tests/data/**/*.avi
+tests/data/**/*.mov
+tests/data/**/*.mkv
+tests/data/**/*.flv
+tests/data/**/*.wmv
 tests/data/*.mp4
 tests/data/*.avi
 tests/data/*.mov
@@ -87,10 +93,16 @@ tests/data/*.mkv
 tests/data/*.flv
 tests/data/*.wmv
 
-# Image sequences
+# Image sequences / thumbs
+tests/data/**/*.jpg
+tests/data/**/*.jpeg
+tests/data/**/*.png
 tests/data/*.jpg
 tests/data/*.jpeg
 tests/data/*.png
+# Keep licence / inventory text under real_beach
+!tests/data/real_beach/LICENSES.md
+!tests/data/real_beach/.gitkeep
 
 # -------------------- Generated Data --------------------
 # Tracking logs
@@ -232,3 +244,7 @@ ai/Untitled
 !tests/data/.gitkeep
 !tests/models/.gitkeep
 backend/uploads/
+
+# Eval frame/review JPEGs (~37 MB, derived from gitignored stock videos). Keep JSON annotations/predictions.
+tests/eval/datasets/**/frames/
+tests/eval/datasets/**/review/
