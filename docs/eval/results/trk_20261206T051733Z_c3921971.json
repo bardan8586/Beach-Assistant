@@ -1,0 +1,45 @@
+{
+  "run_id": "trk_20261206T051733Z_c3921971",
+  "timestamp_utc": "2026-12-06T05:17:33Z",
+  "dataset_id": "pilot_new_mp4_v1",
+  "dataset_version": "v1-pilot-curated",
+  "source_type": "mixed_unknown",
+  "model": {
+    "identifier": "yolov8n_finetuned_roboflow_v2",
+    "weights_path": "",
+    "pretrained_note": "pilot mixed_unknown; fragmentation hypothesis test"
+  },
+  "tracker": {
+    "name": "norfair_iou",
+    "max_staleness": 1.0,
+    "iou_threshold": 0.2
+  },
+  "thresholds": {
+    "iou_match": 0.5
+  },
+  "software": {
+    "python": "3.13.5",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "ultralytics": "not_installed",
+    "torch": "not_installed",
+    "norfair": "not_installed",
+    "opencv": "not_installed",
+    "numpy": "not_installed"
+  },
+  "results": {
+    "tracking": {
+      "metric_family": "beach_assistant_simplified_tracking_v1",
+      "disclaimer": "Not official MOTA/IDF1. Simplified continuity / ID-switch / fragmentation metrics for research comparison only.",
+      "iou_threshold": 0.5,
+      "id_switches": 2,
+      "track_fragmentation_events": 1,
+      "continuity_ratio": 0.225,
+      "missed_associations": 31,
+      "false_track_observations": 1,
+      "matched_pairs": 9,
+      "num_frames": 6,
+      "num_gt_tracks": 19
+    }
+  },
+  "disclaimer": "Beach Assistant research evaluation. Not a certified autonomous drowning-rescue validation."
+}

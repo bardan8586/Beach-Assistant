@@ -1,0 +1,89 @@
+{
+  "run_id": "bench_20261206T041907Z_9093f777",
+  "timestamp_utc": "2026-12-06T04:19:07Z",
+  "dataset_id": "sample_synthetic_v1",
+  "dataset_version": "v1",
+  "source_type": "simulated",
+  "model": {
+    "identifier": "yolov8n_finetuned_vs_yolo26n_experimental",
+    "weights_path": "see results.baseline / results.candidate",
+    "pretrained_note": "side-by-side experimental benchmark"
+  },
+  "tracker": {
+    "name": "n/a_detection_benchmark"
+  },
+  "thresholds": {
+    "confidence": 0.35,
+    "iou_match": 0.5
+  },
+  "software": {
+    "python": "3.13.5",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "ultralytics": "not_installed",
+    "torch": "not_installed",
+    "norfair": "not_installed",
+    "opencv": "not_installed",
+    "numpy": "not_installed"
+  },
+  "results": {
+    "baseline": {
+      "identifier": "yolov8n_finetuned",
+      "weights_path": null,
+      "pretrained_note": "fine-tuned baseline",
+      "weights_bytes": null,
+      "metrics": {
+        "detection": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1": 0.8333333333333334,
+          "iou_threshold": 0.5,
+          "num_frames": 3
+        },
+        "mAP": {
+          "mAP": 0.8181818181818182,
+          "AP_per_class": {
+            "person": 0.8181818181818182
+          },
+          "iou_threshold": 0.5,
+          "num_classes": 1
+        },
+        "eval_wall_ms": 0.029165996238589287,
+        "inference_ms_reported": null
+      }
+    },
+    "candidate": {
+      "identifier": "yolo26n_experimental",
+      "weights_path": null,
+      "pretrained_note": "placeholder preds only",
+      "weights_bytes": null,
+      "metrics": {
+        "detection": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1": 0.8333333333333334,
+          "iou_threshold": 0.5,
+          "num_frames": 3
+        },
+        "mAP": {
+          "mAP": 0.8181818181818182,
+          "AP_per_class": {
+            "person": 0.8181818181818182
+          },
+          "iou_threshold": 0.5,
+          "num_classes": 1
+        },
+        "eval_wall_ms": 0.012666976545006037,
+        "inference_ms_reported": null
+      }
+    },
+    "comparison_rules": "YOLO26 must not be declared superior unless metrics are comparable on the same dataset, thresholds, and methodology. COCO-pretrained vs beach/pool-fine-tuned must be stated explicitly.",
+    "production_baseline_unchanged": true
+  },
+  "disclaimer": "Beach Assistant research evaluation. Not a certified autonomous drowning-rescue validation."
+}

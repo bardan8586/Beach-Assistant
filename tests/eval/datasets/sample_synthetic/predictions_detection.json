@@ -1,0 +1,27 @@
+{
+  "model_id": "fixture_predictions",
+  "notes": "Hand-written predictions for eval smoke test (simulated).",
+  "frames": [
+    {
+      "frame_index": 0,
+      "objects": [
+        { "bbox": [98, 198, 162, 322], "confidence": 0.91, "class_name": "person" },
+        { "bbox": [402, 218, 458, 338], "confidence": 0.87, "class_name": "person" }
+      ]
+    },
+    {
+      "frame_index": 1,
+      "objects": [
+        { "bbox": [104, 204, 166, 326], "confidence": 0.88, "class_name": "person" },
+        { "bbox": [408, 228, 472, 352], "confidence": 0.84, "class_name": "person" },
+        { "bbox": [50, 50, 80, 90], "confidence": 0.40, "class_name": "person" }
+      ]
+    },
+    {
+      "frame_index": 2,
+      "objects": [
+        { "bbox": [108, 208, 172, 332], "confidence": 0.90, "class_name": "person" }
+      ]
+    }
+  ]
+}

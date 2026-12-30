@@ -1,0 +1,78 @@
+{
+  "dataset_id": "sample_synthetic_v1",
+  "dataset_version": "v1",
+  "source_type": "simulated",
+  "notes": "Tiny synthetic fixture for smoke-testing the eval lab. NOT real beach footage. Do not use for safety claims.",
+  "fps": 10,
+  "frames": [
+    {
+      "frame_index": 0,
+      "timestamp_ms": 0,
+      "objects": [
+        {
+          "bbox": [100, 200, 160, 320],
+          "class_name": "person",
+          "track_id": 1,
+          "risk_label": "safe"
+        },
+        {
+          "bbox": [400, 220, 460, 340],
+          "class_name": "person",
+          "track_id": 2,
+          "risk_label": "watch"
+        }
+      ],
+      "risk_events": []
+    },
+    {
+      "frame_index": 1,
+      "timestamp_ms": 100,
+      "objects": [
+        {
+          "bbox": [105, 205, 165, 325],
+          "class_name": "person",
+          "track_id": 1,
+          "risk_label": "safe"
+        },
+        {
+          "bbox": [410, 230, 470, 350],
+          "class_name": "person",
+          "track_id": 2,
+          "risk_label": "alert"
+        }
+      ],
+      "risk_events": [
+        {
+          "label": "alert",
+          "track_id": 2,
+          "timestamp_ms": 100
+        }
+      ]
+    },
+    {
+      "frame_index": 2,
+      "timestamp_ms": 200,
+      "objects": [
+        {
+          "bbox": [110, 210, 170, 330],
+          "class_name": "person",
+          "track_id": 1,
+          "risk_label": "safe"
+        },
+        {
+          "bbox": [420, 240, 480, 360],
+          "class_name": "person",
+          "track_id": 2,
+          "risk_label": "alert"
+        }
+      ],
+      "risk_events": [
+        {
+          "label": "alert",
+          "track_id": 2,
+          "timestamp_ms": 200
+        }
+      ]
+    }
+  ]
+}

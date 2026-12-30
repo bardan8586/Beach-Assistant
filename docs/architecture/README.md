@@ -9,7 +9,9 @@ This folder is the **canonical architecture reference** for Beach Assistant: wha
 | [03-data-flow-and-apis.md](./03-data-flow-and-apis.md) | Data flows, schemas, REST/WebSocket contracts |
 | [04-roadmap.md](./04-roadmap.md) | Staged roadmap (demo → pilot → deployment) |
 | [05-engineering-priorities.md](./05-engineering-priorities.md) | Top 20 ranked engineering tasks |
+| [../eval/](../eval/) | Intelligence Upgrade 1.0 — evaluation lab, baseline, methodology |
+| [../eval/intelligence-upgrade-1.0-report.md](../eval/intelligence-upgrade-1.0-report.md) | Upgrade 1.0 final report + status matrix |
 
 **Audience:** engineers, reviewers, investors who need technical credibility — not marketing copy.
 
-**Status:** Reflects codebase as of May 2026, including Phase A/B web + dashboard fixes.
+**Status:** Reflects codebase including Intelligence Upgrade 1.0 (eval lab + docs). Production baseline remains **YOLOv8 + Norfair**. Beach Assistant is a **research / decision-support prototype**, not a proven autonomous beach-rescue system.

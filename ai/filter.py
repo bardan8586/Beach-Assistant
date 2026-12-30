@@ -12,11 +12,13 @@ from typing import List, Tuple
 
 def filter_by_size(detections: List[Tuple[int, int, int, int, float]], 
                    frame_shape: Tuple[int, int],
-                   min_size_ratio: float = 0.005,  # Much more lenient - 0.5% of frame
+                   min_size_ratio: float = 0.00035,
                    max_size_ratio: float = 0.6) -> List[Tuple[int, int, int, int, float]]:
     """
     Filter detections by bounding box size.
     Removes very small or very large detections (likely false positives).
+
+    Default min_size_ratio matches config.py (keeps distant beach heads/torsos).
     
     Args:
         detections: List of (x1, y1, x2, y2, conf)
@@ -198,34 +200,40 @@ def filter_by_motion(detections: List[Tuple[int, int, int, int, float]],
 def apply_all_filters(detections: List[Tuple[int, int, int, int, float]],
                      frame: np.ndarray,
                      frame_shape: Tuple[int, int],
-                     strict_mode: bool = False) -> List[Tuple[int, int, int, int, float]]:
+                     strict_mode: bool = False,
+                     min_size_ratio: float = 0.00035,
+                     max_size_ratio: float = 0.6,
+                     water_zone_ratio: float = 0.95) -> List[Tuple[int, int, int, int, float]]:
     """
     Apply all filters to improve detection accuracy.
-    
+
     Args:
         detections: Raw detections from YOLO
         frame: BGR image
         frame_shape: (height, width)
         strict_mode: If True, requires water detection (rejects all if no water)
                      If False, only filters by size and position (more lenient)
-    
+        min_size_ratio: Minimum box area as fraction of frame (lower = keep far swimmers)
+        max_size_ratio: Maximum box area as fraction of frame
+        water_zone_ratio: Fraction of frame height (from bottom) treated as water zone
+
     Returns:
         Filtered detections
     """
     if not detections:
         return []
-    
-    # Step 1: Filter by size (remove tiny/huge boxes) - Very lenient
-    filtered = filter_by_size(detections, frame_shape, 
-                             min_size_ratio=0.005,  # At least 0.5% of frame (very lenient)
-                             max_size_ratio=0.6)    # At most 60% of frame
-    
-    # Step 2: Filter by position (only lower part = water zone) - More lenient
-    filtered = filter_by_position(filtered, frame_shape, water_zone_ratio=0.8)  # 80% from bottom
-    
+
+    # Step 1: Filter by size (remove tiny/huge boxes)
+    filtered = filter_by_size(detections, frame_shape,
+                             min_size_ratio=min_size_ratio,
+                             max_size_ratio=max_size_ratio)
+
+    # Step 2: Filter by position (only lower part = water zone)
+    filtered = filter_by_position(filtered, frame_shape, water_zone_ratio=water_zone_ratio)
+
     # Step 3: Water context check (only in strict mode)
     if strict_mode:
         filtered = filter_by_water_context(filtered, frame)
-    
+
     return filtered
 

@@ -1,0 +1,7 @@
+{
+  "notes": "One true alert near GT + one false positive.",
+  "alerts": [
+    { "timestamp_ms": 120, "label": "alert", "track_id": 2 },
+    { "timestamp_ms": 500, "label": "emergency", "track_id": null }
+  ]
+}

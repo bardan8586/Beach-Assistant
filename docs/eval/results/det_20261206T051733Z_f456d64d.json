@@ -1,0 +1,50 @@
+{
+  "run_id": "det_20261206T051733Z_f456d64d",
+  "timestamp_utc": "2026-12-06T05:17:33Z",
+  "dataset_id": "pilot_new_mp4_v1",
+  "dataset_version": "v1-pilot-curated",
+  "source_type": "mixed_unknown",
+  "model": {
+    "identifier": "yolov8n_finetuned_roboflow_v2",
+    "weights_path": "ai/runs/detect/runs-mai600/roboflow_v2_yolov8n_e5/weights/best.pt",
+    "pretrained_note": "pilot mixed_unknown; localization with class=person",
+    "weights_bytes": 6246122
+  },
+  "tracker": {
+    "name": "n/a_detection_only"
+  },
+  "thresholds": {
+    "confidence": 0.35,
+    "iou_match": 0.5
+  },
+  "software": {
+    "python": "3.13.5",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "ultralytics": "not_installed",
+    "torch": "not_installed",
+    "norfair": "not_installed",
+    "opencv": "not_installed",
+    "numpy": "not_installed"
+  },
+  "results": {
+    "detection": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 34,
+      "precision": 1.0,
+      "recall": 0.15,
+      "f1": 0.2608695652173913,
+      "iou_threshold": 0.5,
+      "num_frames": 6
+    },
+    "mAP": {
+      "mAP": 0.18181818181818182,
+      "AP_per_class": {
+        "person": 0.18181818181818182
+      },
+      "iou_threshold": 0.5,
+      "num_classes": 1
+    }
+  },
+  "disclaimer": "Beach Assistant research evaluation. Not a certified autonomous drowning-rescue validation."
+}

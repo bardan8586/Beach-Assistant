@@ -1,0 +1,1318 @@
+{
+  "0": [
+    {
+      "bbox": [
+        1355,
+        1666,
+        1399,
+        1744
+      ],
+      "confidence": 0.5072741508483887,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        400,
+        1433,
+        433,
+        1537
+      ],
+      "confidence": 0.34464195370674133,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        769,
+        1386,
+        809,
+        1467
+      ],
+      "confidence": 0.2763208746910095,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        541,
+        1438,
+        564,
+        1518
+      ],
+      "confidence": 0.24817609786987305,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1175,
+        1344,
+        1214,
+        1436
+      ],
+      "confidence": 0.23797094821929932,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        247,
+        1489,
+        273,
+        1570
+      ],
+      "confidence": 0.1805136501789093,
+      "class_name": "out of water"
+    }
+  ],
+  "60": [
+    {
+      "bbox": [
+        793,
+        1694,
+        834,
+        1793
+      ],
+      "confidence": 0.5270985960960388,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        764,
+        1420,
+        789,
+        1530
+      ],
+      "confidence": 0.4967148005962372,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1175,
+        1600,
+        1217,
+        1679
+      ],
+      "confidence": 0.46169838309288025,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        298,
+        1423,
+        334,
+        1495
+      ],
+      "confidence": 0.43369004130363464,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        119,
+        1481,
+        143,
+        1551
+      ],
+      "confidence": 0.3810991644859314,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        208,
+        1537,
+        243,
+        1694
+      ],
+      "confidence": 0.2472001314163208,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1116,
+        1414,
+        1139,
+        1485
+      ],
+      "confidence": 0.19459539651870728,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        316,
+        1654,
+        341,
+        1716
+      ],
+      "confidence": 0.18895679712295532,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1240,
+        1329,
+        1265,
+        1391
+      ],
+      "confidence": 0.15326838195323944,
+      "class_name": "out of water"
+    }
+  ],
+  "120": [
+    {
+      "bbox": [
+        1187,
+        1451,
+        1216,
+        1524
+      ],
+      "confidence": 0.4690115749835968,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1252,
+        1394,
+        1282,
+        1470
+      ],
+      "confidence": 0.40973299741744995,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        326,
+        1376,
+        355,
+        1458
+      ],
+      "confidence": 0.3823835551738739,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        698,
+        1427,
+        723,
+        1494
+      ],
+      "confidence": 0.3443043529987335,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        800,
+        1619,
+        845,
+        1697
+      ],
+      "confidence": 0.3201819062232971,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        882,
+        1294,
+        911,
+        1368
+      ],
+      "confidence": 0.295454204082489,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1405,
+        1466,
+        1439,
+        1558
+      ],
+      "confidence": 0.2931692600250244,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        416,
+        1708,
+        463,
+        1834
+      ],
+      "confidence": 0.28894883394241333,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        868,
+        1321,
+        905,
+        1401
+      ],
+      "confidence": 0.28676465153694153,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        407,
+        1442,
+        438,
+        1541
+      ],
+      "confidence": 0.2721336781978607,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        731,
+        1322,
+        758,
+        1390
+      ],
+      "confidence": 0.2607102692127228,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        281,
+        1464,
+        311,
+        1525
+      ],
+      "confidence": 0.2222219705581665,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        651,
+        1287,
+        689,
+        1366
+      ],
+      "confidence": 0.20906108617782593,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        798,
+        1428,
+        828,
+        1488
+      ],
+      "confidence": 0.19590473175048828,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        937,
+        1432,
+        961,
+        1491
+      ],
+      "confidence": 0.17605261504650116,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1244,
+        1406,
+        1279,
+        1509
+      ],
+      "confidence": 0.1664995551109314,
+      "class_name": "out of water"
+    }
+  ],
+  "180": [
+    {
+      "bbox": [
+        1008,
+        1423,
+        1040,
+        1524
+      ],
+      "confidence": 0.7120234966278076,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        401,
+        1457,
+        424,
+        1520
+      ],
+      "confidence": 0.6382185220718384,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        478,
+        1474,
+        508,
+        1556
+      ],
+      "confidence": 0.5865644812583923,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1154,
+        1483,
+        1186,
+        1573
+      ],
+      "confidence": 0.5781332850456238,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        998,
+        1395,
+        1028,
+        1495
+      ],
+      "confidence": 0.445101261138916,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        151,
+        1760,
+        204,
+        1908
+      ],
+      "confidence": 0.41142264008522034,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        222,
+        1490,
+        237,
+        1548
+      ],
+      "confidence": 0.3575712740421295,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        824,
+        1418,
+        847,
+        1491
+      ],
+      "confidence": 0.35108232498168945,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1296,
+        1465,
+        1327,
+        1526
+      ],
+      "confidence": 0.3434559404850006,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1272,
+        1462,
+        1301,
+        1526
+      ],
+      "confidence": 0.3110555410385132,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        787,
+        1387,
+        814,
+        1450
+      ],
+      "confidence": 0.3078659772872925,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        690,
+        1422,
+        713,
+        1488
+      ],
+      "confidence": 0.2875947058200836,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        491,
+        1366,
+        519,
+        1422
+      ],
+      "confidence": 0.26708802580833435,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        53,
+        1383,
+        83,
+        1465
+      ],
+      "confidence": 0.25415945053100586,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1351,
+        1323,
+        1380,
+        1404
+      ],
+      "confidence": 0.24833407998085022,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        670,
+        1481,
+        694,
+        1549
+      ],
+      "confidence": 0.24104122817516327,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        539,
+        1664,
+        582,
+        1754
+      ],
+      "confidence": 0.23898154497146606,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        898,
+        1414,
+        936,
+        1478
+      ],
+      "confidence": 0.23597405850887299,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        131,
+        1543,
+        160,
+        1620
+      ],
+      "confidence": 0.22424569725990295,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        51,
+        1374,
+        78,
+        1431
+      ],
+      "confidence": 0.22169989347457886,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        62,
+        1420,
+        91,
+        1489
+      ],
+      "confidence": 0.22010953724384308,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        791,
+        1392,
+        830,
+        1483
+      ],
+      "confidence": 0.19682756066322327,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1213,
+        1336,
+        1227,
+        1384
+      ],
+      "confidence": 0.19217103719711304,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1341,
+        1349,
+        1367,
+        1414
+      ],
+      "confidence": 0.18809089064598083,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        605,
+        1399,
+        626,
+        1461
+      ],
+      "confidence": 0.17458505928516388,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        862,
+        1493,
+        889,
+        1555
+      ],
+      "confidence": 0.17400774359703064,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        978,
+        1366,
+        1007,
+        1428
+      ],
+      "confidence": 0.15514066815376282,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1018,
+        1469,
+        1057,
+        1553
+      ],
+      "confidence": 0.15212365984916687,
+      "class_name": "out of water"
+    }
+  ],
+  "210": [
+    {
+      "bbox": [
+        22,
+        1768,
+        63,
+        1891
+      ],
+      "confidence": 0.6091793775558472,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        885,
+        1427,
+        917,
+        1522
+      ],
+      "confidence": 0.4807964861392975,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        328,
+        1489,
+        364,
+        1560
+      ],
+      "confidence": 0.46546292304992676,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        409,
+        1664,
+        456,
+        1774
+      ],
+      "confidence": 0.397409051656723,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        368,
+        1365,
+        395,
+        1422
+      ],
+      "confidence": 0.39411255717277527,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        473,
+        1401,
+        495,
+        1455
+      ],
+      "confidence": 0.3661804497241974,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        914,
+        1473,
+        941,
+        1551
+      ],
+      "confidence": 0.34597712755203247,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1212,
+        1317,
+        1244,
+        1406
+      ],
+      "confidence": 0.34180009365081787,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        891,
+        1443,
+        926,
+        1546
+      ],
+      "confidence": 0.3006279766559601,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        122,
+        1504,
+        139,
+        1558
+      ],
+      "confidence": 0.2867898941040039,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1026,
+        1488,
+        1072,
+        1557
+      ],
+      "confidence": 0.2603927254676819,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        0,
+        1546,
+        18,
+        1622
+      ],
+      "confidence": 0.24247239530086517,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        881,
+        1408,
+        909,
+        1475
+      ],
+      "confidence": 0.23696008324623108,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1086,
+        1336,
+        1100,
+        1386
+      ],
+      "confidence": 0.20988188683986664,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        270,
+        1350,
+        295,
+        1412
+      ],
+      "confidence": 0.2046607881784439,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        664,
+        1379,
+        685,
+        1430
+      ],
+      "confidence": 0.1993906944990158,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        254,
+        1455,
+        282,
+        1515
+      ],
+      "confidence": 0.18951858580112457,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1349,
+        1308,
+        1379,
+        1358
+      ],
+      "confidence": 0.18107210099697113,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        542,
+        1484,
+        564,
+        1547
+      ],
+      "confidence": 0.1794300675392151,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        861,
+        1427,
+        897,
+        1510
+      ],
+      "confidence": 0.1632351577281952,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1322,
+        1334,
+        1348,
+        1384
+      ],
+      "confidence": 0.15218941867351532,
+      "class_name": "out of water"
+    }
+  ],
+  "270": [
+    {
+      "bbox": [
+        208,
+        1330,
+        242,
+        1431
+      ],
+      "confidence": 0.49220889806747437,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        376,
+        1484,
+        397,
+        1549
+      ],
+      "confidence": 0.4546351730823517,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        107,
+        1364,
+        141,
+        1451
+      ],
+      "confidence": 0.41511330008506775,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        657,
+        1386,
+        681,
+        1450
+      ],
+      "confidence": 0.40727537870407104,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        938,
+        1303,
+        976,
+        1401
+      ],
+      "confidence": 0.400587797164917,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        740,
+        1477,
+        782,
+        1549
+      ],
+      "confidence": 0.32662734389305115,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        932,
+        1778,
+        984,
+        1829
+      ],
+      "confidence": 0.25932973623275757,
+      "class_name": "swimming"
+    },
+    {
+      "bbox": [
+        1011,
+        1393,
+        1039,
+        1445
+      ],
+      "confidence": 0.22258442640304565,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1087,
+        1299,
+        1109,
+        1360
+      ],
+      "confidence": 0.22180677950382233,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        586,
+        1416,
+        631,
+        1490
+      ],
+      "confidence": 0.20744618773460388,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        957,
+        1499,
+        984,
+        1555
+      ],
+      "confidence": 0.17716500163078308,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        190,
+        1346,
+        234,
+        1433
+      ],
+      "confidence": 0.16709594428539276,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        824,
+        1325,
+        842,
+        1380
+      ],
+      "confidence": 0.16364513337612152,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1219,
+        1439,
+        1259,
+        1497
+      ],
+      "confidence": 0.16161051392555237,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        636,
+        1385,
+        675,
+        1460
+      ],
+      "confidence": 0.15443874895572662,
+      "class_name": "out of water"
+    }
+  ],
+  "330": [
+    {
+      "bbox": [
+        448,
+        1510,
+        484,
+        1585
+      ],
+      "confidence": 0.5127812027931213,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1213,
+        1422,
+        1247,
+        1478
+      ],
+      "confidence": 0.42890045046806335,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        306,
+        1484,
+        330,
+        1539
+      ],
+      "confidence": 0.4201491177082062,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        948,
+        1493,
+        970,
+        1545
+      ],
+      "confidence": 0.38190758228302,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        732,
+        1431,
+        747,
+        1484
+      ],
+      "confidence": 0.368305504322052,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        342,
+        1427,
+        366,
+        1478
+      ],
+      "confidence": 0.34572485089302063,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        861,
+        1459,
+        881,
+        1515
+      ],
+      "confidence": 0.3185291588306427,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1205,
+        1317,
+        1233,
+        1374
+      ],
+      "confidence": 0.2920997142791748,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1398,
+        1707,
+        1426,
+        1761
+      ],
+      "confidence": 0.2835894227027893,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        816,
+        1337,
+        838,
+        1389
+      ],
+      "confidence": 0.2756700813770294,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        310,
+        1426,
+        356,
+        1484
+      ],
+      "confidence": 0.254313200712204,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        652,
+        1338,
+        687,
+        1410
+      ],
+      "confidence": 0.2529248893260956,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        668,
+        1820,
+        689,
+        1872
+      ],
+      "confidence": 0.23542122542858124,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1370,
+        1463,
+        1406,
+        1515
+      ],
+      "confidence": 0.21522675454616547,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1148,
+        1515,
+        1174,
+        1579
+      ],
+      "confidence": 0.18061189353466034,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        542,
+        1365,
+        565,
+        1422
+      ],
+      "confidence": 0.1715543121099472,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        286,
+        1460,
+        320,
+        1527
+      ],
+      "confidence": 0.15318399667739868,
+      "class_name": "out of water"
+    }
+  ],
+  "361": [
+    {
+      "bbox": [
+        297,
+        1476,
+        327,
+        1554
+      ],
+      "confidence": 0.8846283555030823,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        434,
+        1468,
+        465,
+        1550
+      ],
+      "confidence": 0.5310954451560974,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        377,
+        1482,
+        401,
+        1537
+      ],
+      "confidence": 0.4747978150844574,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        505,
+        1287,
+        533,
+        1365
+      ],
+      "confidence": 0.39680489897727966,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1017,
+        1485,
+        1037,
+        1545
+      ],
+      "confidence": 0.32241907715797424,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        230,
+        1528,
+        258,
+        1574
+      ],
+      "confidence": 0.29929211735725403,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        322,
+        1476,
+        379,
+        1547
+      ],
+      "confidence": 0.2982611656188965,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        152,
+        1454,
+        173,
+        1507
+      ],
+      "confidence": 0.26907941699028015,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1038,
+        1290,
+        1071,
+        1343
+      ],
+      "confidence": 0.2521955370903015,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        330,
+        1454,
+        364,
+        1532
+      ],
+      "confidence": 0.25044089555740356,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        397,
+        1459,
+        438,
+        1533
+      ],
+      "confidence": 0.24940386414527893,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        564,
+        1402,
+        589,
+        1452
+      ],
+      "confidence": 0.2400958240032196,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        1078,
+        1391,
+        1114,
+        1443
+      ],
+      "confidence": 0.2247879058122635,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        942,
+        1342,
+        962,
+        1387
+      ],
+      "confidence": 0.1939685046672821,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        470,
+        1287,
+        518,
+        1369
+      ],
+      "confidence": 0.1695261150598526,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        990,
+        1304,
+        1009,
+        1346
+      ],
+      "confidence": 0.16518647968769073,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        347,
+        1430,
+        363,
+        1476
+      ],
+      "confidence": 0.1586332470178604,
+      "class_name": "out of water"
+    },
+    {
+      "bbox": [
+        798,
+        1460,
+        823,
+        1516
+      ],
+      "confidence": 0.15158317983150482,
+      "class_name": "out of water"
+    }
+  ]
+}

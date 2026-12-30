@@ -24,10 +24,12 @@ class AsyncIngestClient:
         timeout: float = 2.0,
         max_queue: int = 4,
         session_factory: Optional[Callable[[], object]] = None,
+        headers: Optional[dict] = None,
     ):
         self.url = url
         self.timeout = timeout
         self.max_queue = max(1, int(max_queue))
+        self.headers = headers or {}
         self._queue: queue.Queue = queue.Queue(maxsize=self.max_queue)
         self._stop = threading.Event()
         self.sent = 0
@@ -62,7 +64,9 @@ class AsyncIngestClient:
             except queue.Empty:
                 continue
             try:
-                response = session.post(self.url, json=payload, timeout=self.timeout)
+                response = session.post(
+                    self.url, json=payload, timeout=self.timeout, headers=self.headers
+                )
                 status = getattr(response, "status_code", 0)
                 if status == 200:
                     self.sent += 1

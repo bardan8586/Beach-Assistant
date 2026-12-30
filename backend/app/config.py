@@ -95,6 +95,7 @@ class Settings(BaseSettings):
             return list(DEFAULT_ALLOWED_ORIGINS)
         return parse_allowed_origins(self.origins_from_env)
 
+
     # -------------------- WebSocket Configuration --------------------
     WS_HEARTBEAT_INTERVAL: int = 30  # seconds between heartbeat pings
     WS_MESSAGE_MAX_SIZE: int = 10 * 1024 * 1024  # 10MB max message size
@@ -128,9 +129,20 @@ class Settings(BaseSettings):
     BEACH_DEFAULT_LABEL: str = "Bondi Beach, NSW"
     
     # -------------------- Server Configuration --------------------
+    # "production" refuses to start without INGEST_TOKEN.
+    ENVIRONMENT: str = "development"
     HOST: str = "0.0.0.0"
     PORT: int = 8000
-    DEBUG: bool = True
+    DEBUG: bool = False
+
+    # Shared secret the AI pipeline sends as X-Ingest-Token. Unset = ingest is open (dev only).
+    INGEST_TOKEN: Optional[str] = None
+
+    # AI pipeline processes allowed to run at once; extra /process calls get 429.
+    MAX_CONCURRENT_JOBS: int = 1
+
+    # Python interpreter for the AI subprocess. Unset = ai/venv/bin/python, else python3.
+    AI_PYTHON: Optional[str] = None
 
     # Where the AI subprocess POSTs FrameResult ingest (same machine: defaults to this server’s PORT).
     # Override when the API is behind a proxy or reachable only at a public URL.

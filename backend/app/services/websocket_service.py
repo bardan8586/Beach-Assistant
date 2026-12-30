@@ -81,8 +81,13 @@ class WebSocketService:
         if not target_connections:
             return  # No one listening
         
-        # Serialize message once
-        message_json = json.dumps(message)
+        # Serialize once. `default=str` guards against stray datetime / Path / Decimal
+        # values so a single bad field never silently kills the whole broadcast.
+        try:
+            message_json = json.dumps(message, default=str)
+        except (TypeError, ValueError) as e:
+            logger.error(f"Skipping WebSocket broadcast — payload not JSON-serializable: {e}")
+            return
         
         # Broadcast to all connections
         disconnected = []

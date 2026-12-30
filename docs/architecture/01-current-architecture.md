@@ -60,7 +60,8 @@ flowchart TB
 |------|------|------|
 | **AI pipeline** | `ai/main.py` | Frame loop: detect → track → analyze → risk → alert → ingest |
 | **Detection** | `ai/detector.py`, `ai/config.py` | YOLOv8 / Roboflow; fine-tuned `best.pt` default |
-| **Tracking** | `ai/tracker.py`, `ai/advanced_tracker.py` | Norfair / ByteTrack-style IDs |
+| **Tracking** | `ai/tracker.py`, `ai/advanced_tracker.py` | **Norfair IoU** `PersonTracker` (production). Not ByteTrack. `advanced_tracker` exists but is not the ID association backend. |
+| **Evaluation lab** | `tests/eval/`, `docs/eval/` | Research metrics (detection / simplified tracking / risk). Synthetic fixtures only until `real_annotated` data exists. |
 | **Scene & zones** | `ai/scene_analyzer.py`, `ai/water_analyzer.py` | Shore line, horizon, SAFE/CAUTION/DANGER |
 | **Risk & alerts** | `ai/risk_engine.py`, `ai/alert_engine.py` | Score 0–100; WATCH/ALERT/EMERGENCY with hysteresis |
 | **Pose (staged)** | `ai/pose_analyzer.py` | YOLOv8-Pose on high-risk tracks only |
@@ -255,8 +256,13 @@ erDiagram
 2. **Monolithic AI** in one Python process spawned by API — not a separate inference service.
 3. **Alerts** live primarily in WebSocket frames; Mongo alert persistence from ingest is incomplete.
 4. **Swimmer DB records** lack risk/zone fields (ingest maps bbox only to `SwimmerCreate`).
-5. **No automated tests** in CI; a few scripts under `tests/` and `test_playback_api.py`.
+5. **CI still absent**; research eval lab exists under `tests/eval/` (synthetic smoke only). Legacy scripts: `tests/scripts/`, `test_playback_api.py`.
 6. **Heatmap** computed in AI but not rendered in web UI.
 7. **docs/ARCHITECTURE.md** at repo root describes aspirational PostgreSQL/Redis layout — **differs from as-built Mongo + JSONL**.
+8. **Tracker naming debt:** older docs said “ByteTrack”; production code is **Norfair IoU** (`ai/tracker.py`). Real ByteTrack is planned only — see `docs/eval/bytetrack-experiment-prep.md`.
+9. **Pose drowning cues** are partially stubbed (e.g. some progress/stroke features); do not treat pose overrides as validated.
+10. **Risk/alert logic** is heuristic research code — not a certified drowning-rescue system.
+11. **Eval numbers on `sample_synthetic`** only prove the metric runners work; they do **not** prove beach detection accuracy.
 
-See [02-target-architecture.md](./02-target-architecture.md) for the intended evolution.
+See [02-target-architecture.md](./02-target-architecture.md) for the intended evolution.  
+Intelligence Upgrade 1.0 summary: [`docs/eval/intelligence-upgrade-1.0-report.md`](../eval/intelligence-upgrade-1.0-report.md).

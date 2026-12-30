@@ -18,6 +18,7 @@ import cv2
 import json
 from typing import Optional
 from app.utils import results_storage
+from app.utils.results_storage import is_valid_video_id
 from app.utils.ai_runtime import required_ai_modules
 from app.utils.uploads import safe_video_suffix, video_upload_error
 from app.config import settings
@@ -26,12 +27,33 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/video", tags=["video"])
 
-# Create uploads directory
-UPLOAD_DIR = Path(__file__).parent.parent.parent / "uploads"
-UPLOAD_DIR.mkdir(exist_ok=True)
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+ALLOWED_VIDEO_EXTENSIONS = {".mp4", ".mov", ".avi", ".mkv", ".webm"}
 
 # Store active processing jobs
 processing_jobs = {}
+
+
+def _require_video_id(video_id: str) -> None:
+    if not is_valid_video_id(video_id):
+        raise HTTPException(status_code=400, detail="Invalid video_id")
+
+
+def _ai_python_cmd() -> str:
+    ai_python = (os.environ.get("AI_PYTHON") or settings.AI_PYTHON or "").strip()
+    if ai_python:
+        return ai_python
+    ai_venv_python = PROJECT_ROOT / "ai" / "venv" / "bin" / "python"
+    if ai_venv_python.exists():
+        return str(ai_venv_python)
+    return sys.executable or ("python3" if shutil.which("python3") else "python")
+
+
+def _active_job_count() -> int:
+    return sum(
+        1 for job in processing_jobs.values()
+        if job.get("process") is not None and job["process"].poll() is None
+    )
 
 def _run_ai_preflight(python_cmd: str) -> dict:
     """
@@ -92,9 +114,7 @@ async def upload_limits():
 @router.get("/preflight")
 async def ai_preflight():
     """Return AI environment health (imports + versions) for the configured AI python."""
-    project_root = Path(__file__).resolve().parent.parent.parent.parent
-    ai_venv_python = project_root / "ai" / "venv" / "bin" / "python"
-    python_cmd = str(ai_venv_python) if ai_venv_python.exists() else ("python3" if shutil.which("python3") else "python")
+    python_cmd = _ai_python_cmd()
     return {"python_cmd": python_cmd, "preflight": _run_ai_preflight(python_cmd)}
 
 
@@ -110,7 +130,14 @@ async def upload_video(file: UploadFile = File(...)):
     try:
         upload_error = video_upload_error(file.filename, file.content_type)
         if upload_error:
-            raise HTTPException(status_code=400, detail={"error": "invalid_upload", "message": upload_error})
+            raise HTTPException(
+                status_code=415,
+                detail={
+                    "error": "unsupported_video_type",
+                    "message": upload_error,
+                    "allowed": sorted(ALLOWED_VIDEO_EXTENSIONS),
+                },
+            )
 
         # Generate unique video ID
         video_id = str(uuid.uuid4())
@@ -208,8 +235,8 @@ async def upload_video(file: UploadFile = File(...)):
     except HTTPException:
         raise
     except Exception as e:
-        logger.error(f"Error uploading video: {e}")
-        raise HTTPException(status_code=500, detail=f"Upload failed: {str(e)}")
+        logger.error(f"Error uploading video: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Upload failed")
 
 
 @router.post("/process/{video_id}")
@@ -220,6 +247,7 @@ async def process_video(video_id: str, camera_id: Optional[str] = None, show_win
     This starts the AI pipeline in the background to process the video
     and send tracking data to the backend in real-time.
     """
+    _require_video_id(video_id)
     try:
         # Find video file in video directory (Task 1.2)
         video_dir = results_storage.get_video_dir(video_id)
@@ -250,10 +278,18 @@ async def process_video(video_id: str, camera_id: Optional[str] = None, show_win
                     "status": "processing",
                 }
             del processing_jobs[video_id]
+
+        if _active_job_count() >= settings.MAX_CONCURRENT_JOBS:
+            raise HTTPException(
+                status_code=429,
+                detail={
+                    "error": "too_many_jobs",
+                    "max_concurrent_jobs": settings.MAX_CONCURRENT_JOBS,
+                },
+            )
         
         # Start AI pipeline in background
-        # Get the project root (4 levels up from backend/app/routes/video.py)
-        project_root = Path(__file__).parent.parent.parent.parent
+        project_root = PROJECT_ROOT
         ai_script_path = project_root / "ai" / "main.py"
         
         if not ai_script_path.exists():
@@ -277,10 +313,12 @@ async def process_video(video_id: str, camera_id: Optional[str] = None, show_win
         # Note: this only appears on the machine running the backend/AI with a GUI session.
         env["SHOW_WINDOW"] = "true" if show_window else "false"
         env["PYTHONUNBUFFERED"] = "1"
-        
+        if settings.INGEST_TOKEN:
+            env["INGEST_TOKEN"] = settings.INGEST_TOKEN
+
         # Prefer a local AI venv, then this API process, then python3 on PATH.
         # Render's slim image has no ai/venv and no torch; sys.executable is that image.
-        ai_python = (os.environ.get("AI_PYTHON") or "").strip()
+        ai_python = (os.environ.get("AI_PYTHON") or settings.AI_PYTHON or "").strip()
         ai_venv_python = project_root / "ai" / "venv" / "bin" / "python"
         if ai_python:
             python_cmd = ai_python
@@ -315,26 +353,34 @@ async def process_video(video_id: str, camera_id: Optional[str] = None, show_win
             raise HTTPException(status_code=500, detail={"error": "ai_preflight_crashed", "message": str(e)})
         
         # Start processing (non-blocking)
-        # Change to ai directory so imports work correctly
+        # Merge stderr into stdout so a single pipe is drained — prevents the AI
+        # child deadlocking when the OS pipe buffer fills (the previous version
+        # left stdout=PIPE with no reader; main.py prints a lot of progress).
         process = subprocess.Popen(
             [python_cmd, str(ai_script_path), str(video_path)],
             env=env,
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            cwd=str(project_root / "ai")  # Run from ai directory
+            stderr=subprocess.STDOUT,
+            cwd=str(project_root / "ai"),
+            bufsize=1,
         )
 
-        def log_ai_stream(stream, label: str):
-            """Drain a pipe so the AI process cannot block when the buffer fills."""
+        def log_ai_output():
+            """Drain AI subprocess output continuously so the child never blocks on a full pipe."""
             try:
-                for line in iter(stream.readline, b""):
+                for line in iter(process.stdout.readline, b""):
                     if line:
-                        logger.info("[%s] %s", label, line.decode("utf-8", errors="replace").rstrip())
+                        logger.info("[AI] %s", line.decode("utf-8", errors="replace").rstrip())
             except Exception as e:
-                logger.debug("AI %s reader stopped: %s", label, e)
+                logger.debug("AI output reader stopped: %s", e)
+            finally:
+                try:
+                    process.stdout.close()
+                except Exception:
+                    pass
 
-        threading.Thread(target=log_ai_stream, args=(process.stdout, "AI"), daemon=True).start()
-        threading.Thread(target=log_ai_stream, args=(process.stderr, "AI"), daemon=True).start()
+        t = threading.Thread(target=log_ai_output, daemon=True)
+        t.start()
 
         processing_jobs[video_id] = {
             "process": process,
@@ -353,9 +399,11 @@ async def process_video(video_id: str, camera_id: Optional[str] = None, show_win
             "status": "processing"
         }
         
+    except HTTPException:
+        raise
     except Exception as e:
-        logger.error(f"Error starting video processing: {e}")
-        raise HTTPException(status_code=500, detail=f"Processing failed: {str(e)}")
+        logger.error(f"Error starting video processing: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Processing failed")
 
 
 @router.get("/status/{video_id}")
@@ -387,6 +435,33 @@ async def get_processing_status(video_id: str):
         }
 
 
+@router.get("/list")
+async def list_uploaded_videos():
+    """List all uploaded videos that have a stored directory (Task 1.2 layout)."""
+    videos = []
+    upload_dir = results_storage.base_dir
+    if upload_dir.exists():
+        for video_dir in upload_dir.iterdir():
+            if not video_dir.is_dir() or not is_valid_video_id(video_dir.name):
+                continue
+            video_files = list(video_dir.glob("video.*"))
+            if not video_files:
+                continue
+            video_path = video_files[0]
+            entry = {
+                "video_id": video_dir.name,
+                "filename": video_path.name,
+                "size": os.path.getsize(video_path),
+                "path": str(video_path),
+                "has_results": results_storage.has_results(video_dir.name),
+            }
+            meta = results_storage.load_metadata(video_dir.name)
+            if meta:
+                entry["metadata"] = meta
+            videos.append(entry)
+    return {"videos": videos, "count": len(videos)}
+
+
 @router.get("/{video_id}/metadata")
 async def get_video_metadata(video_id: str):
     """
@@ -399,6 +474,7 @@ async def get_video_metadata(video_id: str):
     - duration_seconds: Total duration
     - frame_count: Total number of frames
     """
+    _require_video_id(video_id)
     try:
         metadata = results_storage.load_metadata(video_id)
         
@@ -443,6 +519,7 @@ async def get_video_results(
         - Scrub through video and see matching detections
         - Review training scenarios
     """
+    _require_video_id(video_id)
     try:
         # Check if video has results
         if not results_storage.has_results(video_id):
@@ -475,16 +552,4 @@ async def get_video_results(
         raise HTTPException(status_code=500, detail=f"Failed to load results: {str(e)}")
 
 
-@router.get("/list")
-async def list_uploaded_videos():
-    """List all uploaded videos"""
-    videos = []
-    for video_file in UPLOAD_DIR.glob("*"):
-        if video_file.is_file():
-            videos.append({
-                "filename": video_file.name,
-                "size": os.path.getsize(video_file),
-                "path": str(video_file)
-            })
-    return {"videos": videos}
 

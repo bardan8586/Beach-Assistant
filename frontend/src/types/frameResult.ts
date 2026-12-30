@@ -48,6 +48,8 @@ export interface SwimmerData {
   distance_from_shore?: number | null;
   /** Current velocity (pixels/second) */
   velocity?: number;
+  /** Canonical detector class: drowning, swimming, out_of_water, or person */
+  detection_class?: string;
 }
 
 /**

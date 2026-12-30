@@ -1,0 +1,147 @@
+{
+  "tracker": "norfair_iou",
+  "max_staleness": 1.0,
+  "iou_threshold": 0.2,
+  "frames": [
+    {
+      "frame_index": 0,
+      "objects": [
+        {
+          "bbox": [
+            1106,
+            405,
+            1145,
+            449
+          ],
+          "track_id": 1,
+          "class_name": "out of water",
+          "confidence": 0.39942488074302673
+        }
+      ]
+    },
+    {
+      "frame_index": 24,
+      "objects": [
+        {
+          "bbox": [
+            1102,
+            405,
+            1139,
+            449
+          ],
+          "track_id": 1,
+          "class_name": "swimming",
+          "confidence": 0.3732508420944214
+        },
+        {
+          "bbox": [
+            757,
+            368,
+            839,
+            403
+          ],
+          "track_id": 5,
+          "class_name": "swimming",
+          "confidence": 0.38198673725128174
+        }
+      ]
+    },
+    {
+      "frame_index": 48,
+      "objects": [
+        {
+          "bbox": [
+            455,
+            514,
+            495,
+            585
+          ],
+          "track_id": 10,
+          "class_name": "out of water",
+          "confidence": 0.7393856048583984
+        }
+      ]
+    },
+    {
+      "frame_index": 72,
+      "objects": [
+        {
+          "bbox": [
+            417,
+            514,
+            456,
+            605
+          ],
+          "track_id": 15,
+          "class_name": "out of water",
+          "confidence": 0.6203646659851074
+        },
+        {
+          "bbox": [
+            407,
+            515,
+            445,
+            609
+          ],
+          "track_id": 16,
+          "class_name": "out of water",
+          "confidence": 0.8121791481971741
+        }
+      ]
+    },
+    {
+      "frame_index": 120,
+      "objects": [
+        {
+          "bbox": [
+            1100,
+            402,
+            1138,
+            449
+          ],
+          "track_id": 30,
+          "class_name": "swimming",
+          "confidence": 0.43065884709358215
+        },
+        {
+          "bbox": [
+            728,
+            439,
+            785,
+            480
+          ],
+          "track_id": 33,
+          "class_name": "swimming",
+          "confidence": 0.5942862033843994
+        }
+      ]
+    },
+    {
+      "frame_index": 239,
+      "objects": [
+        {
+          "bbox": [
+            376,
+            511,
+            417,
+            616
+          ],
+          "track_id": 61,
+          "class_name": "out of water",
+          "confidence": 0.9283646941184998
+        },
+        {
+          "bbox": [
+            1095,
+            483,
+            1126,
+            527
+          ],
+          "track_id": 67,
+          "class_name": "out of water",
+          "confidence": 0.3751235008239746
+        }
+      ]
+    }
+  ]
+}

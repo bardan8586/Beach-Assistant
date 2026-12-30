@@ -1,0 +1,2019 @@
+{
+  "model_id": "/Users/bardankarki/Desktop/Beach Assistant/ai/runs/detect/runs-mai600/roboflow_v2_yolov8n_e5/weights/best.pt",
+  "pretrained_note": "improved recall config v2 (conf/size/multi-scale/zone/staleness)",
+  "confidence_threshold": 0.22,
+  "min_size_ratio": 0.00035,
+  "water_zone_ratio": 0.95,
+  "multi_scale": true,
+  "frames": [
+    {
+      "frame_index": 0,
+      "objects": [
+        {
+          "bbox": [
+            364,
+            1312,
+            412,
+            1435
+          ],
+          "confidence": 0.4358782172203064,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            866,
+            1282,
+            894,
+            1336
+          ],
+          "confidence": 0.3262421190738678,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            799,
+            1237,
+            824,
+            1283
+          ],
+          "confidence": 0.3206797242164612,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            815,
+            1354,
+            842,
+            1423
+          ],
+          "confidence": 0.32016313076019287,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            135,
+            1332,
+            158,
+            1408
+          ],
+          "confidence": 0.3033359944820404,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            680,
+            1283,
+            708,
+            1335
+          ],
+          "confidence": 0.2901233434677124,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            338,
+            1321,
+            374,
+            1420
+          ],
+          "confidence": 0.19405904412269592,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            6,
+            1307,
+            29,
+            1364
+          ],
+          "confidence": 0.19341275095939636,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            745,
+            1201,
+            771,
+            1260
+          ],
+          "confidence": 0.17736922204494476,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            1045,
+            1226,
+            1078,
+            1313
+          ],
+          "confidence": 0.15493877232074738,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            628,
+            1240,
+            666,
+            1313
+          ],
+          "confidence": 0.1495348960161209,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            56,
+            1307,
+            85,
+            1389
+          ],
+          "confidence": 0.13553117215633392,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            343,
+            1305,
+            395,
+            1420
+          ],
+          "confidence": 0.12059631198644638,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        }
+      ]
+    },
+    {
+      "frame_index": 120,
+      "objects": [
+        {
+          "bbox": [
+            191,
+            1287,
+            228,
+            1368
+          ],
+          "confidence": 0.6272595524787903,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            828,
+            1367,
+            854,
+            1441
+          ],
+          "confidence": 0.5918311476707458,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            291,
+            1256,
+            331,
+            1350
+          ],
+          "confidence": 0.470889687538147,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            118,
+            1344,
+            137,
+            1410
+          ],
+          "confidence": 0.4220810830593109,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            722,
+            1285,
+            752,
+            1340
+          ],
+          "confidence": 0.38055136799812317,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            349,
+            1311,
+            399,
+            1439
+          ],
+          "confidence": 0.31581148505210876,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            296,
+            1252,
+            352,
+            1333
+          ],
+          "confidence": 0.3047311305999756,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            1042,
+            1239,
+            1075,
+            1309
+          ],
+          "confidence": 0.3035007119178772,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            311,
+            1354,
+            338,
+            1420
+          ],
+          "confidence": 0.2548358738422394,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            285,
+            1271,
+            314,
+            1349
+          ],
+          "confidence": 0.2348944991827011,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            298,
+            1258,
+            362,
+            1398
+          ],
+          "confidence": 0.23026572167873383,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            868,
+            1311,
+            893,
+            1353
+          ],
+          "confidence": 0.21015913784503937,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            747,
+            1228,
+            801,
+            1274
+          ],
+          "confidence": 0.1826017051935196,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            275,
+            1231,
+            305,
+            1287
+          ],
+          "confidence": 0.1825704425573349,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            611,
+            1280,
+            638,
+            1344
+          ],
+          "confidence": 0.18074607849121094,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            306,
+            1311,
+            347,
+            1420
+          ],
+          "confidence": 0.16052702069282532,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            968,
+            1286,
+            998,
+            1353
+          ],
+          "confidence": 0.15439891815185547,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            55,
+            1292,
+            79,
+            1345
+          ],
+          "confidence": 0.14095143973827362,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        }
+      ]
+    },
+    {
+      "frame_index": 240,
+      "objects": [
+        {
+          "bbox": [
+            753,
+            1388,
+            781,
+            1491
+          ],
+          "confidence": 0.792231559753418,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            161,
+            1302,
+            204,
+            1413
+          ],
+          "confidence": 0.7323401570320129,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            139,
+            1344,
+            170,
+            1419
+          ],
+          "confidence": 0.45931971073150635,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            0,
+            1315,
+            35,
+            1392
+          ],
+          "confidence": 0.4270015358924866,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            1047,
+            1274,
+            1079,
+            1362
+          ],
+          "confidence": 0.40438157320022583,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            699,
+            1293,
+            733,
+            1370
+          ],
+          "confidence": 0.37587013840675354,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            340,
+            1338,
+            378,
+            1438
+          ],
+          "confidence": 0.33542001247406006,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            477,
+            1298,
+            492,
+            1347
+          ],
+          "confidence": 0.3143114149570465,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            312,
+            1350,
+            360,
+            1451
+          ],
+          "confidence": 0.29951611161231995,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            947,
+            1389,
+            992,
+            1502
+          ],
+          "confidence": 0.2828553020954132,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            345,
+            1303,
+            380,
+            1403
+          ],
+          "confidence": 0.27887630462646484,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            770,
+            1254,
+            810,
+            1306
+          ],
+          "confidence": 0.27816131711006165,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            764,
+            1253,
+            793,
+            1311
+          ],
+          "confidence": 0.2748088836669922,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            611,
+            1301,
+            639,
+            1375
+          ],
+          "confidence": 0.22929060459136963,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            355,
+            1303,
+            379,
+            1363
+          ],
+          "confidence": 0.22539304196834564,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            205,
+            1229,
+            229,
+            1291
+          ],
+          "confidence": 0.22499415278434753,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            304,
+            1346,
+            340,
+            1446
+          ],
+          "confidence": 0.22268643975257874,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            688,
+            1281,
+            722,
+            1368
+          ],
+          "confidence": 0.2216777354478836,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            541,
+            1232,
+            565,
+            1290
+          ],
+          "confidence": 0.2098868489265442,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            855,
+            1305,
+            874,
+            1352
+          ],
+          "confidence": 0.18276695907115936,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            795,
+            1257,
+            819,
+            1303
+          ],
+          "confidence": 0.17138917744159698,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            299,
+            1259,
+            325,
+            1311
+          ],
+          "confidence": 0.17027099430561066,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            583,
+            1305,
+            615,
+            1370
+          ],
+          "confidence": 0.14080464839935303,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            429,
+            1233,
+            448,
+            1289
+          ],
+          "confidence": 0.133241206407547,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            442,
+            1232,
+            473,
+            1286
+          ],
+          "confidence": 0.1283973604440689,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            312,
+            1261,
+            348,
+            1312
+          ],
+          "confidence": 0.1212649717926979,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        }
+      ]
+    },
+    {
+      "frame_index": 360,
+      "objects": [
+        {
+          "bbox": [
+            159,
+            1290,
+            198,
+            1423
+          ],
+          "confidence": 0.6736716628074646,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            334,
+            1350,
+            366,
+            1431
+          ],
+          "confidence": 0.5897736549377441,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            807,
+            1379,
+            857,
+            1493
+          ],
+          "confidence": 0.5850512385368347,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            64,
+            1295,
+            95,
+            1377
+          ],
+          "confidence": 0.5438165664672852,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            743,
+            1375,
+            770,
+            1492
+          ],
+          "confidence": 0.35627496242523193,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            383,
+            1295,
+            419,
+            1365
+          ],
+          "confidence": 0.325749933719635,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            307,
+            1259,
+            326,
+            1305
+          ],
+          "confidence": 0.312889039516449,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            608,
+            1299,
+            635,
+            1361
+          ],
+          "confidence": 0.26453399658203125,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            861,
+            1299,
+            888,
+            1366
+          ],
+          "confidence": 0.26058515906333923,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            326,
+            1349,
+            373,
+            1475
+          ],
+          "confidence": 0.2138955146074295,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            166,
+            1289,
+            195,
+            1367
+          ],
+          "confidence": 0.20605961978435516,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            214,
+            1365,
+            266,
+            1480
+          ],
+          "confidence": 0.1996157467365265,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            655,
+            1298,
+            679,
+            1353
+          ],
+          "confidence": 0.19638167321681976,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            212,
+            1239,
+            231,
+            1292
+          ],
+          "confidence": 0.1954253613948822,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            241,
+            1391,
+            277,
+            1487
+          ],
+          "confidence": 0.19475194811820984,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            246,
+            1241,
+            276,
+            1290
+          ],
+          "confidence": 0.18736252188682556,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            209,
+            1361,
+            244,
+            1467
+          ],
+          "confidence": 0.18128885328769684,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            314,
+            1255,
+            347,
+            1304
+          ],
+          "confidence": 0.16765877604484558,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            566,
+            1287,
+            597,
+            1351
+          ],
+          "confidence": 0.14143654704093933,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            581,
+            1302,
+            618,
+            1362
+          ],
+          "confidence": 0.13864019513130188,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        }
+      ]
+    },
+    {
+      "frame_index": 420,
+      "objects": [
+        {
+          "bbox": [
+            157,
+            1285,
+            197,
+            1408
+          ],
+          "confidence": 0.8754156827926636,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            257,
+            1330,
+            302,
+            1483
+          ],
+          "confidence": 0.8555410504341125,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            323,
+            1343,
+            357,
+            1429
+          ],
+          "confidence": 0.7940754294395447,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            100,
+            1291,
+            129,
+            1402
+          ],
+          "confidence": 0.6835578680038452,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            718,
+            1360,
+            772,
+            1480
+          ],
+          "confidence": 0.5528028607368469,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            265,
+            1340,
+            348,
+            1490
+          ],
+          "confidence": 0.435397207736969,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            392,
+            1290,
+            419,
+            1351
+          ],
+          "confidence": 0.4081115126609802,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            133,
+            1292,
+            190,
+            1416
+          ],
+          "confidence": 0.31782156229019165,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            59,
+            1288,
+            78,
+            1329
+          ],
+          "confidence": 0.22684913873672485,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            307,
+            1250,
+            329,
+            1299
+          ],
+          "confidence": 0.20735110342502594,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            249,
+            1234,
+            265,
+            1289
+          ],
+          "confidence": 0.1561766266822815,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            664,
+            1284,
+            698,
+            1339
+          ],
+          "confidence": 0.15580454468727112,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            211,
+            1231,
+            231,
+            1284
+          ],
+          "confidence": 0.1520588994026184,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            271,
+            1325,
+            340,
+            1431
+          ],
+          "confidence": 0.1413101702928543,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            318,
+            1248,
+            348,
+            1297
+          ],
+          "confidence": 0.12934431433677673,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            352,
+            1228,
+            370,
+            1278
+          ],
+          "confidence": 0.12256371974945068,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        }
+      ]
+    },
+    {
+      "frame_index": 540,
+      "objects": [
+        {
+          "bbox": [
+            689,
+            1359,
+            716,
+            1446
+          ],
+          "confidence": 0.8467574715614319,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            136,
+            1274,
+            189,
+            1385
+          ],
+          "confidence": 0.7714064717292786,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            560,
+            1366,
+            609,
+            1492
+          ],
+          "confidence": 0.6260107159614563,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            270,
+            1342,
+            301,
+            1422
+          ],
+          "confidence": 0.5930513143539429,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            291,
+            1227,
+            325,
+            1294
+          ],
+          "confidence": 0.40203407406806946,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            150,
+            1301,
+            200,
+            1448
+          ],
+          "confidence": 0.3973800837993622,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            317,
+            1339,
+            374,
+            1480
+          ],
+          "confidence": 0.3561321198940277,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            334,
+            1335,
+            386,
+            1441
+          ],
+          "confidence": 0.3273579180240631,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            164,
+            1305,
+            194,
+            1386
+          ],
+          "confidence": 0.3098320960998535,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            838,
+            1251,
+            863,
+            1331
+          ],
+          "confidence": 0.30246010422706604,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            320,
+            1239,
+            343,
+            1292
+          ],
+          "confidence": 0.29634058475494385,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            298,
+            1349,
+            340,
+            1471
+          ],
+          "confidence": 0.25263914465904236,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            433,
+            1284,
+            464,
+            1354
+          ],
+          "confidence": 0.24045799672603607,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            286,
+            1233,
+            312,
+            1301
+          ],
+          "confidence": 0.2351537048816681,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            203,
+            1235,
+            236,
+            1284
+          ],
+          "confidence": 0.19548097252845764,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            576,
+            1207,
+            622,
+            1253
+          ],
+          "confidence": 0.17798028886318207,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            122,
+            1270,
+            194,
+            1459
+          ],
+          "confidence": 0.17173713445663452,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            526,
+            1232,
+            544,
+            1283
+          ],
+          "confidence": 0.16968251764774323,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            545,
+            1322,
+            569,
+            1388
+          ],
+          "confidence": 0.16343332827091217,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            670,
+            1360,
+            712,
+            1450
+          ],
+          "confidence": 0.1610235720872879,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            600,
+            1181,
+            631,
+            1247
+          ],
+          "confidence": 0.1588532030582428,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            116,
+            1274,
+            174,
+            1364
+          ],
+          "confidence": 0.15768063068389893,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            836,
+            1245,
+            858,
+            1299
+          ],
+          "confidence": 0.14418792724609375,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            932,
+            1421,
+            1021,
+            1484
+          ],
+          "confidence": 0.1403966099023819,
+          "class_name": "person",
+          "class_name_original": "swimming"
+        },
+        {
+          "bbox": [
+            490,
+            1200,
+            512,
+            1247
+          ],
+          "confidence": 0.12939170002937317,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            1038,
+            1269,
+            1066,
+            1334
+          ],
+          "confidence": 0.12372270226478577,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        }
+      ]
+    },
+    {
+      "frame_index": 660,
+      "objects": [
+        {
+          "bbox": [
+            850,
+            1283,
+            874,
+            1338
+          ],
+          "confidence": 0.731928288936615,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            626,
+            1348,
+            661,
+            1440
+          ],
+          "confidence": 0.6768144965171814,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            156,
+            1287,
+            185,
+            1370
+          ],
+          "confidence": 0.6730200052261353,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            674,
+            1203,
+            700,
+            1272
+          ],
+          "confidence": 0.6326634287834167,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            874,
+            1230,
+            892,
+            1285
+          ],
+          "confidence": 0.496204674243927,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            662,
+            1308,
+            691,
+            1379
+          ],
+          "confidence": 0.438092440366745,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            1030,
+            1246,
+            1055,
+            1301
+          ],
+          "confidence": 0.4265272617340088,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            508,
+            1273,
+            543,
+            1364
+          ],
+          "confidence": 0.3951259255409241,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            729,
+            1240,
+            748,
+            1286
+          ],
+          "confidence": 0.3725988268852234,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            793,
+            1221,
+            834,
+            1275
+          ],
+          "confidence": 0.36909228563308716,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            963,
+            1281,
+            989,
+            1334
+          ],
+          "confidence": 0.3476332724094391,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            128,
+            1272,
+            170,
+            1362
+          ],
+          "confidence": 0.33061525225639343,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            151,
+            1266,
+            180,
+            1351
+          ],
+          "confidence": 0.3137415051460266,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            1048,
+            1254,
+            1076,
+            1328
+          ],
+          "confidence": 0.3123338520526886,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            758,
+            1236,
+            784,
+            1282
+          ],
+          "confidence": 0.2851994037628174,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            257,
+            1341,
+            286,
+            1419
+          ],
+          "confidence": 0.28495272994041443,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            558,
+            1259,
+            596,
+            1319
+          ],
+          "confidence": 0.2766207754611969,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            389,
+            1334,
+            432,
+            1442
+          ],
+          "confidence": 0.2616645395755768,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            524,
+            1253,
+            575,
+            1330
+          ],
+          "confidence": 0.25871774554252625,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            916,
+            1236,
+            937,
+            1292
+          ],
+          "confidence": 0.23779983818531036,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            403,
+            1341,
+            443,
+            1453
+          ],
+          "confidence": 0.2192285805940628,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            956,
+            1285,
+            999,
+            1356
+          ],
+          "confidence": 0.20133379101753235,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            425,
+            1197,
+            447,
+            1250
+          ],
+          "confidence": 0.19146868586540222,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            644,
+            1315,
+            688,
+            1431
+          ],
+          "confidence": 0.18133202195167542,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            116,
+            1261,
+            143,
+            1354
+          ],
+          "confidence": 0.16781118512153625,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            379,
+            1332,
+            414,
+            1434
+          ],
+          "confidence": 0.1672694981098175,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            1063,
+            1283,
+            1080,
+            1328
+          ],
+          "confidence": 0.16354861855506897,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            580,
+            1263,
+            612,
+            1311
+          ],
+          "confidence": 0.1621638536453247,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            853,
+            1275,
+            891,
+            1339
+          ],
+          "confidence": 0.15856601297855377,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            761,
+            1220,
+            790,
+            1276
+          ],
+          "confidence": 0.1435421258211136,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            718,
+            1239,
+            746,
+            1293
+          ],
+          "confidence": 0.1336134374141693,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            862,
+            1231,
+            888,
+            1284
+          ],
+          "confidence": 0.1328422874212265,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            578,
+            1202,
+            619,
+            1252
+          ],
+          "confidence": 0.13279634714126587,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            983,
+            1404,
+            1013,
+            1462
+          ],
+          "confidence": 0.12745444476604462,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            944,
+            1336,
+            998,
+            1372
+          ],
+          "confidence": 0.12698881328105927,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            745,
+            1242,
+            785,
+            1293
+          ],
+          "confidence": 0.12506236135959625,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            836,
+            1272,
+            872,
+            1332
+          ],
+          "confidence": 0.1232151985168457,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            639,
+            1202,
+            675,
+            1265
+          ],
+          "confidence": 0.12132005393505096,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            993,
+            1246,
+            1024,
+            1302
+          ],
+          "confidence": 0.12093699723482132,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            283,
+            1221,
+            307,
+            1277
+          ],
+          "confidence": 0.12052018940448761,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        }
+      ]
+    },
+    {
+      "frame_index": 721,
+      "objects": [
+        {
+          "bbox": [
+            296,
+            1330,
+            356,
+            1473
+          ],
+          "confidence": 0.7813783884048462,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            138,
+            1290,
+            173,
+            1386
+          ],
+          "confidence": 0.6933192014694214,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            100,
+            1266,
+            138,
+            1378
+          ],
+          "confidence": 0.6897174119949341,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            151,
+            1277,
+            179,
+            1378
+          ],
+          "confidence": 0.6739343404769897,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            568,
+            1336,
+            602,
+            1423
+          ],
+          "confidence": 0.6583037376403809,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            161,
+            1267,
+            180,
+            1334
+          ],
+          "confidence": 0.47302427887916565,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            697,
+            1303,
+            731,
+            1371
+          ],
+          "confidence": 0.40493759512901306,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            370,
+            1318,
+            408,
+            1423
+          ],
+          "confidence": 0.3596011996269226,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            571,
+            1186,
+            603,
+            1255
+          ],
+          "confidence": 0.33358100056648254,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            512,
+            1264,
+            561,
+            1369
+          ],
+          "confidence": 0.26091188192367554,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            862,
+            1281,
+            880,
+            1340
+          ],
+          "confidence": 0.2425651103258133,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            480,
+            1236,
+            525,
+            1325
+          ],
+          "confidence": 0.21278981864452362,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            1065,
+            1284,
+            1080,
+            1342
+          ],
+          "confidence": 0.20327000319957733,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            488,
+            1204,
+            514,
+            1269
+          ],
+          "confidence": 0.1891554892063141,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            112,
+            1259,
+            174,
+            1378
+          ],
+          "confidence": 0.18884903192520142,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            745,
+            1229,
+            770,
+            1282
+          ],
+          "confidence": 0.18215759098529816,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            520,
+            1284,
+            543,
+            1374
+          ],
+          "confidence": 0.15235762298107147,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            684,
+            1233,
+            711,
+            1277
+          ],
+          "confidence": 0.14312304556369781,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            526,
+            1289,
+            574,
+            1391
+          ],
+          "confidence": 0.12666617333889008,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        },
+        {
+          "bbox": [
+            795,
+            1221,
+            841,
+            1278
+          ],
+          "confidence": 0.12334510684013367,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        }
+      ]
+    }
+  ]
+}

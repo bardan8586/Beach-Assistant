@@ -1,21 +1,57 @@
-# Local API + Mongo. The image includes CPU PyTorch and is large.
-# Frontend stays on the Vite dev server or on Vercel; it is not in this file.
+# Full stack: MongoDB + API (with AI pipeline) + dashboard.
+#   INGEST_TOKEN=$(openssl rand -hex 32) docker compose up --build
+# Dashboard: http://localhost:8080   API: http://localhost:8000/docs
+#
+# Main also ships a root Dockerfile (torch) and Dockerfile.render (ONNX) for
+# hosted deploys. This compose file keeps the 19 Dec local stack: API+AI, web, Mongo.
 services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
   api:
-    build: .
-    ports:
-      - "8000:8000"
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
     environment:
-      # The image listens on 7860 unless PORT is set. Keep local callers on 8000.
       PORT: "8000"
       MONGODB_URL: mongodb://mongo:27017
-      ALLOWED_ORIGINS: http://localhost:5173,http://127.0.0.1:5173,https://beach-assistant-preview.vercel.app
+      INGEST_TOKEN: ${INGEST_TOKEN:?Set INGEST_TOKEN (e.g. openssl rand -hex 32)}
+      ALLOWED_ORIGINS: ${PUBLIC_WEB_URL:-http://localhost:8080}
+      MAX_CONCURRENT_JOBS: ${MAX_CONCURRENT_JOBS:-1}
+      MAX_UPLOAD_VIDEO_BYTES: ${MAX_UPLOAD_VIDEO_BYTES:-52428800}
       ENABLE_POSE: "false"
       SHOW_WINDOW: "false"
       FRAME_SKIP: "2"
-    depends_on:
-      - mongo
-  mongo:
-    image: mongo:7
+    volumes:
+      - uploads:/data/uploads
     ports:
-      - "27017:27017"
+      - "8000:8000"
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        VITE_API_URL: ${PUBLIC_API_URL:-http://localhost:8000}
+        VITE_WS_URL: ${PUBLIC_WS_URL:-ws://localhost:8000}
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  mongo-data:
+  uploads:

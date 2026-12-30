@@ -1,0 +1,64 @@
+{
+  "dataset_id": "pilot_new_mp4_v0",
+  "dataset_version": "v0-template",
+  "source_type": "mixed_unknown",
+  "video_path": "tests/data/new.mp4",
+  "fps": 24.0,
+  "width": 1280,
+  "height": 720,
+  "frame_count_video": 240,
+  "duration_s": 10.0,
+  "notes": "PILOT annotation template only. Do NOT treat as real_annotated beach footage until source is confirmed. objects[] empty \u2014 fill manually (CVAT or hand-edit). Visibility/water fields: see annotation-guide.md.",
+  "annotation_fields": {
+    "bbox": "[x1,y1,x2,y2] pixels",
+    "class_name": "person (or domain class if used)",
+    "track_id": "stable ground-truth identity across frames",
+    "visibility": "clear | partial | difficult",
+    "in_water": "true | false | unknown",
+    "risk_label": "optional; only with visible evidence"
+  },
+  "frames": [
+    {
+      "frame_index": 0,
+      "timestamp_ms": 0.0,
+      "image": "frames/frame_000000.jpg",
+      "objects": [],
+      "risk_events": []
+    },
+    {
+      "frame_index": 24,
+      "timestamp_ms": 1000.0,
+      "image": "frames/frame_000024.jpg",
+      "objects": [],
+      "risk_events": []
+    },
+    {
+      "frame_index": 48,
+      "timestamp_ms": 2000.0,
+      "image": "frames/frame_000048.jpg",
+      "objects": [],
+      "risk_events": []
+    },
+    {
+      "frame_index": 72,
+      "timestamp_ms": 3000.0,
+      "image": "frames/frame_000072.jpg",
+      "objects": [],
+      "risk_events": []
+    },
+    {
+      "frame_index": 120,
+      "timestamp_ms": 5000.0,
+      "image": "frames/frame_000120.jpg",
+      "objects": [],
+      "risk_events": []
+    },
+    {
+      "frame_index": 239,
+      "timestamp_ms": 9958.3,
+      "image": "frames/frame_000239.jpg",
+      "objects": [],
+      "risk_events": []
+    }
+  ]
+}

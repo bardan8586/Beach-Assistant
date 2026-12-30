@@ -73,16 +73,73 @@ if SYSTEM_MODE not in ["playback", "live"]:
     print(f"⚠️  Invalid SYSTEM_MODE: {SYSTEM_MODE}, defaulting to 'playback'")
     SYSTEM_MODE = "playback"
 
-# Performance optimizations
+# Performance optimizations (defaults live in config.py — keep env overrides working)
 FRAME_SKIP = int(os.getenv("FRAME_SKIP", "2"))  # Process every Nth frame (1=all, 2=every other)
-MULTI_SCALE_DETECTION = os.getenv("MULTI_SCALE_DETECTION", "false").lower() == "true"
 
 # Backend API configuration
 BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:8000")
+_INGEST_TOKEN = os.getenv("INGEST_TOKEN", "").strip()
+INGEST_HEADERS = {"X-Ingest-Token": _INGEST_TOKEN} if _INGEST_TOKEN else {}
 CAMERA_ID = os.getenv("CAMERA_ID", "cam_001")
 SEND_TO_BACKEND = os.getenv("SEND_TO_BACKEND", "true").lower() == "true"
 BACKEND_SEND_INTERVAL = 1  # Send to backend every frame for real-time updates
 SHOW_WINDOW = os.getenv("SHOW_WINDOW", "false").lower() == "true"  # Disable OpenCV window for web mode
+
+
+def _draw_legend(frame: np.ndarray, geometry) -> None:
+    """Draw a compact risk legend + scene-orientation badge on the OpenCV window.
+
+    Lets the operator (and demo audiences) read what the AI is assuming without
+    having to crack open the code. We deliberately flag inverted scenes (clip
+    where shore is detected *above* the horizon) so wrong-orientation footage
+    doesn't silently mis-label risk.
+    """
+    if frame is None or frame.size == 0:
+        return
+    h, w = frame.shape[:2]
+    box_w, box_h = 230, 138
+    x0 = w - box_w - 12
+    y0 = 12
+
+    # Semi-transparent panel.
+    overlay = frame.copy()
+    cv2.rectangle(overlay, (x0, y0), (x0 + box_w, y0 + box_h), (15, 23, 42), -1)
+    cv2.addWeighted(overlay, 0.82, frame, 0.18, 0, frame)
+    cv2.rectangle(frame, (x0, y0), (x0 + box_w, y0 + box_h), (100, 116, 139), 1)
+
+    cv2.putText(frame, "SCENE & RISK", (x0 + 10, y0 + 20),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.55, (226, 232, 240), 1, cv2.LINE_AA)
+
+    # Risk colour key (BGR).
+    keys = [
+        ("CRITICAL", (38, 38, 220)),
+        ("HIGH",     (68, 68, 239)),
+        ("MEDIUM",   (11, 158, 245)),
+        ("LOW",      (129, 185, 16)),
+    ]
+    swatch_x = x0 + 10
+    row_y = y0 + 42
+    for label, color in keys:
+        cv2.rectangle(frame, (swatch_x, row_y - 9), (swatch_x + 12, row_y + 1), color, -1)
+        cv2.putText(frame, label, (swatch_x + 18, row_y),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.42, (226, 232, 240), 1, cv2.LINE_AA)
+        row_y += 16
+
+    # Scene-orientation honesty bit.
+    shore_y = getattr(geometry, "shore_line_y", None) if geometry else None
+    horizon_y = getattr(geometry, "horizon_y", None) if geometry else None
+    oriented = shore_y is not None and horizon_y is not None and shore_y > horizon_y
+    if shore_y is None:
+        note = "Scene not calibrated"
+        note_color = (148, 163, 184)
+    elif not oriented:
+        note = "! Inverted scene"
+        note_color = (113, 113, 248)
+    else:
+        note = f"Shore Y~{int(shore_y)}px (tower view)"
+        note_color = (148, 163, 184)
+    cv2.putText(frame, note, (x0 + 10, y0 + box_h - 10),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.42, note_color, 1, cv2.LINE_AA)
 
 # --- Initialize modules ---
 # Use config so we default to fine-tuned best.pt when it exists (assessment / production)
@@ -90,10 +147,15 @@ from config import (
     DETECTOR_TYPE,
     MODEL_NAME,
     CONF_THRESHOLD,
+    MIN_SIZE_RATIO,
+    MAX_SIZE_RATIO,
+    WATER_ZONE_RATIO,
+    MAX_STALENESS,
+    TRACKER_IOU_THRESHOLD,
+    TRACKER_BACKEND,
+    MULTI_SCALE_DETECTION,
     IOU_THRESHOLD,
     INFERENCE_IMGSZ,
-    TRACKER_IOU_THRESHOLD,
-    MAX_STALENESS,
     ENABLE_POSE,
 )
 print(f"Initializing detector: {DETECTOR_TYPE}...")
@@ -118,10 +180,13 @@ if ENABLE_POSE:
     print("✅ Pose estimation enabled for drowning detection")
 
 print("Initializing person tracker...")
+# Wire config thresholds into production tracker (defaults match PersonTracker.__init__)
 tracker = PersonTracker(
     max_staleness=MAX_STALENESS,
     iou_threshold=TRACKER_IOU_THRESHOLD,
+    backend=TRACKER_BACKEND,
 )
+print(f"Tracker config: backend={tracker.backend}, max_staleness={MAX_STALENESS}s, iou_threshold={TRACKER_IOU_THRESHOLD}")
 
 print("Initializing behavior analyzer...")
 behavior_analyzer = BehaviorAnalyzer()
@@ -152,7 +217,10 @@ print("✅ Alert engine ready with hysteresis and throttling")
 
 ingest_client = None
 if SEND_TO_BACKEND:
-    ingest_client = AsyncIngestClient(f"{BACKEND_URL}/api/data/ingest")
+    ingest_client = AsyncIngestClient(
+        f"{BACKEND_URL}/api/data/ingest",
+        headers=INGEST_HEADERS,
+    )
     print(f"Ingest client posting to {BACKEND_URL}/api/data/ingest (non-blocking)")
 
 # Water analyzer will be initialized after we get first frame
@@ -259,14 +327,17 @@ try:
         try:
             # ⚡ PERFORMANCE: Conditional multi-scale detection
             if isinstance(yolo_model, Detector):
-                # First pass: normal confidence
+                # First pass: normal confidence (configurable via CONF_THRESHOLD env)
                 raw_detections = yolo_model.detect_people(
                     frame, conf_thres=CONF_THRESHOLD, iou_thres=IOU_THRESHOLD
                 )
                 
-                # Second pass: ONLY if multi-scale is enabled (slow but catches far swimmers)
+                # Second pass: lower confidence for small/far people (IoU-deduped below)
                 if MULTI_SCALE_DETECTION:
-                    far_detections = yolo_model.detect_people(frame, conf_thres=0.3, min_size=20)
+                    far_conf = max(0.12, CONF_THRESHOLD - 0.10)
+                    far_detections = yolo_model.detect_people(
+                        frame, conf_thres=far_conf, min_size=12
+                    )
                     all_detections = raw_detections + far_detections
                 else:
                     all_detections = raw_detections
@@ -307,7 +378,10 @@ try:
                 raw_detections, 
                 frame, 
                 FRAME_SHAPE,
-                strict_mode=False  # Don't require water detection (too strict for some videos)
+                strict_mode=False,  # Don't require water detection (too strict for some videos)
+                min_size_ratio=MIN_SIZE_RATIO,
+                max_size_ratio=MAX_SIZE_RATIO,
+                water_zone_ratio=WATER_ZONE_RATIO,
             )
         except Exception as e:
             if frame_idx % 60 == 0:  # Log errors occasionally
@@ -626,6 +700,9 @@ try:
             frame = scene_analyzer.draw_scene_geometry(frame, scene_geometry)
             # Draw water zones
             frame = water_analyzer.draw_zones(frame, alpha=0.4)
+            # 🧭 Draw the risk legend + scene-orientation badge so a peer reviewer
+            # can read what the AI is assuming without having to look at code.
+            _draw_legend(frame, scene_geometry)
         
         # --- e.1 Draw bounding boxes with LIFEGUARD-FRIENDLY risk hierarchy ---
         # Sort by risk (HIGH first) so they're drawn on top
@@ -833,11 +910,8 @@ try:
                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
 
         # --- g. Display the frame (only if SHOW_WINDOW is enabled) ---
-        if SHOW_WINDOW:
-            cv2.imshow("Swimmer Tracking", frame_with_overlay)
-            if cv2.waitKey(1) & 0xFF == ord('q'):
-                break
-        
+        # waitKey is handled once below with OUTPUT_FPS pacing (avoid double waitKey per frame)
+
         # Console output every 30 frames with detailed stats
         if frame_idx % 30 == 0:
             # Calculate average confidence
@@ -877,10 +951,11 @@ try:
                     frame_timestamp
                 ])
 
-        # Pace the preview window only. Headless upload used to wait 100 ms
-        # per processed frame (OUTPUT_FPS=10) even when no window was open.
+        # GUI event pump + pacing when a window is shown. Headless/web-only: do NOT use
+        # cv2.waitKey every frame — it can throttle ~OUTPUT_FPS ms/frame and skew ingest timing.
         if SHOW_WINDOW:
-            key = cv2.waitKey(int(1000 / max(OUTPUT_FPS, 1))) & 0xFF
+            cv2.imshow("Swimmer Tracking", frame_with_overlay)
+            key = cv2.waitKey(max(1, int(1000 // OUTPUT_FPS))) & 0xFF
             if key == 27 or key == ord('q'):
                 print("Exiting main loop.")
                 break

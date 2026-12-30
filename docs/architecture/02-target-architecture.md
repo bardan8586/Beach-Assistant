@@ -108,7 +108,7 @@ flowchart LR
 | Service | Responsibility | Tech direction |
 |---------|----------------|----------------|
 | **Detection** | Person / swimmer classes | YOLOv8/11 fine-tuned per domain; versioned weights |
-| **Tracking** | Stable track IDs | ByteTrack / BoT-SORT; re-ID on occlusion |
+| **Tracking** | Stable track IDs | Keep Norfair until measured; optional future ByteTrack/BoT-SORT A/B (`docs/eval/bytetrack-experiment-prep.md`) |
 | **Scene** | Shore, horizon, static zones | CV + optional homography from calibration UI |
 | **Behavior** | Motion, velocity, stationarity | Kalman + optical flow supplement |
 | **Pose** | Distress cues | Staged on high-risk only (keep current pattern) |

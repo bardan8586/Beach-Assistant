@@ -1,0 +1,101 @@
+[
+  {
+    "clip": "crowd_sunny_waves",
+    "model": "YOLOv8 best.pt (v2)",
+    "precision": 0.8088235294117647,
+    "recall": 0.8461538461538461,
+    "f1": 0.8270676691729324,
+    "tp": 110,
+    "fp": 26,
+    "fn": 20,
+    "ms_per_frame": null
+  },
+  {
+    "clip": "crowd_sunny_waves",
+    "model": "RF-DETR Nano (0.25)",
+    "precision": 0.3719806763285024,
+    "recall": 0.5923076923076923,
+    "f1": 0.45697329376854595,
+    "tp": 77,
+    "fp": 130,
+    "fn": 53,
+    "ms_per_frame": 537.7
+  },
+  {
+    "clip": "crowd_sunny_waves",
+    "model": "RF-DETR Nano (0.35)",
+    "precision": 0.5098039215686274,
+    "recall": 0.4,
+    "f1": 0.4482758620689655,
+    "tp": 52,
+    "fp": 50,
+    "fn": 78,
+    "ms_per_frame": 34.0
+  },
+  {
+    "clip": "crowd_tourists_swim",
+    "model": "YOLOv8 best.pt (v2)",
+    "precision": 0.770949720670391,
+    "recall": 0.971830985915493,
+    "f1": 0.8598130841121496,
+    "tp": 138,
+    "fp": 41,
+    "fn": 4,
+    "ms_per_frame": null
+  },
+  {
+    "clip": "crowd_tourists_swim",
+    "model": "RF-DETR Nano (0.25)",
+    "precision": 0.45180722891566266,
+    "recall": 0.528169014084507,
+    "f1": 0.48701298701298695,
+    "tp": 75,
+    "fp": 91,
+    "fn": 67,
+    "ms_per_frame": 31.9
+  },
+  {
+    "clip": "crowd_tourists_swim",
+    "model": "RF-DETR Nano (0.35)",
+    "precision": 0.7037037037037037,
+    "recall": 0.4014084507042254,
+    "f1": 0.5112107623318385,
+    "tp": 57,
+    "fp": 24,
+    "fn": 85,
+    "ms_per_frame": 31.7
+  },
+  {
+    "clip": "children_ocean_swim",
+    "model": "YOLOv8 best.pt (v2)",
+    "precision": 0.8181818181818182,
+    "recall": 1.0,
+    "f1": 0.9,
+    "tp": 18,
+    "fp": 4,
+    "fn": 0,
+    "ms_per_frame": null
+  },
+  {
+    "clip": "children_ocean_swim",
+    "model": "RF-DETR Nano (0.25)",
+    "precision": 0.16129032258064516,
+    "recall": 0.5555555555555556,
+    "f1": 0.25,
+    "tp": 10,
+    "fp": 52,
+    "fn": 8,
+    "ms_per_frame": 30.4
+  },
+  {
+    "clip": "children_ocean_swim",
+    "model": "RF-DETR Nano (0.35)",
+    "precision": 0.2,
+    "recall": 0.5555555555555556,
+    "f1": 0.29411764705882354,
+    "tp": 10,
+    "fp": 40,
+    "fn": 8,
+    "ms_per_frame": 30.5
+  }
+]

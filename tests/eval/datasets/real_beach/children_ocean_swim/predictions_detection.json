@@ -1,0 +1,147 @@
+{
+  "model_id": "/Users/bardankarki/Desktop/Beach Assistant/ai/runs/detect/runs-mai600/roboflow_v2_yolov8n_e5/weights/best.pt",
+  "pretrained_note": "fine-tuned YOLOv8n best.pt",
+  "confidence_threshold": 0.35,
+  "frames": [
+    {
+      "frame_index": 0,
+      "objects": [
+        {
+          "bbox": [
+            509,
+            539,
+            551,
+            666
+          ],
+          "confidence": 0.8581217527389526,
+          "class_name": "out of water"
+        }
+      ]
+    },
+    {
+      "frame_index": 24,
+      "objects": [
+        {
+          "bbox": [
+            505,
+            535,
+            547,
+            666
+          ],
+          "confidence": 0.6686474084854126,
+          "class_name": "out of water"
+        }
+      ]
+    },
+    {
+      "frame_index": 72,
+      "objects": [
+        {
+          "bbox": [
+            478,
+            543,
+            511,
+            667
+          ],
+          "confidence": 0.8098103404045105,
+          "class_name": "out of water"
+        }
+      ]
+    },
+    {
+      "frame_index": 120,
+      "objects": [
+        {
+          "bbox": [
+            482,
+            547,
+            513,
+            665
+          ],
+          "confidence": 0.7080211639404297,
+          "class_name": "out of water"
+        }
+      ]
+    },
+    {
+      "frame_index": 121,
+      "objects": [
+        {
+          "bbox": [
+            482,
+            547,
+            512,
+            663
+          ],
+          "confidence": 0.7436113953590393,
+          "class_name": "out of water"
+        }
+      ]
+    },
+    {
+      "frame_index": 168,
+      "objects": [
+        {
+          "bbox": [
+            479,
+            546,
+            510,
+            665
+          ],
+          "confidence": 0.6159602999687195,
+          "class_name": "out of water"
+        }
+      ]
+    },
+    {
+      "frame_index": 216,
+      "objects": [
+        {
+          "bbox": [
+            475,
+            548,
+            508,
+            676
+          ],
+          "confidence": 0.8066431283950806,
+          "class_name": "out of water"
+        },
+        {
+          "bbox": [
+            347,
+            589,
+            382,
+            649
+          ],
+          "confidence": 0.5075156688690186,
+          "class_name": "out of water"
+        }
+      ]
+    },
+    {
+      "frame_index": 241,
+      "objects": [
+        {
+          "bbox": [
+            478,
+            550,
+            511,
+            669
+          ],
+          "confidence": 0.743243396282196,
+          "class_name": "out of water"
+        },
+        {
+          "bbox": [
+            386,
+            576,
+            409,
+            645
+          ],
+          "confidence": 0.4721977412700653,
+          "class_name": "out of water"
+        }
+      ]
+    }
+  ]
+}

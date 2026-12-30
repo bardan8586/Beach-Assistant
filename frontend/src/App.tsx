@@ -81,7 +81,10 @@ function App() {
         const cam = (fr?.camera_id ?? (message as { camera_id?: string }).camera_id) || selectedCamera
 
         if (alertsList && Array.isArray(alertsList)) {
-          setAlerts(alertsList)
+          setAlerts((prev) => {
+            const ackIds = new Set(prev.filter((a) => a.acknowledged).map((a) => a.alert_id))
+            return alertsList.map((a) => (ackIds.has(a.alert_id) ? { ...a, acknowledged: true } : a))
+          })
           alertsList.forEach((alert: { alert_id: string; level: string; swimmer_id: number; zone: string; action_recommended: string; acknowledged?: boolean }) => {
             if (!alert.acknowledged && (alert.level === 'emergency' || alert.level === 'alert')) {
               audioAlertService.speakAlert(alert.swimmer_id, alert.level, alert.zone, alert.action_recommended, alert.alert_id)

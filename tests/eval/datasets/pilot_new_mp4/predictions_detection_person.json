@@ -1,0 +1,104 @@
+{
+  "model_id": "/Users/bardankarki/Desktop/Beach Assistant/ai/runs/detect/runs-mai600/roboflow_v2_yolov8n_e5/weights/best.pt",
+  "pretrained_note": "beach/pool fine-tuned YOLOv8n best.pt (production baseline)",
+  "confidence_threshold": 0.35,
+  "source_type_note": "predictions on pilot clip; not real_annotated proof",
+  "frames": [
+    {
+      "frame_index": 0,
+      "objects": [
+        {
+          "bbox": [
+            1106,
+            405,
+            1145,
+            449
+          ],
+          "confidence": 0.39942488074302673,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        }
+      ]
+    },
+    {
+      "frame_index": 24,
+      "objects": [
+        {
+          "bbox": [
+            757,
+            368,
+            839,
+            403
+          ],
+          "confidence": 0.38198673725128174,
+          "class_name": "person",
+          "class_name_original": "swimming"
+        }
+      ]
+    },
+    {
+      "frame_index": 48,
+      "objects": []
+    },
+    {
+      "frame_index": 72,
+      "objects": [
+        {
+          "bbox": [
+            407,
+            515,
+            445,
+            609
+          ],
+          "confidence": 0.8121791481971741,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        }
+      ]
+    },
+    {
+      "frame_index": 120,
+      "objects": [
+        {
+          "bbox": [
+            728,
+            439,
+            785,
+            480
+          ],
+          "confidence": 0.5942862033843994,
+          "class_name": "person",
+          "class_name_original": "swimming"
+        },
+        {
+          "bbox": [
+            1100,
+            402,
+            1138,
+            449
+          ],
+          "confidence": 0.43065884709358215,
+          "class_name": "person",
+          "class_name_original": "swimming"
+        }
+      ]
+    },
+    {
+      "frame_index": 239,
+      "objects": [
+        {
+          "bbox": [
+            376,
+            511,
+            417,
+            616
+          ],
+          "confidence": 0.9283646941184998,
+          "class_name": "person",
+          "class_name_original": "out of water"
+        }
+      ]
+    }
+  ],
+  "class_mapping_note": "class_name remapped to person for localization PR/mAP on this pilot"
+}

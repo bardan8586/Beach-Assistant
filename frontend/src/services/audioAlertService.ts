@@ -24,9 +24,11 @@ class AudioAlertService {
   
   private initialize() {
     if (!this.audioContext) {
-      const Ctx = window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
-      if (!Ctx) return
-      this.audioContext = new Ctx()
+      const AudioCtor =
+        window.AudioContext ||
+        (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+      if (!AudioCtor) return
+      this.audioContext = new AudioCtor()
     }
   }
   
