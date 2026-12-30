@@ -48,6 +48,8 @@ export interface SwimmerData {
   distance_from_shore?: number | null;
   /** Current velocity (pixels/second) */
   velocity?: number;
+  /** Canonical detector class: drowning, swimming, out_of_water, or person */
+  detection_class?: string;
 }
 
 /**
@@ -152,6 +154,68 @@ export interface FrameResult {
   processed_at?: string;
   /** System mode: playback or live */
   system_mode?: 'playback' | 'live';
+}
+
+/**
+ * Helper function to convert legacy swimmer data to FrameResult format
+ * For backward compatibility during migration
+ */
+export function legacyToFrameResult(legacyData: {
+  video_width?: number
+  video_height?: number
+  video_id?: string
+  camera_id?: string
+  frame_index?: number
+  timestamp_ms?: number
+  scene?: FrameResult['scene']
+  metrics?: FrameResult['metrics']
+  system_mode?: FrameResult['system_mode']
+  swimmers?: Array<{
+    id?: number
+    bbox?: { x?: number; y?: number; w?: number; h?: number }
+    confidence?: number
+    risk_score?: number
+    risk_level?: string
+    behavior?: string
+    zone?: string
+    time_in_water?: number
+    distance_from_shore?: number
+    velocity?: number
+  }>
+}): FrameResult {
+  const videoWidth = legacyData.video_width || 1280;
+  const videoHeight = legacyData.video_height || 720;
+  
+  const swimmers: SwimmerData[] = (legacyData.swimmers || []).map((s) => ({
+    track_id: s.id || 0,
+    bbox: {
+      x: s.bbox?.x || 0,
+      y: s.bbox?.y || 0,
+      w: s.bbox?.w || 0,
+      h: s.bbox?.h || 0,
+    },
+    confidence: s.confidence || 0.0,
+    risk_score: s.risk_score || 0,
+    risk_level: (s.risk_level === 'MEDIUM' || s.risk_level === 'HIGH' || s.risk_level === 'CRITICAL') ? s.risk_level : 'LOW',
+    behavior: s.behavior === 'STATIONARY' || s.behavior === 'ERRATIC' || s.behavior === 'RAPID' ? s.behavior : 'NORMAL',
+    zone: s.zone === 'CAUTION' || s.zone === 'DANGER' ? s.zone : 'SAFE',
+    time_in_water: s.time_in_water || 0.0,
+    distance_from_shore: s.distance_from_shore,
+    velocity: s.velocity || 0.0,
+  }));
+  
+  return {
+    video_id: legacyData.video_id || 'unknown',
+    camera_id: legacyData.camera_id || 'cam_001',
+    frame_index: legacyData.frame_index || 0,
+    timestamp_ms: legacyData.timestamp_ms || 0,
+    video_width: videoWidth,
+    video_height: videoHeight,
+    swimmers,
+    scene: legacyData.scene,
+    metrics: legacyData.metrics,
+    system_mode: legacyData.system_mode || 'playback',
+  };
 }
 
 /**

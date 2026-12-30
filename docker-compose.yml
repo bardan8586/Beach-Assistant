@@ -1,6 +1,9 @@
 # Full stack: MongoDB + API (with AI pipeline) + dashboard.
 #   INGEST_TOKEN=$(openssl rand -hex 32) docker compose up --build
 # Dashboard: http://localhost:8080   API: http://localhost:8000/docs
+#
+# Main also ships a root Dockerfile (torch) and Dockerfile.render (ONNX) for
+# hosted deploys. This compose file keeps the 19 Dec local stack: API+AI, web, Mongo.
 services:
   mongo:
     image: mongo:7
@@ -22,11 +25,15 @@ services:
       mongo:
         condition: service_healthy
     environment:
+      PORT: "8000"
       MONGODB_URL: mongodb://mongo:27017
       INGEST_TOKEN: ${INGEST_TOKEN:?Set INGEST_TOKEN (e.g. openssl rand -hex 32)}
-      ALLOWED_ORIGINS: '["${PUBLIC_WEB_URL:-http://localhost:8080}"]'
+      ALLOWED_ORIGINS: ${PUBLIC_WEB_URL:-http://localhost:8080}
       MAX_CONCURRENT_JOBS: ${MAX_CONCURRENT_JOBS:-1}
       MAX_UPLOAD_VIDEO_BYTES: ${MAX_UPLOAD_VIDEO_BYTES:-52428800}
+      ENABLE_POSE: "false"
+      SHOW_WINDOW: "false"
+      FRAME_SKIP: "2"
     volumes:
       - uploads:/data/uploads
     ports:

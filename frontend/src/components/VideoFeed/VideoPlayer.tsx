@@ -31,6 +31,7 @@ function riskColor(level: string | undefined): string {
 interface VideoPlayerProps {
   frameResults: FrameResult[]
   showBoundingBoxes: boolean
+  showHeatmap?: boolean
   showZones: boolean
   cameraId: string
   videoUrl?: string
@@ -44,6 +45,7 @@ interface VideoPlayerProps {
 export default function VideoPlayer({
   frameResults,
   showBoundingBoxes,
+  showHeatmap = false,
   showZones,
   cameraId,
   videoUrl,
@@ -375,7 +377,7 @@ export default function VideoPlayer({
       ctx.fillText(note, lx + 12, ly + legendH - 10)
     }
 
-  }, [currentFrameResult, showBoundingBoxes, showZones, videoDimensions, highlightedTrackId])
+  }, [currentFrameResult, showBoundingBoxes, showHeatmap, showZones, videoDimensions, highlightedTrackId])
 
   const swimmerCount = currentFrameResult?.swimmers?.length ?? 0
   const activeAlerts = currentFrameResult?.alerts?.length ?? 0

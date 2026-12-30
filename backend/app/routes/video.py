@@ -8,6 +8,7 @@ from fastapi import APIRouter, UploadFile, File, HTTPException
 from fastapi.responses import JSONResponse
 import os
 import shutil
+import sys
 from pathlib import Path
 import uuid
 import subprocess
@@ -18,6 +19,8 @@ import json
 from typing import Optional
 from app.utils import results_storage
 from app.utils.results_storage import is_valid_video_id
+from app.utils.ai_runtime import required_ai_modules
+from app.utils.uploads import safe_video_suffix, video_upload_error
 from app.config import settings
 
 logger = logging.getLogger(__name__)
@@ -37,12 +40,13 @@ def _require_video_id(video_id: str) -> None:
 
 
 def _ai_python_cmd() -> str:
-    if settings.AI_PYTHON:
-        return settings.AI_PYTHON
+    ai_python = (os.environ.get("AI_PYTHON") or settings.AI_PYTHON or "").strip()
+    if ai_python:
+        return ai_python
     ai_venv_python = PROJECT_ROOT / "ai" / "venv" / "bin" / "python"
     if ai_venv_python.exists():
         return str(ai_venv_python)
-    return "python3" if shutil.which("python3") else "python"
+    return sys.executable or ("python3" if shutil.which("python3") else "python")
 
 
 def _active_job_count() -> int:
@@ -58,9 +62,10 @@ def _run_ai_preflight(python_cmd: str) -> dict:
     Why: avoids "started processing" but no frames due to missing deps (cv2/torch/ultralytics).
     Returns a JSON-serializable dict with import results.
     """
+    modules = required_ai_modules()
     probe_code = r"""
-import json, sys, importlib, platform
-mods = ["cv2", "torch", "ultralytics"]
+import json, sys, importlib, platform, os
+mods = [m for m in os.environ.get("AI_PREFLIGHT_MODULES", "").split(",") if m]
 out = {
   "executable": sys.executable,
   "version": sys.version,
@@ -75,11 +80,14 @@ for m in mods:
     out["imports"][m] = {"ok": False, "error": str(e)}
 print(json.dumps(out))
 """
+    probe_env = os.environ.copy()
+    probe_env["AI_PREFLIGHT_MODULES"] = ",".join(modules)
     completed = subprocess.run(
         [python_cmd, "-c", probe_code],
         capture_output=True,
         text=True,
         timeout=20,
+        env=probe_env,
     )
     stdout = (completed.stdout or "").strip()
     stderr = (completed.stderr or "").strip()
@@ -120,12 +128,13 @@ async def upload_video(file: UploadFile = File(...)):
         - video_path: Path where video is stored
     """
     try:
-        file_extension = Path(file.filename or "").suffix.lower()
-        if file_extension not in ALLOWED_VIDEO_EXTENSIONS:
+        upload_error = video_upload_error(file.filename, file.content_type)
+        if upload_error:
             raise HTTPException(
                 status_code=415,
                 detail={
                     "error": "unsupported_video_type",
+                    "message": upload_error,
                     "allowed": sorted(ALLOWED_VIDEO_EXTENSIONS),
                 },
             )
@@ -153,6 +162,7 @@ async def upload_video(file: UploadFile = File(...)):
         video_dir = results_storage.create_video_directory(video_id)
 
         # Save video file in the video directory
+        file_extension = safe_video_suffix(file.filename or "video.mp4")
         video_filename = f"video{file_extension}"
         video_path = video_dir / video_filename
 
@@ -302,11 +312,23 @@ async def process_video(video_id: str, camera_id: Optional[str] = None, show_win
         # If enabled, the AI subprocess will open a local OpenCV window (cv2.imshow).
         # Note: this only appears on the machine running the backend/AI with a GUI session.
         env["SHOW_WINDOW"] = "true" if show_window else "false"
+        env["PYTHONUNBUFFERED"] = "1"
         if settings.INGEST_TOKEN:
             env["INGEST_TOKEN"] = settings.INGEST_TOKEN
 
-        python_cmd = _ai_python_cmd()
-        logger.info(f"Using AI Python: {python_cmd}")
+        # Prefer a local AI venv, then this API process, then python3 on PATH.
+        # Render's slim image has no ai/venv and no torch; sys.executable is that image.
+        ai_python = (os.environ.get("AI_PYTHON") or settings.AI_PYTHON or "").strip()
+        ai_venv_python = project_root / "ai" / "venv" / "bin" / "python"
+        if ai_python:
+            python_cmd = ai_python
+            logger.info(f"Using AI_PYTHON: {python_cmd}")
+        elif ai_venv_python.exists():
+            python_cmd = str(ai_venv_python)
+            logger.info(f"Using AI venv Python: {python_cmd}")
+        else:
+            python_cmd = sys.executable or ("python3" if shutil.which("python3") else "python")
+            logger.info(f"Using API interpreter for the worker: {python_cmd}")
 
         # Preflight AI environment so we fail fast with a helpful message.
         try:
