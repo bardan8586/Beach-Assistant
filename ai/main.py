@@ -324,6 +324,7 @@ try:
         orig_frame = frame.copy()
 
         # --- b. Detect swimmers ---
+        raw_detections = []
         try:
             # ⚡ PERFORMANCE: Conditional multi-scale detection
             if isinstance(yolo_model, Detector):
@@ -389,7 +390,11 @@ try:
             detections = []  # Continue with empty detections
 
         # --- c. Track swimmers ---
-        tracked_people = tracker.update(detections, timestamp=frame_timestamp)
+        retained_tracks = tracker.update(detections, timestamp=frame_timestamp)
+        active_track_ids = [person.track_id for person in retained_tracks]
+        # Retain history through short occlusions, but do not treat old boxes as
+        # current observations or feed them into motion, risk or calibration.
+        tracked_people = [person for person in retained_tracks if person.observed]
         # tracked_people: List[TrackedPerson] (has .track_id, .bbox, ...)
         
         # --- c.1 SMART STAGED ANALYSIS: Only run pose on high-risk swimmers ---
@@ -475,10 +480,9 @@ try:
             advanced_tracker.update_trajectory(person.track_id, center, frame_timestamp)
         
         # --- c.4 Analyze swimmer behavior and calculate risk ---
-        active_track_ids = []
         active_alerts_temp = []  # Collect alerts during processing
         for person in tracked_people:
-            active_track_ids.append(person.track_id)
+            x1, y1, x2, y2 = person.bbox  # This swimmer, not the previous loop's last swimmer
             
             # Get zone for this swimmer
             zone = water_analyzer.get_zone_for_bbox(person.bbox)

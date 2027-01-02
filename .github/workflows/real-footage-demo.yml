@@ -1,0 +1,66 @@
+name: real-footage-operator-demo
+on:
+  pull_request:
+    paths:
+      - 'scripts/render_operator_demo.py'
+      - '.github/workflows/real-footage-demo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install video encoder
+        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Retrieve licensed real beach footage
+        run: |
+          mkdir -p demo-output
+          curl -fL --retry 3 --max-time 90 -A 'BeachAssistantResearch/1.0 (github.com/bardan8586/Beach-Assistant)' 'https://upload.wikimedia.org/wikipedia/commons/5/50/Seaside_Italy_Video.webm' -o source.webm
+          echo 'a817321321b9b48a4963ebc6f01461108c3cd4f3  source.webm' | sha1sum -c -
+          ffmpeg -hide_banner -loglevel error -y -i source.webm -t 12 -an -vf 'scale=854:480,fps=12' -c:v libx264 -pix_fmt yuv420p demo-output/source.mp4
+          printf '%s\n' 'Source: Seaside Italy Video.webm by E.Guggenbichler, Wikimedia Commons.' 'https://commons.wikimedia.org/wiki/File:Seaside_Italy_Video.webm' 'CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/' 'Changes: trimmed, muted, re-encoded, and annotated with actual Beach Assistant model output.' 'The annotated video is distributed under CC BY-SA 4.0. No endorsement implied. Experimental person detection and heuristic risk only.' > demo-output/CREDITS.txt
+      - name: Build actual free-tier inference image
+        run: docker build -f Dockerfile.render -t beach-demo .
+      - name: Run inference through application API
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name beach-demo-api --memory=512m --memory-swap=512m --cpus=1 -e ENVIRONMENT=production -e INGEST_TOKEN=ci-demo-only -p 127.0.0.1:10000:10000 beach-demo
+          trap 'docker logs --tail 200 beach-demo-api || true; docker rm -f beach-demo-api || true' EXIT
+          api=http://127.0.0.1:10000
+          curl -fsS --retry 30 --retry-all-errors --retry-delay 2 --max-time 5 "$api/health" | tee demo-output/health.json
+          curl -fsS --max-time 60 -F 'file=@demo-output/source.mp4;type=video/mp4' "$api/api/video/upload" > /tmp/upload.json
+          vid=$(python -c 'import json; print(json.load(open("/tmp/upload.json"))["video_id"])')
+          curl -fsS --max-time 120 -X POST "$api/api/video/process/$vid" > /tmp/process.json
+          for i in $(seq 1 120); do
+            curl -fsS --max-time 10 "$api/api/video/status/$vid" > /tmp/status.json
+            status=$(python -c 'import json; print(json.load(open("/tmp/status.json"))["status"])')
+            if [[ "$status" == completed ]]; then break; fi
+            sleep 2
+          done
+          python -c 'import json; d=json.load(open("/tmp/status.json")); assert d["status"]=="completed" and d["return_code"]==0,d'
+          curl -fsS --max-time 30 "$api/api/video/$vid/results" > demo-output/results.json
+      - name: Render video from actual inference results
+        run: |
+          cp scripts/render_operator_demo.py demo-output/
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/demo-output:/work" --entrypoint python beach-demo /work/render_operator_demo.py /work/source.mp4 /work/results.json /work/raw.mp4 --credit 'E.Guggenbichler / Wikimedia Commons / CC BY-SA 4.0 (modified)' | tee demo-output/render-summary.json
+          ffmpeg -hide_banner -loglevel error -y -i demo-output/raw.mp4 -c:v libx264 -crf 20 -pix_fmt yuv420p -movflags +faststart demo-output/Beach-Assistant-operator-demo.mp4
+          ffmpeg -hide_banner -loglevel error -y -ss 3 -i demo-output/Beach-Assistant-operator-demo.mp4 -frames:v 1 demo-output/operator-demo-still.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-operator-demo
+          path: |
+            demo-output/Beach-Assistant-operator-demo.mp4
+            demo-output/operator-demo-still.png
+            demo-output/results.json
+            demo-output/render-summary.json
+            demo-output/health.json
+            demo-output/CREDITS.txt
+          if-no-files-found: warn
+          retention-days: 7

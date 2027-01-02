@@ -13,7 +13,9 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install test dependencies
-        run: pip install pytest numpy requests pydantic pydantic-settings
+        run: pip install pytest 'numpy<2' requests pydantic pydantic-settings norfair==2.2.0
+      - name: Verify tracker dependency
+        run: python -c 'import norfair'
       - name: Unit tests
         run: python -m pytest tests -q
 

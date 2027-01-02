@@ -13,6 +13,7 @@
 import { useRef, useEffect, useState, useMemo } from 'react'
 import type { FrameResult, SwimmerData } from '../../types/frameResult'
 import { API_BASE_URL } from '../../utils/constants'
+import TrackIntelligence from './TrackIntelligence'
 
 // Risk-based colors for lifeguard decision-making.
 // Backend emits UPPER-CASE risk_level ('LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL');
@@ -62,6 +63,15 @@ export default function VideoPlayer({
   
   // Playback frame (timestamp-synced to the <video> head)
   const [playbackFrame, setPlaybackFrame] = useState<FrameResult | null>(null)
+  const [viewport, setViewport] = useState({width: 0, height: 0})
+  const [showTrails, setShowTrails] = useState(true)
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+    const observer = new ResizeObserver(([entry]) => setViewport({width: entry.contentRect.width, height: entry.contentRect.height}))
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   // Video dimensions from FrameResult (source of truth) — derived to avoid setState in effect
   const videoDimensions = useMemo(() => {
@@ -85,12 +95,12 @@ export default function VideoPlayer({
     return latest
   }, [isLive, frameResults])
 
-  const currentFrameResult = isLive ? liveFrame : playbackFrame
+  const currentFrameResult = frameResults.length === 0 ? null : isLive && !videoUrl ? liveFrame : playbackFrame && frameResults[0].video_id === playbackFrame.video_id ? playbackFrame : null
 
   // 🎯 PLAYBACK SYNC: match overlays to the <video> playback head using timestamp
   // (or frame_index fallback). Disabled while live (handled by the effect above).
   useEffect(() => {
-    if (isLive) return
+    if (isLive && !videoUrl) return
     const video = videoRef.current
     if (!video || frameResults.length === 0) return
 
@@ -129,12 +139,8 @@ export default function VideoPlayer({
         }
       }
 
-      if (closestFrame) {
-        const next = closestFrame
-        setPlaybackFrame((prev) =>
-          prev && prev.frame_index === next.frame_index ? prev : next,
-        )
-      }
+      const next = closestFrame && (!useTimestampSync || Math.abs(closestFrame.timestamp_ms-currentTimeMs) <= 500) ? closestFrame : null
+      setPlaybackFrame(prev => prev === next ? prev : next)
 
       animationFrameRef.current = requestAnimationFrame(syncFrameToVideoTime)
     }
@@ -145,7 +151,7 @@ export default function VideoPlayer({
         cancelAnimationFrame(animationFrameRef.current)
       }
     }
-  }, [isLive, frameResults, videoRef])
+  }, [isLive, frameResults, videoRef, videoUrl])
 
   // 🎨 PIXEL-PERFECT RENDERING (Task 1.4)
   // Draws bounding boxes with exact coordinate mapping
@@ -171,72 +177,49 @@ export default function VideoPlayer({
     // 🔑 CRITICAL: Calculate scaling from VIDEO coordinates to CANVAS coordinates
     // videoDimensions = original AI processing resolution (from FrameResult)
     // canvas.width/height = current display size
-    const scaleX = canvas.width / videoDimensions.width
-    const scaleY = canvas.height / videoDimensions.height
+    const scale = Math.min(canvas.width / videoDimensions.width, canvas.height / videoDimensions.height)
+    const scaleX = scale
+    const scaleY = scale
+    const displayW = videoDimensions.width * scale
+    const displayH = videoDimensions.height * scale
+    ctx.save()
+    ctx.translate((canvas.width-displayW)/2, (canvas.height-displayH)/2)
+    ctx.beginPath()
+    ctx.rect(0,0,displayW,displayH)
+    ctx.clip()
 
-    // Scene awareness: the AI emits shore_line_y and horizon_y in *video* px.
-    // We expose them honestly so the operator knows what assumption is in play.
-    // The model expects a tower-mounted camera with shore at the bottom of frame
-    // and water above it — flag inverted clips in the legend instead of silently
-    // mislabelling risk.
     const scene = currentFrameResult.scene
     const shoreYpx = scene?.shore_line_y ?? null
     const horizonYpx = scene?.horizon_y ?? null
-    const sceneOriented =
-      shoreYpx != null && horizonYpx != null ? shoreYpx > horizonYpx : true
-
-    if (showZones && shoreYpx != null) {
-      const shoreY = shoreYpx * scaleY
-      const hzY = horizonYpx != null ? horizonYpx * scaleY : 0
-
-      // Shaded "open water" band between horizon and shore.
-      const grad = ctx.createLinearGradient(0, hzY, 0, shoreY)
-      grad.addColorStop(0, 'rgba(56, 189, 248, 0.05)')   // pale cyan near horizon
-      grad.addColorStop(1, 'rgba(239, 68, 68, 0.18)')    // warning red near shore break
-      ctx.fillStyle = grad
-      ctx.fillRect(0, Math.min(hzY, shoreY), canvas.width, Math.abs(shoreY - hzY))
-
-      // Horizon line — solid, soft cyan.
-      if (horizonYpx != null) {
-        ctx.strokeStyle = 'rgba(125, 211, 252, 0.9)'
-        ctx.lineWidth = 2
-        ctx.setLineDash([])
-        ctx.beginPath()
-        ctx.moveTo(0, hzY)
-        ctx.lineTo(canvas.width, hzY)
-        ctx.stroke()
-        // Label backdrop
-        ctx.fillStyle = 'rgba(2, 6, 23, 0.85)'
-        ctx.fillRect(8, hzY + 4, 92, 20)
-        ctx.fillStyle = 'rgba(125, 211, 252, 1)'
-        ctx.font = 'bold 11px Inter, Arial'
-        ctx.fillText('HORIZON', 14, hzY + 18)
+    if (showZones && shoreYpx != null && horizonYpx != null && shoreYpx > horizonYpx) {
+      ctx.lineWidth=1.5
+      ctx.strokeStyle='#67e8f9'
+      ctx.setLineDash([7,5])
+      for (const y of [shoreYpx,horizonYpx]) {
+        ctx.beginPath();ctx.moveTo(0,y*scaleY);ctx.lineTo(displayW,y*scaleY);ctx.stroke()
       }
-
-      // Shore line — dashed, emerald.
-      ctx.strokeStyle = '#10B981'
-      ctx.lineWidth = 3
-      ctx.setLineDash([12, 6])
-      ctx.beginPath()
-      ctx.moveTo(0, shoreY)
-      ctx.lineTo(canvas.width, shoreY)
-      ctx.stroke()
       ctx.setLineDash([])
-      ctx.fillStyle = 'rgba(2, 6, 23, 0.85)'
-      ctx.fillRect(8, shoreY - 22, 92, 20)
-      ctx.fillStyle = '#10B981'
-      ctx.font = 'bold 11px Inter, Arial'
-      ctx.fillText('SHORE', 14, shoreY - 8)
-
-      // "Deeper water →" direction marker on the right edge so the operator
-      // immediately reads the scene orientation the AI is using.
-      const midY = (hzY + shoreY) / 2
-      ctx.fillStyle = 'rgba(2, 6, 23, 0.75)'
-      ctx.fillRect(canvas.width - 142, midY - 12, 134, 24)
-      ctx.fillStyle = 'rgba(186, 230, 253, 1)'
-      ctx.font = 'bold 11px Inter, Arial'
-      const dirArrow = sceneOriented ? '↑ deeper water' : '↓ deeper (rotated)'
-      ctx.fillText(dirArrow, canvas.width - 134, midY + 4)
+    }
+    if (showTrails) {
+      const now = currentFrameResult.timestamp_ms
+      const recent = frameResults.filter(f => f.timestamp_ms <= now && f.timestamp_ms >= now - 3500)
+      for (const swimmer of currentFrameResult.swimmers) {
+        ctx.strokeStyle = riskColor(swimmer.risk_level)
+        ctx.lineWidth = 2
+        ctx.globalAlpha = 0.8
+        ctx.beginPath()
+        let previous: number | null = null
+        for (const f of recent) {
+          const t = f.swimmers.find(p=>p.track_id===swimmer.track_id)
+          if (!t) {previous=null;continue}
+          const x=(t.bbox.x+t.bbox.w/2)*scaleX, y=(t.bbox.y+t.bbox.h/2)*scaleY
+          if(previous===null || f.timestamp_ms-previous>750) ctx.moveTo(x,y)
+          else ctx.lineTo(x,y)
+          previous=f.timestamp_ms
+        }
+        ctx.stroke()
+      }
+      ctx.globalAlpha=1
     }
 
     if (showBoundingBoxes && currentFrameResult.swimmers) {
@@ -283,19 +266,20 @@ export default function VideoPlayer({
         ctx.strokeRect(scaledX, scaledY, scaledW, scaledH)
         ctx.restore()
 
-        const labelText = `ID:${swimmer.track_id} ${level}`
+        const labelText = `#${swimmer.track_id} · ${Math.round(swimmer.confidence*100)}%`
         ctx.font = 'bold 13px Arial'
         const labelWidth = ctx.measureText(labelText).width + 12
-        const labelHeight = 22
+        const labelHeight = 19
+        const labelY = Math.max(0, scaledY-labelHeight)
         
         ctx.fillStyle = 'rgba(2, 6, 23, 0.92)'
-        ctx.fillRect(scaledX - 2, scaledY - labelHeight - 2, labelWidth + 4, labelHeight + 4)
+        ctx.fillRect(scaledX - 2, labelY - 2, labelWidth + 4, labelHeight + 4)
         ctx.fillStyle = color
-        ctx.fillRect(scaledX, scaledY - labelHeight, labelWidth, labelHeight)
+        ctx.fillRect(scaledX, labelY, labelWidth, labelHeight)
 
         // Draw label text
-        ctx.fillStyle = 'white'
-        ctx.fillText(labelText, scaledX + 6, scaledY - 6)
+        ctx.fillStyle = '#07131e'
+        ctx.fillText(labelText, scaledX + 6, labelY + 13)
         
         // Sub-label: zone + risk score + distance from shore (best-effort) so
         // a peer can read the AI's logic from the screen without guesswork.
@@ -316,73 +300,15 @@ export default function VideoPlayer({
       })
     }
 
-    // Legend (top-right). Frame counters + risk colour key + a one-line scene
-    // sanity check. The orientation note matters: if shore is detected ABOVE
-    // the horizon the clip is rotated relative to what the risk model expects.
-    if (currentFrameResult) {
-      const legendW = 240
-      const legendH = 132
-      const lx = canvas.width - legendW - 12
-      const ly = 12
+    ctx.restore()
 
-      ctx.fillStyle = 'rgba(2, 6, 23, 0.82)'
-      ctx.fillRect(lx, ly, legendW, legendH)
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)'
-      ctx.lineWidth = 1
-      ctx.strokeRect(lx, ly, legendW, legendH)
-
-      ctx.fillStyle = 'rgba(226, 232, 240, 0.95)'
-      ctx.font = 'bold 11px Inter, Arial'
-      ctx.fillText('SCENE & RISK', lx + 12, ly + 18)
-
-      ctx.font = '11px Inter, Arial'
-      ctx.fillStyle = 'rgba(203, 213, 225, 0.95)'
-      ctx.fillText(
-        `Frame ${currentFrameResult.frame_index} · ${(currentFrameResult.timestamp_ms / 1000).toFixed(2)}s`,
-        lx + 12,
-        ly + 36,
-      )
-      ctx.fillText(
-        `Swimmers on screen: ${currentFrameResult.swimmers?.length ?? 0}`,
-        lx + 12,
-        ly + 52,
-      )
-
-      // Risk colour key.
-      const keys: Array<[string, string]> = [
-        ['CRITICAL', '#DC2626'],
-        ['HIGH', '#EF4444'],
-        ['MEDIUM', '#F59E0B'],
-        ['LOW', '#10B981'],
-      ]
-      const swatchX = lx + 12
-      let row = ly + 70
-      ctx.font = '10px Inter, Arial'
-      keys.forEach(([label, col]) => {
-        ctx.fillStyle = col
-        ctx.fillRect(swatchX, row - 8, 10, 10)
-        ctx.fillStyle = 'rgba(226, 232, 240, 0.95)'
-        ctx.fillText(label, swatchX + 16, row)
-        row += 13
-      })
-
-      // Scene-orientation honesty bit.
-      const note = !sceneOriented
-        ? '⚠ Inverted scene: shore above horizon'
-        : shoreYpx != null
-          ? `Shore Y≈${Math.round(shoreYpx)}px · ${sceneOriented ? 'tower view' : 'rotated'}`
-          : 'Scene not calibrated'
-      ctx.fillStyle = !sceneOriented ? 'rgba(248, 113, 113, 1)' : 'rgba(148, 163, 184, 1)'
-      ctx.font = '10px Inter, Arial'
-      ctx.fillText(note, lx + 12, ly + legendH - 10)
-    }
-
-  }, [currentFrameResult, showBoundingBoxes, showHeatmap, showZones, videoDimensions, highlightedTrackId])
+  }, [currentFrameResult, showBoundingBoxes, showHeatmap, showZones, videoDimensions, highlightedTrackId, viewport, showTrails, frameResults])
 
   const swimmerCount = currentFrameResult?.swimmers?.length ?? 0
   const activeAlerts = currentFrameResult?.alerts?.length ?? 0
 
   return (
+    <div>
     <div
       ref={containerRef}
       className="relative aspect-video overflow-hidden rounded-2xl bg-slate-950 ring-1 ring-slate-900/60 shadow-inner"
@@ -437,13 +363,13 @@ export default function VideoPlayer({
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
           </span>
-          LIVE AI
+          PROCESSING
         </div>
       )}
 
       {/* Swimmer count overlay */}
       <div className="absolute top-3 left-3 z-20 space-y-1 rounded-lg bg-black/80 px-3 py-2 backdrop-blur-sm" style={{ borderRadius: 'var(--radius-button)' }}>
-        <p className="text-sm font-semibold text-white">Swimmers: {swimmerCount}</p>
+        <p className="text-sm font-semibold text-white">Detected people: {swimmerCount}</p>
         {activeAlerts > 0 && (
           <p className="animate-pulse text-xs font-medium text-red-400">
             {activeAlerts} active alert{activeAlerts > 1 ? 's' : ''}
@@ -454,30 +380,12 @@ export default function VideoPlayer({
         )}
       </div>
 
-      {/* Water conditions (from scene) */}
-      {currentFrameResult?.scene && (
-        <div className="absolute top-3 right-3 z-20 rounded-lg border border-slate-600 bg-black/80 px-3 py-2 backdrop-blur-sm" style={{ borderRadius: 'var(--radius-button)' }}>
-          <p className="mb-1 text-xs font-medium text-white">Water conditions</p>
-          <div className="text-xs space-y-0.5 text-slate-300">
-            {currentFrameResult.scene.visibility != null && (
-              <div className="flex justify-between gap-4">
-                <span>Visibility</span>
-                <span className="font-medium text-white">
-                  {((currentFrameResult.scene.visibility ?? 0) * 100).toFixed(0)}%
-                </span>
-              </div>
-            )}
-            {currentFrameResult.scene.calm_score != null && (
-              <div className="flex justify-between gap-4">
-                <span>Calm</span>
-                <span className="font-medium text-white">
-                  {((currentFrameResult.scene.calm_score ?? 0) * 100).toFixed(0)}%
-                </span>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
+    </div>
+    <div className="row" style={{marginTop:10,flexWrap:'wrap'}}>
+      <span className="meta">Timestamp-aligned observations · 2D image coordinates</span>
+      <button type="button" className="btn-ghost" onClick={()=>setShowTrails(v=>!v)}>{showTrails?'Trails on':'Trails off'}</button>
+    </div>
+    <TrackIntelligence frames={frameResults} current={currentFrameResult}/>
     </div>
   )
 }

@@ -43,12 +43,14 @@ class TrackedPerson:
                  confidence: float,
                  first_seen: float,
                  last_seen: float,
-                 class_name: str = "person"):
+                 class_name: str = "person",
+                 observed: bool = True):
         self.track_id = track_id
         self.bbox = bbox  # (x1, y1, x2, y2)
         self.confidence = confidence
         self.first_seen = first_seen  # unix timestamp
         self.last_seen = last_seen    # unix timestamp
+        self.observed = observed  # False for retained, unobserved tracks
         self.class_name = class_name  # e.g. Drowning, Swimming, person (from fine-tuned model)
 
     def to_dict(self):
@@ -59,6 +61,7 @@ class TrackedPerson:
             "first_seen": self.first_seen,
             "last_seen": self.last_seen,
             "class_name": self.class_name,
+            "observed": self.observed,
         }
 
 class PersonTracker:
@@ -236,6 +239,7 @@ class PersonTracker:
                 )
                 norfair_detections.append(norfair_det)
 
+            current_observations = {id(det) for det in norfair_detections}
             tracked_objects = self.tracker.update(norfair_detections)
             for obj in tracked_objects:
                 tid = obj.id
@@ -243,9 +247,15 @@ class PersonTracker:
                 bbox = tuple(int(v) for v in detection.data["bbox"])
                 conf = float(detection.data["confidence"])
                 class_name = detection.data.get("class_name", "person")
-                if tid not in self.first_seen:
-                    self.first_seen[tid] = timestamp
-                self.last_seen[tid] = timestamp
+                # Norfair retains last_detection during missed frames. Its old
+                # box/class/confidence are not evidence of a new observation.
+                observed = id(detection) in current_observations
+                if observed:
+                    if tid not in self.first_seen:
+                        self.first_seen[tid] = timestamp
+                    self.last_seen[tid] = timestamp
+                elif tid not in self.last_seen or timestamp - self.last_seen[tid] > self.max_staleness:
+                    continue
                 person = TrackedPerson(
                     track_id=tid,
                     bbox=bbox,
@@ -253,6 +263,7 @@ class PersonTracker:
                     first_seen=self.first_seen[tid],
                     last_seen=self.last_seen[tid],
                     class_name=class_name,
+                    observed=observed,
                 )
                 results.append(person)
 

@@ -12,7 +12,7 @@ const GITHUB = 'https://github.com/bardan8586/Beach-Assistant'
 
 const STATUS_COPY: Record<PatrolState, { title: string; detail: string }> = {
   idle: { title: 'Standby', detail: 'No clip is loaded. Upload patrol footage to start scoring risk.' },
-  clear: { title: 'Clear', detail: 'No open watch, alert, or emergency. Keep looking at the water.' },
+  clear: { title: 'No active flags', detail: 'No current model-generated flags. This does not establish that the water is safe.' },
   watch: { title: 'Watch', detail: 'A track needs a closer look. It is not an emergency yet.' },
   alert: { title: 'Alert', detail: 'A priority alert is open. Acknowledge it or focus the track.' },
   emergency: { title: 'Emergency', detail: 'An unacknowledged emergency is open. This is a prompt to look, not a rescue order.' },
@@ -23,7 +23,7 @@ const STATUS_COPY: Record<PatrolState, { title: string; detail: string }> = {
 
 const CLASSES = [
   { id: 'swimming', label: 'Swimming' },
-  { id: 'drowning', label: 'Drowning' },
+  { id: 'drowning', label: 'Possible distress' },
   { id: 'out_of_water', label: 'Out of water' },
   { id: 'person', label: 'Person' },
 ] as const
@@ -141,7 +141,7 @@ export default function Console(props: ConsoleProps) {
             <p className="kicker">Patrol console</p>
             <h2>See the water, the counts, and the risk in one view.</h2>
             <p className="lede">
-              Upload a surf club clip. The model marks people, keeps track IDs, and raises a single patrol state from standby to emergency.
+              Upload a short, authorised video. Review model-detected people, track IDs and experimental risk signals. No risk flag is proof of safety; generic model weights detect people, not drowning.
             </p>
           </div>
           <p className="mono meta">{props.selectedCamera} · {props.frameCount} frames</p>
@@ -164,7 +164,7 @@ export default function Console(props: ConsoleProps) {
           </div>
           <div className="panel panel-pad">
             <div className="row" style={{ marginBottom: 12 }}>
-              <h3>Live counts</h3>
+              <h3>Detected tracks</h3>
               <span className="meta">{props.swimmers.length} tracks</span>
             </div>
             <div className="counts">
