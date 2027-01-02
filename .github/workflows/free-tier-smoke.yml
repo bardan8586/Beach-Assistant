@@ -1,0 +1,50 @@
+name: free-tier-smoke
+
+on:
+  pull_request:
+    paths:
+      - 'ai/**'
+      - 'backend/**'
+      - 'Dockerfile.render'
+      - 'requirements-render.txt'
+      - '.github/workflows/free-tier-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the free-tier image
+        run: docker build -f Dockerfile.render -t beach-assistant-smoke .
+      - name: Run upload-to-playback smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name beach-smoke --memory=512m --memory-swap=512m --cpus=0.5 \
+            -e ENVIRONMENT=production -e INGEST_TOKEN=ci-smoke-only \
+            -p 127.0.0.1:10000:10000 beach-assistant-smoke
+          trap 'docker logs --tail 200 beach-smoke || true; docker rm -f beach-smoke || true' EXIT
+          api=http://127.0.0.1:10000
+          curl -fsS --retry 30 --retry-connrefused --retry-delay 2 --max-time 5 "$api/health" | tee /tmp/health.json
+          python -c 'import json; d=json.load(open("/tmp/health.json")); assert d["status"] in ("healthy", "degraded"); assert d["model"] == "yolov8n.onnx"'
+          # Synthetic blank clip only; never upload private footage or claim accuracy.
+          docker exec beach-smoke python -c 'import cv2,numpy as np; w=cv2.VideoWriter("/tmp/smoke.mp4",cv2.VideoWriter_fourcc(*"mp4v"),8,(320,240)); assert w.isOpened(); [w.write(np.zeros((240,320,3),dtype=np.uint8)) for _ in range(12)]; w.release()'
+          docker cp beach-smoke:/tmp/smoke.mp4 /tmp/smoke.mp4
+          curl -fsS --max-time 60 -F 'file=@/tmp/smoke.mp4;type=video/mp4' "$api/api/video/upload" > /tmp/upload.json
+          vid=$(python -c 'import json; print(json.load(open("/tmp/upload.json"))["video_id"])')
+          curl -fsS --max-time 120 -X POST "$api/api/video/process/$vid" > /tmp/process.json
+          for i in $(seq 1 90); do
+            curl -fsS --max-time 10 "$api/api/video/status/$vid" > /tmp/status.json
+            status=$(python -c 'import json; print(json.load(open("/tmp/status.json"))["status"])')
+            if [[ "$status" == completed ]]; then break; fi
+            sleep 2
+          done
+          python -c 'import json; d=json.load(open("/tmp/status.json")); assert d["status"] == "completed" and d["return_code"] == 0, d'
+          curl -fsS --max-time 15 "$api/api/video/$vid/results" > /tmp/results.json
+          python -c 'import json; d=json.load(open("/tmp/results.json")); assert d["success"] and d["frame_count"] > 0, d; print("Playback frames:", d["frame_count"])'
+          docker stats --no-stream beach-smoke
