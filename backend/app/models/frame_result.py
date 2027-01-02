@@ -35,6 +35,21 @@ class BoundingBox(BaseModel):
         }
 
 
+class TrajectoryObservation(BaseModel):
+    """Observed image position at video/stream time; not a world position."""
+    x: int
+    y: int
+    timestamp_ms: int = Field(ge=0)
+
+
+class TrackEvidence(BaseModel):
+    temporal_state: str
+    pose_action: Optional[str] = None
+    track_age_s: float = Field(ge=0)
+    risk_factors: Dict[str, float] = Field(default_factory=dict)
+    trajectory: List[TrajectoryObservation] = Field(default_factory=list, max_length=12)
+
+
 class SwimmerData(BaseModel):
     """Data for a single tracked swimmer"""
     track_id: int = Field(..., description="Unique tracking ID")
@@ -44,9 +59,11 @@ class SwimmerData(BaseModel):
     risk_level: str = Field(..., description="Risk level: LOW, MEDIUM, HIGH, CRITICAL")
     behavior: str = Field(..., description="Behavior pattern: NORMAL, STATIONARY, ERRATIC, RAPID")
     zone: str = Field(..., description="Water zone: SAFE, CAUTION, DANGER")
-    time_in_water: float = Field(default=0.0, description="Time in water (seconds)")
+    time_in_water: float = Field(default=0.0, description="Legacy track age in seconds; water entry is not verified")
     distance_from_shore: Optional[float] = Field(None, description="Estimated distance from shore (meters)")
     
+    evidence: Optional[TrackEvidence] = None
+
     # Motion metrics
     velocity: float = Field(default=0.0, description="Current velocity (pixels/second)")
     detection_class: Optional[str] = Field(

@@ -10,6 +10,7 @@ interface FocusModeProps {
 export default function FocusMode({ swimmer, onExit, videoRef }: FocusModeProps) {
   const [riskHistory, setRiskHistory] = useState<number[]>([])
   const riskScore = swimmer?.risk_score ?? 0
+  const evidence = swimmer?.evidence
 
   useEffect(() => {
     if (!swimmer) return
@@ -35,8 +36,8 @@ export default function FocusMode({ swimmer, onExit, videoRef }: FocusModeProps)
           <div className="coastal" style={{ marginTop: 16 }}>
             <div><span>Class</span><b style={{ fontSize: 14, textTransform: 'capitalize' }}>{(swimmer.detection_class || 'person').replaceAll('_', ' ')}</b></div>
             <div><span>Behavior</span><b style={{ fontSize: 14 }}>{swimmer.behavior || '—'}</b></div>
-            <div><span>In water</span><b style={{ fontSize: 14 }}>{Math.round(swimmer.time_in_water ?? 0)}s</b></div>
-            <div><span>Confidence</span><b style={{ fontSize: 14 }}>{((swimmer.confidence ?? 0) * 100).toFixed(0)}%</b></div>
+            <div><span>Track age</span><b style={{ fontSize: 14 }}>{Math.round(evidence?.track_age_s ?? swimmer.time_in_water ?? 0)}s</b></div>
+            <div><span>Detector confidence</span><b style={{ fontSize: 14 }}>{((swimmer.confidence ?? 0) * 100).toFixed(0)}%</b></div>
           </div>
           <div style={{ marginTop: 18 }}>
             <p className="kicker">Recent scores</p>
@@ -56,7 +57,22 @@ export default function FocusMode({ swimmer, onExit, videoRef }: FocusModeProps)
           </div>
         </section>
         <section className="panel panel-pad">
-          <p className="kicker">Position</p>
+          <p className="kicker">Observation evidence</p>
+          {evidence ? (
+            <>
+              <p className="meta">Temporal signal: {evidence.temporal_state.replaceAll('_', ' ')} · Pose: {evidence.pose_action?.replaceAll('_', ' ') ?? 'not observed'}</p>
+              <p className="meta">Risk factors (heuristic points, not probabilities or necessarily additive):</p>
+              {Object.entries(evidence.risk_factors).length > 0 ? (
+                <ul style={{ paddingLeft: 20 }}>
+                  {Object.entries(evidence.risk_factors).sort(([, a], [, b]) => b - a).map(([factor, score]) => (
+                    <li key={factor}>{factor.replaceAll('_', ' ')}: {Math.round(score)}</li>
+                  ))}
+                </ul>
+              ) : <p className="meta">No scored factors in this observation.</p>}
+              <p className="meta">{evidence.trajectory.length} recent image-space observations; no calibrated depth or speed in metres.</p>
+            </>
+          ) : <p className="meta">Detailed evidence unavailable for this frame.</p>}
+          <p className="kicker" style={{ marginTop: 16 }}>Image position (px)</p>
           <p className="mono" style={{ marginTop: 8 }}>
             {swimmer.bbox?.x ?? swimmer.bbox?.x1 ?? 0}, {swimmer.bbox?.y ?? swimmer.bbox?.y1 ?? 0}
           </p>

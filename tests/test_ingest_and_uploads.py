@@ -85,3 +85,31 @@ def test_settings_accept_plain_comma_and_json_origins(monkeypatch):
     )
     as_json = Settings(_env_file=None)
     assert as_json.ALLOWED_ORIGINS == ["https://beach-assistant-preview.vercel.app"]
+
+
+def test_playback_ingest_drains_all_frames_in_order():
+    delivered = []
+    class Session:
+        def post(self, _url, json, **_kwargs):
+            time.sleep(.01)
+            delivered.append(json["frame_index"])
+            return type("Response", (), {"status_code": 200})()
+    client = AsyncIngestClient("http://localhost", max_queue=2,
+                              session_factory=Session, preserve_frames=True)
+    for index in range(10):
+        client.submit({"frame_index": index})
+    client.close()
+    assert delivered == list(range(10))
+    assert client.sent == 10 and client.dropped == 0
+
+
+def test_playback_ingest_does_not_report_success_after_http_failure():
+    import pytest
+    class Session:
+        def post(self, *_args, **_kwargs):
+            return type("Response", (), {"status_code": 503})()
+    client = AsyncIngestClient("http://localhost", session_factory=Session,
+                              preserve_frames=True)
+    client.submit({"frame_index": 0})
+    with pytest.raises(RuntimeError, match="incomplete"):
+        client.close()

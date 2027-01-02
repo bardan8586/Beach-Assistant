@@ -22,6 +22,7 @@ import time
 
 class SwimmerState(Enum):
     """State machine for drowning progression"""
+    UNKNOWN = "unknown"                  # Insufficient current evidence
     NORMAL = "normal"                    # Swimming normally
     RESTING = "resting"                  # Floating/treading, controlled
     TIRING = "tiring"                    # Slowing down, fatigue signs
@@ -78,7 +79,7 @@ class TemporalAnalyzer:
         
         # Speed history: track_id -> deque of (timestamp, speed)
         self.speed_history: Dict[int, Deque[Tuple[float, float]]] = {}
-        self.max_speed_history = 120  # Keep 2 minutes at 1 sample/second
+        self.max_speed_history = 1800  # bounded; time window below is independent of sampling rate
         
         # Zone history: track_id -> deque of (timestamp, zone)
         self.zone_history: Dict[int, Deque[Tuple[float, str]]] = {}
@@ -97,6 +98,9 @@ class TemporalAnalyzer:
         
         # State duration: track_id -> seconds in current state
         self.state_duration: Dict[int, float] = {}
+        self.state_entered: Dict[int, float] = {}
+        self.struggle_since: Dict[int, float] = {}
+        self.last_observed: Dict[int, float] = {}
         
         # State thresholds (tunable)
         self.FATIGUE_SPEED_DROP = 0.3  # 30% speed drop = fatigue
@@ -124,6 +128,17 @@ class TemporalAnalyzer:
         Returns:
             (current_state, state_transition_if_changed)
         """
+        # Pose enum values are lowercase; accept older uppercase callers too.
+        pose_action = pose_action.strip().upper() if pose_action else None
+        previous = self.last_observed.get(track_id)
+        if previous is not None and (timestamp <= previous or timestamp - previous > 1.0):
+            # A gap is missing evidence, not continuous struggle. Start a new observation segment.
+            self._remove_track(track_id)
+        self.last_observed[track_id] = timestamp
+        if pose_action == "STRUGGLING":
+            self.struggle_since.setdefault(track_id, timestamp)
+        else:
+            self.struggle_since.pop(track_id, None)
         # Initialize tracking for new swimmer
         if track_id not in self.swimmer_states:
             self.swimmer_states[track_id] = SwimmerState.NORMAL
@@ -135,6 +150,7 @@ class TemporalAnalyzer:
             self.distance_traveled[track_id] = 0.0
             self.rest_periods[track_id] = 0
             self.state_duration[track_id] = 0.0
+            self.state_entered[track_id] = timestamp
             self.last_position[track_id] = position
         
         # Update metrics
@@ -144,6 +160,7 @@ class TemporalAnalyzer:
         
         # Get current state
         current_state = self.swimmer_states[track_id]
+        self.state_duration[track_id] = timestamp - self.state_entered[track_id]
         
         # Determine new state based on all available data
         new_state = self._determine_state(
@@ -161,9 +178,7 @@ class TemporalAnalyzer:
             transition = self._transition_state(track_id, current_state, new_state, timestamp)
         
         # Update state duration
-        if track_id in self.state_history and len(self.state_history[track_id]) > 0:
-            last_transition = self.state_history[track_id][-1]
-            self.state_duration[track_id] = timestamp - last_transition.timestamp
+        self.state_duration[track_id] = timestamp - self.state_entered[track_id]
         
         return new_state, transition
     
@@ -201,8 +216,8 @@ class TemporalAnalyzer:
         # Get fatigue metrics
         fatigue = self.get_fatigue_metrics(track_id, timestamp)
         
-        # Get time in current state
-        state_time = self.state_duration.get(track_id, 0.0)
+        # Time with continuous positive struggle observations, not time spent in unrelated states.
+        struggle_time = timestamp - self.struggle_since.get(track_id, timestamp)
         
         # Priority 1: Pose-based drowning detection (most reliable)
         if pose_action in ["ACTIVE_DROWNING", "PASSIVE_DROWNING"]:
@@ -210,9 +225,9 @@ class TemporalAnalyzer:
         
         # Priority 2: Sustained struggling (critical)
         if pose_action == "STRUGGLING":
-            if state_time > self.CRITICAL_DURATION:
+            if struggle_time >= self.CRITICAL_DURATION:
                 return SwimmerState.CRITICAL_STRUGGLING
-            elif state_time > self.STRUGGLING_DURATION:
+            elif struggle_time >= self.STRUGGLING_DURATION:
                 return SwimmerState.STRUGGLING
             else:
                 # Brief struggle might just be tiring
@@ -238,6 +253,11 @@ class TemporalAnalyzer:
             # Stationary but controlled
             return SwimmerState.RESTING
         
+        # Missing pose evidence cannot confirm ongoing pose-derived distress.
+        # Keep fatigue heuristics above, but do not carry a stale drowning classification.
+        if current_state in {SwimmerState.DROWNING, SwimmerState.CRITICAL_STRUGGLING, SwimmerState.STRUGGLING} and pose_action in {None, "UNKNOWN"}:
+            return SwimmerState.UNKNOWN
+
         # Default: Normal swimming
         if speed > 10 and pose_action in ["SWIMMING_NORMAL", None]:
             return SwimmerState.NORMAL
@@ -252,7 +272,7 @@ class TemporalAnalyzer:
                          timestamp: float) -> StateTransition:
         """Record state transition"""
         # Determine trigger reason
-        reason = self._determine_transition_reason(track_id, from_state, to_state)
+        reason = self._determine_transition_reason(track_id, from_state, to_state, timestamp)
         
         transition = StateTransition(
             from_state=from_state,
@@ -263,6 +283,7 @@ class TemporalAnalyzer:
         
         self.state_history[track_id].append(transition)
         self.swimmer_states[track_id] = to_state
+        self.state_entered[track_id] = timestamp
         
         # Add to timeline if significant
         severity = self._calculate_transition_severity(from_state, to_state)
@@ -280,14 +301,14 @@ class TemporalAnalyzer:
     def _determine_transition_reason(self,
                                      track_id: int,
                                      from_state: SwimmerState,
-                                     to_state: SwimmerState) -> str:
+                                     to_state: SwimmerState, timestamp: float) -> str:
         """Explain why state changed"""
-        fatigue = self.get_fatigue_metrics(track_id, time.time())
+        fatigue = self.get_fatigue_metrics(track_id, timestamp)
         
         if to_state == SwimmerState.DROWNING:
             return "Drowning behavior detected by pose analysis"
         elif to_state == SwimmerState.CRITICAL_STRUGGLING:
-            return f"Struggling for {self.state_duration.get(track_id, 0):.1f}s"
+            return f"Struggling signal observed for {timestamp - self.struggle_since.get(track_id, timestamp):.1f}s"
         elif to_state == SwimmerState.STRUGGLING:
             return "Erratic movement detected"
         elif to_state == SwimmerState.TIRING:
@@ -331,19 +352,18 @@ class TemporalAnalyzer:
         speeds = [s for _, s in speed_data]
         avg_speed = np.mean(speeds)
         
-        # Calculate speed trend (linear regression)
-        if len(speed_data) >= 20:
-            recent_speeds = speeds[-20:]  # Last 20 samples
-            older_speeds = speeds[-40:-20] if len(speeds) >= 40 else speeds[:20]
-            
-            recent_avg = np.mean(recent_speeds)
-            older_avg = np.mean(older_speeds)
-            
-            # Trend as percentage change
-            speed_trend = (recent_avg - older_avg) / (older_avg + 1e-6)
+        # Compare non-overlapping five-second windows, requiring temporal
+        # coverage in both. Avoid treating 20 adjacent frames as 20 seconds.
+        recent = [(t, v) for t, v in speed_data if current_time - 5 < t <= current_time]
+        older = [(t, v) for t, v in speed_data if current_time - 10 < t <= current_time - 5]
+        if (len(recent) >= 3 and len(older) >= 3 and
+                recent[-1][0] - recent[0][0] >= 3 and older[-1][0] - older[0][0] >= 3):
+            recent_avg = np.mean([v for _, v in recent])
+            older_avg = np.mean([v for _, v in older])
+            speed_trend = (recent_avg - older_avg) / (older_avg + 1e-6) if older_avg > 1e-6 else 0.0
         else:
             speed_trend = 0.0
-        
+
         # Calculate time in water
         time_in_water = current_time - self.first_seen.get(track_id, current_time)
         
@@ -439,18 +459,17 @@ class TemporalAnalyzer:
         
         return " → ".join(summary_parts)
     
+    def _remove_track(self, track_id: int):
+        for mapping in (self.swimmer_states, self.state_history, self.timeline,
+                        self.speed_history, self.zone_history, self.first_seen,
+                        self.distance_traveled, self.last_position, self.rest_periods,
+                        self.state_duration, self.state_entered, self.struggle_since,
+                        self.last_observed):
+            mapping.pop(track_id, None)
+
     def cleanup(self, active_track_ids: List[int]):
-        """Remove data for inactive tracks"""
-        all_ids = list(self.swimmer_states.keys())
-        for track_id in all_ids:
-            if track_id not in active_track_ids:
-                self.swimmer_states.pop(track_id, None)
-                self.state_history.pop(track_id, None)
-                self.timeline.pop(track_id, None)
-                self.speed_history.pop(track_id, None)
-                self.zone_history.pop(track_id, None)
-                self.first_seen.pop(track_id, None)
-                self.distance_traveled.pop(track_id, None)
-                self.last_position.pop(track_id, None)
-                self.rest_periods.pop(track_id, None)
-                self.state_duration.pop(track_id, None)
+        """Remove evidence from tracks without a current observation."""
+        active = set(active_track_ids)
+        for track_id in list(self.swimmer_states):
+            if track_id not in active:
+                self._remove_track(track_id)

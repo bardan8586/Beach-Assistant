@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install test dependencies
-        run: pip install pytest numpy requests pydantic pydantic-settings
+        run: pip install pytest "numpy<2" requests pydantic pydantic-settings "opencv-python-headless<4.12" norfair==2.2.0
       - name: Unit tests
         run: python -m pytest tests -q
 
