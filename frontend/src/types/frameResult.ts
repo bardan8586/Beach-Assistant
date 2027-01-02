@@ -24,6 +24,14 @@ export interface BoundingBox {
   h: number;
 }
 
+export interface TrackEvidence {
+  temporal_state: string
+  pose_action?: string | null
+  track_age_s: number
+  risk_factors: Record<string, number>
+  trajectory: Array<{ x: number; y: number; timestamp_ms: number }>
+}
+
 /**
  * Data for a single tracked swimmer
  */
@@ -50,6 +58,7 @@ export interface SwimmerData {
   velocity?: number;
   /** Canonical detector class: drowning, swimming, out_of_water, or person */
   detection_class?: string;
+  evidence?: TrackEvidence | null;
 }
 
 /**

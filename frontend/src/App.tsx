@@ -57,6 +57,7 @@ function App() {
     showZones,
     selectedCamera,
     updateSwimmers,
+    setSwimmers,
     setIsConnected,
     toggleBoundingBoxes,
     toggleHeatmap,
@@ -93,14 +94,15 @@ function App() {
         }
 
         if (swimmers && Array.isArray(swimmers)) {
-          const formattedSwimmers = swimmers.map((s: { track_id: number; bbox?: { x: number; y: number; w: number; h: number }; confidence?: number; risk_score?: number; risk_level?: string; behavior?: string; zone?: string; time_in_water?: number; velocity?: number }) => ({
+          const formattedSwimmers = swimmers.map((s) => ({
             track_id: s.track_id,
             camera_id: cam,
             bbox: s.bbox || { x: 0, y: 0, w: 0, h: 0 },
             confidence: s.confidence ?? 0.8,
             risk_score: s.risk_score ?? 0,
             risk_level: s.risk_level ?? 'LOW',
-            detection_class: (s as { detection_class?: string }).detection_class,
+            detection_class: s.detection_class,
+            evidence: s.evidence,
             behavior: s.behavior ?? 'NORMAL',
             zone: s.zone ?? 'SAFE',
             time_in_water: s.time_in_water ?? 0,
@@ -109,7 +111,8 @@ function App() {
             last_seen: new Date().toISOString(),
             status: 'active' as const
           }))
-          updateSwimmers(formattedSwimmers)
+          if (isFrameResult) setSwimmers(formattedSwimmers)
+          else updateSwimmers(formattedSwimmers)
         }
 
         // Push frame into frameResults so VideoPlayer can draw overlays (OpenCV-style view)

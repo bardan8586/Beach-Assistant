@@ -40,6 +40,7 @@ from beach_calibration import BeachCalibration  # Learn beach-specific patterns
 from alert_engine import AlertEngine, AlertLevel  # Intelligent alert system with hysteresis
 from classes import apply_class_floor
 from ingest_client import AsyncIngestClient
+from observation import bbox_center, match_poses, playback_timestamp
 
 # --------- Configurations ---------
 # For testing: use the test video (CLI path, or first video in tests/data)
@@ -74,7 +75,7 @@ if SYSTEM_MODE not in ["playback", "live"]:
     SYSTEM_MODE = "playback"
 
 # Performance optimizations (defaults live in config.py — keep env overrides working)
-FRAME_SKIP = int(os.getenv("FRAME_SKIP", "2"))  # Process every Nth frame (1=all, 2=every other)
+FRAME_SKIP = max(1, int(os.getenv("FRAME_SKIP", "2")))  # Process every Nth frame (1=all, 2=every other)
 
 # Backend API configuration
 BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:8000")
@@ -207,7 +208,7 @@ print("Initializing beach calibration system...")
 beach_calibration = BeachCalibration(beach_id=CAMERA_ID, calibration_samples_needed=100)
 # Try to load existing calibration
 calibration_file = f"beach_profile_{CAMERA_ID}.pkl"
-if not beach_calibration.load_profile(calibration_file):
+if SYSTEM_MODE == "playback" or not beach_calibration.load_profile(calibration_file):
     print(f"📚 Starting NEW calibration for beach '{CAMERA_ID}'")
     print(f"   Will analyze first ~100 swimmers to learn normal patterns")
 
@@ -220,6 +221,7 @@ if SEND_TO_BACKEND:
     ingest_client = AsyncIngestClient(
         f"{BACKEND_URL}/api/data/ingest",
         headers=INGEST_HEADERS,
+        preserve_frames=(SYSTEM_MODE == "playback"),
     )
     print(f"Ingest client posting to {BACKEND_URL}/api/data/ingest (non-blocking)")
 
@@ -251,7 +253,11 @@ else:
     if not ret:
         print("ERROR: Could not read first frame")
         sys.exit(1)
-    frame_timestamp = time.time()
+    frame_timestamp = 0.0
+    # The first decoded frame initializes geometry AND is processed as frame zero.
+    pending_frame = frame
+    previous_video_timestamp = None
+    source_fps = video_stream.get(cv2.CAP_PROP_FPS)
 
 FRAME_SHAPE = frame.shape
 print(f"First frame shape: {FRAME_SHAPE}")
@@ -304,16 +310,19 @@ try:
                 time.sleep(0.1)
                 continue
         else:
-            ret, frame = video_stream.read()
+            if pending_frame is not None:
+                frame, pending_frame = pending_frame, None
+                ret = True
+            else:
+                ret, frame = video_stream.read()
             if not ret:
                 print("\n🏁 End of video reached")
                 break
-            # Use VIDEO time (ms → s) so web app overlay sync works; wall clock breaks sync
-            frame_timestamp = video_stream.get(cv2.CAP_PROP_POS_MSEC) / 1000.0
-            if frame_timestamp <= 0 and frame_idx > 0:
-                # Fallback if CAP_PROP_POS_MSEC not reliable
-                fps = video_stream.get(cv2.CAP_PROP_FPS) or 30
-                frame_timestamp = frame_idx / fps
+            frame_timestamp = playback_timestamp(
+                frame_idx, video_stream.get(cv2.CAP_PROP_POS_MSEC),
+                source_fps, previous_video_timestamp
+            )
+            previous_video_timestamp = frame_timestamp
 
         # ⚡ PERFORMANCE: Frame skipping (2x-3x speedup)
         # IMPORTANT: Increment frame_idx BEFORE skip check, or we'll skip forever!
@@ -321,6 +330,8 @@ try:
             frame_idx += 1  # ✅ Increment even for skipped frames
             continue  # Skip this frame, process next one
 
+        processing_start = time.perf_counter()
+        raw_detections = []
         orig_frame = frame.copy()
 
         # --- b. Detect swimmers ---
@@ -434,29 +445,14 @@ try:
                 # Detect all poses in the frame (unavoidable, YOLOv8-Pose processes whole frame)
                 all_poses = detector.detect_poses(frame, conf_thres=0.4)
                 
-                # Match poses ONLY to high-risk swimmers (optimization on matching)
-                for i, keypoints in all_poses.items():
-                    if len(keypoints) > 0:
-                        # Get pose centroid (average of visible keypoints)
-                        visible_kp = keypoints[keypoints[:, 2] > 0.3][:, :2]  # x, y only, conf > 0.3
-                        if len(visible_kp) > 0:
-                            pose_center = visible_kp.mean(axis=0)
-                            
-                            # Find closest HIGH-RISK person (not all people!)
-                            min_dist = float('inf')
-                            closest_person = None
-                            for person in high_risk_swimmers:
-                                x1, y1, x2, y2 = person.bbox
-                                bbox_center = np.array([(x1 + x2) / 2, (y1 + y2) / 2])
-                                dist = np.linalg.norm(pose_center - bbox_center)
-                                if dist < min_dist:
-                                    min_dist = dist
-                                    closest_person = person
-                            
-                            # If close enough, analyze pose
-                            if closest_person and min_dist < 150:  # Within 150 pixels
-                                features, action = pose_analyzer.analyze_pose(keypoints, closest_person.track_id)
-                                poses_dict[closest_person.track_id] = (features, action, keypoints)
+                # Match against ALL observed people first; only analyse unambiguous high-risk matches.
+                matched = match_poses(all_poses.values(), tracked_people)
+                for person in high_risk_swimmers:
+                    keypoints = matched.get(person.track_id)
+                    if keypoints is None:
+                        continue
+                    features, action = pose_analyzer.analyze_pose(keypoints, person.track_id)
+                    poses_dict[person.track_id] = (features, action, keypoints)
             except Exception as e:
                 if frame_idx % 30 == 0:  # Log occasionally
                     print(f"⚠️  Pose analysis error: {e}")
@@ -476,9 +472,12 @@ try:
         
         # --- c.4 Analyze swimmer behavior and calculate risk ---
         active_track_ids = []
+        per_track_analysis = {}
         active_alerts_temp = []  # Collect alerts during processing
         for person in tracked_people:
             active_track_ids.append(person.track_id)
+            x1, y1, x2, y2 = person.bbox
+            center = bbox_center(person.bbox)
             
             # Get zone for this swimmer
             zone = water_analyzer.get_zone_for_bbox(person.bbox)
@@ -518,7 +517,7 @@ try:
             # ⏱️ Temporal analysis (fatigue, panic progression) - uses swimming_action
             swimmer_state, state_transition = temporal_analyzer.update(
                 track_id=person.track_id,
-                position=((x1 + x2) // 2, (y1 + y2) // 2),
+                position=center,
                 speed=motion_metrics.velocity if motion_metrics else 0.0,
                 zone=zone.value if zone else "safe",
                 pose_action=swimming_action.value if swimming_action else None,
@@ -531,35 +530,32 @@ try:
             # Get fatigue metrics
             fatigue_metrics = temporal_analyzer.get_fatigue_metrics(person.track_id, frame_timestamp)
             
-            # 🏖️ Feed observation to beach calibration
-            if not beach_calibration.profile.is_calibrated:
-                beach_calibration.add_observation(
-                    swimmer_id=person.track_id,
-                    position=((x1 + x2) // 2, (y1 + y2) // 2),
-                    speed=motion_metrics.velocity if motion_metrics else 0.0,
-                    zone=zone.value if zone else "safe",
-                    risk_level="low",  # Will get real risk_level after it's calculated
-                    timestamp=frame_timestamp,
-                    is_exiting=False  # Would detect this in full version
-                )
-            
-            # Calculate combined risk score (integrating pose risk + temporal panic)
-            # Use highest of: pose_risk, panic_score
-            final_risk_override = None
-            if pose_risk > 50 or panic_score > 50:
-                final_risk_override = max(pose_risk, panic_score)
-            
+            per_track_analysis[person.track_id] = (swimmer_state, fatigue_metrics, is_drifting, drift_speed)
+
             risk_score = risk_engine.calculate_risk(
                 person.track_id,
                 zone,
                 motion_metrics,
                 distance_from_shore,
                 frame_timestamp,
-                pose_risk_override=final_risk_override,
+                pose_risk_override=pose_risk,
+                temporal_risk_override=panic_score,
                 detection_class=getattr(person, "class_name", None),
                 detection_confidence=float(getattr(person, "confidence", 1.0)),
             )
             
+            # 🏖️ Feed observation to beach calibration
+            if SYSTEM_MODE == "live" and not beach_calibration.profile.is_calibrated:
+                beach_calibration.add_observation(
+                    swimmer_id=person.track_id,
+                    position=center,
+                    speed=motion_metrics.velocity if motion_metrics else 0.0,
+                    zone=zone.value if zone else "safe",
+                    risk_level=risk_score.level.value,
+                    timestamp=frame_timestamp,
+                    is_exiting=False  # Would detect this in full version
+                )
+
             # 🚨 NEW: Use intelligent alert engine (with hysteresis & throttling)
             alert = alert_engine.update(
                 swimmer_id=person.track_id,
@@ -567,7 +563,7 @@ try:
                 risk_level=risk_score.level.value if risk_score else "low",
                 swimmer_state=swimmer_state.value,
                 reason=risk_score.factors if risk_score and risk_score.factors else {},
-                location=((x1 + x2) // 2, (y1 + y2) // 2),
+                location=center,
                 zone=zone.value if zone else "safe",
                 timestamp=frame_timestamp,
                 pose_action=swimming_action.value if swimming_action else None
@@ -600,10 +596,13 @@ try:
                     motion_metrics = behavior_analyzer.get_motion_metrics(person.track_id)
                     pattern = behavior_analyzer.get_pattern(person.track_id)
                     
-                    # Get time in water (seconds)
+                    # Track age only: no calibrated water entry/exit measurement.
                     first_seen_ts = tracker.first_seen.get(person.track_id, frame_timestamp)
                     time_in_water = frame_timestamp - first_seen_ts if isinstance(first_seen_ts, (int, float)) else 0.0
                     
+                    state, _fatigue, _drift, _drift_speed = per_track_analysis[person.track_id]
+                    # A short x/y/time history, not 3D depth or future prediction.
+                    recent = behavior_analyzer.get_trajectory(person.track_id)[-12:]
                     swimmer_data = {
                         "track_id": person.track_id,
                         "bbox": {
@@ -619,7 +618,14 @@ try:
                         "behavior": pattern.value.upper() if pattern else "NORMAL",
                         "zone": zone.value.upper() if zone else "SAFE",
                         "time_in_water": float(time_in_water),
-                        "velocity": float(motion_metrics.velocity) if motion_metrics else 0.0
+                        "velocity": float(motion_metrics.velocity) if motion_metrics else 0.0,
+                        "evidence": {
+                            "temporal_state": state.value,
+                            "pose_action": poses_dict[person.track_id][1].value if person.track_id in poses_dict else None,
+                            "track_age_s": max(0.0, float(time_in_water)),
+                            "risk_factors": risk_score.factors if risk_score else {},
+                            "trajectory": [{"x": p.x, "y": p.y, "timestamp_ms": int(p.timestamp * 1000)} for p in recent],
+                        }
                     }
                     
                     swimmers_data.append(swimmer_data)
@@ -664,7 +670,7 @@ try:
                     },
                     "metrics": {
                         "fps": current_fps,
-                        "latency_ms": int((time.time() - frame_timestamp) * 1000),
+                        "latency_ms": int((time.perf_counter() - processing_start) * 1000),
                         "detections_raw": len(raw_detections),
                         "detections_filtered": len(detections),
                         "active_tracks": len(tracked_people)
@@ -712,6 +718,8 @@ try:
         for person in swimmers_by_risk:
             x1, y1, x2, y2 = person.bbox
             
+            swimmer_state, fatigue_metrics, is_drifting, drift_speed = per_track_analysis[person.track_id]
+
             # Get risk score and zone
             risk_score = risk_engine.get_risk_score(person.track_id)
             zone = water_analyzer.get_zone_for_bbox(person.bbox)
@@ -756,7 +764,7 @@ try:
                 ]
                 
                 # Draw skeleton lines (thicker for drowning detection)
-                skeleton_thickness = 3 if 'DROWNING' in action.value else 2
+                skeleton_thickness = 3 if 'DROWNING' in action.value.upper() else 2
                 for pt1_idx, pt2_idx in skeleton:
                     if keypoints[pt1_idx, 2] > 0.3 and keypoints[pt2_idx, 2] > 0.3:  # confidence threshold
                         pt1 = tuple(keypoints[pt1_idx, :2].astype(int))
@@ -966,12 +974,16 @@ except KeyboardInterrupt:
     print("Interrupted. Exiting...")
 
 finally:
+    ingest_error = None
     if ingest_client is not None:
+        try:
+            ingest_client.close()
+        except RuntimeError as exc:
+            ingest_error = exc
         print(
             f"Ingest stats: sent={ingest_client.sent} failed={ingest_client.failed} "
             f"dropped={ingest_client.dropped}"
         )
-        ingest_client.close()
     if use_rtsp:
         video_stream.stop()
     else:
@@ -992,6 +1004,8 @@ finally:
     print(f"Total frames processed: {frame_idx}")
     print(f"Tracking log saved to: {LOG_FILE}")
     print("="*60)
+    if ingest_error is not None:
+        raise ingest_error
 
 # ----
 # Explanations:

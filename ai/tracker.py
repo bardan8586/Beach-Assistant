@@ -143,6 +143,7 @@ class PersonTracker:
         # For timestamps
         self.first_seen: Dict[int, float] = {}  # track_id -> first time seen
         self.last_seen: Dict[int, float] = {}   # track_id -> last time this id matched a box
+        self._observation_seq = 0
 
     @staticmethod
     def _bbox_to_points(bbox: Tuple[int, int, int, int]) -> np.ndarray:
@@ -178,6 +179,7 @@ class PersonTracker:
             timestamp = time.time()
 
         results: List[TrackedPerson] = []
+        self._observation_seq += 1
         if self.backend != "norfair":
             filtered = [d for d in detections if d[4] >= self.min_detection_conf]
             if filtered:
@@ -232,7 +234,8 @@ class PersonTracker:
                     scores=np.array([conf]),
                     data={"bbox": np.array([x1, y1, x2, y2]),
                           "confidence": conf,
-                          "class_name": class_name}
+                          "class_name": class_name,
+                          "observation_seq": self._observation_seq}
                 )
                 norfair_detections.append(norfair_det)
 
@@ -240,6 +243,10 @@ class PersonTracker:
             for obj in tracked_objects:
                 tid = obj.id
                 detection = obj.last_detection
+                # Norfair may keep a track alive during occlusion. That is useful
+                # for reassociation, but its last detection is NOT a new sighting.
+                if detection.data.get("observation_seq") != self._observation_seq:
+                    continue
                 bbox = tuple(int(v) for v in detection.data["bbox"])
                 conf = float(detection.data["confidence"])
                 class_name = detection.data.get("class_name", "person")

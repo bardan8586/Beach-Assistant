@@ -24,7 +24,7 @@ Design Philosophy:
 """
 
 import time
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Mapping, Optional, Tuple, Union
 from dataclasses import dataclass, field
 from enum import Enum
 from collections import deque
@@ -115,7 +115,7 @@ class AlertEngine:
                risk_score: float,
                risk_level: str,
                swimmer_state: str,
-               reason: str,
+               reason: Union[str, Mapping[str, float]],
                location: Tuple[int, int],
                zone: str,
                timestamp: float,
@@ -171,6 +171,11 @@ class AlertEngine:
         # Check hysteresis (has risk been high long enough?)
         if swimmer_id in self.high_risk_state:
             prev_level, start_time, peak_risk = self.high_risk_state[swimmer_id]
+            # A severity increase needs its own sustained evidence. A lower
+            # threshold must not count toward the emergency timer.
+            if prev_level != alert_level.value or timestamp < start_time:
+                self.high_risk_state[swimmer_id] = (alert_level.value, timestamp, risk_score)
+                return None
             duration = timestamp - start_time
             
             # Update peak risk
@@ -184,7 +189,7 @@ class AlertEngine:
                 
                 cooldown = self.EMERGENCY_COOLDOWN if alert_level == AlertLevel.EMERGENCY else self.ALERT_COOLDOWN
                 
-                if time_since_last_alert >= cooldown:
+                if history.total_alerts == 0 or time_since_last_alert >= cooldown:
                     # TRIGGER ALERT!
                     alert = self._create_alert(
                         swimmer_id=swimmer_id,
@@ -227,7 +232,7 @@ class AlertEngine:
                       level: AlertLevel,
                       risk_score: float,
                       swimmer_state: str,
-                      reason: str,
+                      reason: Union[str, Mapping[str, float]],
                       location: Tuple[int, int],
                       zone: str,
                       duration: float,
@@ -276,8 +281,9 @@ class AlertEngine:
             action_recommended=action
         )
     
-    def _map_reason(self, swimmer_state: str, pose_action: Optional[str], reason: str) -> AlertReason:
+    def _map_reason(self, swimmer_state: str, pose_action: Optional[str], reason: Union[str, Mapping[str, float]]) -> AlertReason:
         """Map state/action to alert reason"""
+        reason = " ".join(reason) if isinstance(reason, Mapping) else reason
         if pose_action:
             if "DROWNING" in pose_action.upper():
                 return AlertReason.DROWNING_BEHAVIOR
@@ -316,7 +322,7 @@ class AlertEngine:
         context = f"Swimmer #{swimmer_id} {state_desc} for {duration:.0f} seconds in {zone.upper()} zone"
         
         if pose_action and "DROWNING" in pose_action.upper():
-            context += f" - POSE ANALYSIS CONFIRMS: {pose_action}"
+            context += f" - unverified pose signal: {pose_action}"
         
         return context
     
@@ -325,13 +331,13 @@ class AlertEngine:
         
         if level == AlertLevel.EMERGENCY:
             if reason == AlertReason.DROWNING_BEHAVIOR:
-                return "🚨 IMMEDIATE WATER RESCUE - Drowning behavior detected"
+                return "Urgent visual verification — follow lifeguard response protocol"
             else:
-                return "🚨 IMMEDIATE ATTENTION - Dispatch lifeguard now"
+                return "Urgent visual verification — follow lifeguard response protocol"
         
         elif level == AlertLevel.ALERT:
             if zone.upper() == "DANGER":
-                return "⚠️ PREPARE RESCUE EQUIPMENT - High risk in danger zone"
+                return "Verify high-priority signal and assess response"
             else:
                 return "⚠️ VISUAL CONTACT - Watch closely, prepare to respond"
         
@@ -453,7 +459,9 @@ class AlertEngine:
         for sid in inactive:
             del self.high_risk_state[sid]
         
-        # Auto-resolve alerts for swimmers no longer present (they exited water)
-        for alert_id, alert in list(self.active_alerts.items()):
-            if alert.swimmer_id not in active_swimmer_ids:
-                self.resolve_alert(alert_id, time.time())
+        # Disappearance is NOT evidence that someone exited the water safely.
+        # Keep triggered alerts for human review; explicitly mark last-known location.
+        for alert in self.active_alerts.values():
+            if alert.swimmer_id not in active_swimmer_ids and not alert.context.startswith("TRACK NOT OBSERVED"):
+                alert.context = "TRACK NOT OBSERVED — last known position. " + alert.context
+                alert.action_recommended = "Verify last known position; outcome unknown"

@@ -24,12 +24,14 @@ class AsyncIngestClient:
         timeout: float = 2.0,
         max_queue: int = 4,
         session_factory: Optional[Callable[[], object]] = None,
+        preserve_frames: bool = False,
         headers: Optional[dict] = None,
     ):
         self.url = url
         self.timeout = timeout
         self.max_queue = max(1, int(max_queue))
         self.headers = headers or {}
+        self.preserve_frames = preserve_frames
         self._queue: queue.Queue = queue.Queue(maxsize=self.max_queue)
         self._stop = threading.Event()
         self.sent = 0
@@ -40,7 +42,14 @@ class AsyncIngestClient:
         self._thread.start()
 
     def submit(self, payload: dict) -> None:
-        """Enqueue ``payload``. Returns immediately."""
+        """Live mode drops old frames; playback applies backpressure instead."""
+        if self.preserve_frames:
+            try:
+                self._queue.put(payload, timeout=(self._queue.maxsize + 1) * self.timeout)
+            except queue.Full as exc:
+                self.failed += 1
+                raise RuntimeError("Playback ingest queue stalled") from exc
+            return
         try:
             self._queue.put_nowait(payload)
             return
@@ -58,7 +67,7 @@ class AsyncIngestClient:
 
     def _run(self) -> None:
         session = self._session_factory()
-        while not self._stop.is_set():
+        while not self._stop.is_set() or (self.preserve_frames and not self._queue.empty()):
             try:
                 payload = self._queue.get(timeout=0.2)
             except queue.Empty:
@@ -79,4 +88,9 @@ class AsyncIngestClient:
 
     def close(self) -> None:
         self._stop.set()
-        self._thread.join(timeout=1.5)
+        if self.preserve_frames:
+            self._thread.join(timeout=(self._queue.maxsize + 1) * self.timeout + 3)
+            if self._thread.is_alive() or self.failed or self.dropped or not self._queue.empty():
+                raise RuntimeError("Playback ingest incomplete; frame results may be missing")
+        else:
+            self._thread.join(timeout=1.5)

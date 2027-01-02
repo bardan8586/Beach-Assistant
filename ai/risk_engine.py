@@ -91,6 +91,7 @@ class RiskEngine:
         pose_risk_override: Optional[float] = None,  # Pose-based drowning risk
         detection_class: Optional[str] = None,
         detection_confidence: float = 1.0,
+        temporal_risk_override: Optional[float] = None,
     ) -> RiskScore:
         """
         Calculate risk score for a swimmer.
@@ -115,10 +116,16 @@ class RiskEngine:
         )
         
         # Pose-based drowning detection takes priority, then the detector label floor.
-        if pose_risk_override is not None and pose_risk_override > 50:
-            # HIGH CONFIDENCE drowning behavior detected from pose
-            factors["pose_drowning_detection"] = pose_risk_override
-            total_score = pose_risk_override
+        overrides = {
+            name: value for name, value in (
+                ("pose_signal", pose_risk_override),
+                ("temporal_signal", temporal_risk_override),
+            ) if value is not None and value > 50
+        }
+        if overrides:
+            # Distinct heuristic sources; neither is a confirmed diagnosis.
+            factors.update(overrides)
+            total_score = max(overrides.values())
             if class_factor and class_floor > total_score:
                 factors[class_factor] = class_floor
                 total_score = class_floor

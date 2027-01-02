@@ -1,3 +1,5 @@
+import type { TrackEvidence } from "./frameResult"
+
 /**
  * Swimmer Tracking Types
  * =======================
@@ -32,6 +34,7 @@ export interface Swimmer {
   zone?: string;
   time_in_water?: number;
   velocity?: number;
+  evidence?: TrackEvidence | null;
 }
 
 

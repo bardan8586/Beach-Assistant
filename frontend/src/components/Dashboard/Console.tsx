@@ -12,7 +12,7 @@ const GITHUB = 'https://github.com/bardan8586/Beach-Assistant'
 
 const STATUS_COPY: Record<PatrolState, { title: string; detail: string }> = {
   idle: { title: 'Standby', detail: 'No clip is loaded. Upload patrol footage to start scoring risk.' },
-  clear: { title: 'Clear', detail: 'No open watch, alert, or emergency. Keep looking at the water.' },
+  clear: { title: 'No open alerts', detail: 'No open algorithmic alert. This is not evidence that the water is safe.' },
   watch: { title: 'Watch', detail: 'A track needs a closer look. It is not an emergency yet.' },
   alert: { title: 'Alert', detail: 'A priority alert is open. Acknowledge it or focus the track.' },
   emergency: { title: 'Emergency', detail: 'An unacknowledged emergency is open. This is a prompt to look, not a rescue order.' },

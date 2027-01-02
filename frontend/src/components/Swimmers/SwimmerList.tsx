@@ -132,7 +132,7 @@ export default function SwimmerList({ swimmers, onFocus, focusedTrackId = null }
                 className="cursor-pointer select-none px-5 py-3 text-left sm:px-6"
                 onClick={() => toggleSort('time')}
               >
-                Time in water {sortIndicator('time')}
+                Track age {sortIndicator('time')}
               </th>
               <th className="px-5 py-3 text-left sm:px-6">Confidence</th>
             </tr>
