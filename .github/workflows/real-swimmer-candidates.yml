@@ -1,0 +1,99 @@
+name: real-swimmer-demo-candidates
+on:
+  push:
+    branches: ['demo/real-swimmers-2027']
+    paths: ['.github/workflows/real-swimmer-candidates.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: 15456676
+            fps: 30
+            credit: Daniel Torobekov
+            slug: aerial-view-of-two-men-swimming-in-the-ocean
+          - id: 9259109
+            fps: 25
+            credit: Jess Loiterton
+            slug: drone-footage-of-people-swimming-at-the-beach
+          - id: 5005948
+            fps: 30
+            credit: Jess Loiterton
+            slug: aerial-view-of-a-group-of-people-paddling-in-the-ocean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install video encoder
+        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Retrieve licensed original camera footage
+        env:
+          CLIP_ID: ${{ matrix.id }}
+          CLIP_FPS: ${{ matrix.fps }}
+          CREDIT: ${{ matrix.credit }}
+          SLUG: ${{ matrix.slug }}
+        run: |
+          set -euo pipefail
+          mkdir -p demo-output
+          found=0
+          for url in \
+            "https://videos.pexels.com/video-files/${CLIP_ID}/${CLIP_ID}-hd_1920_1080_${CLIP_FPS}fps.mp4" \
+            "https://videos.pexels.com/video-files/${CLIP_ID}/${CLIP_ID}-hd_1280_720_${CLIP_FPS}fps.mp4" \
+            "https://www.pexels.com/download/video/${CLIP_ID}/"; do
+            if curl -fL --retry 1 --max-time 65 -A 'Mozilla/5.0' "$url" -o source-original.mp4 && ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 source-original.mp4 | grep -Eq '[0-9]+,[0-9]+'; then
+              found=1; break
+            fi
+          done
+          test "$found" = 1
+          sha256sum source-original.mp4 | tee demo-output/source-sha256.txt
+          ffmpeg -hide_banner -loglevel error -y -i source-original.mp4 -t 12 -an -vf 'scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=12' -c:v libx264 -pix_fmt yuv420p demo-output/source.mp4
+          ffmpeg -hide_banner -loglevel error -y -i demo-output/source.mp4 -vf 'fps=1/3,scale=640:-1,tile=2x2' -frames:v 1 demo-output/source-contact.jpg
+          printf '%s\n' "Source: $CREDIT / Pexels, $SLUG" "https://www.pexels.com/video/$SLUG-$CLIP_ID/" 'Pexels License: https://www.pexels.com/license/' 'Changes: trimmed, muted, re-encoded, and annotated with experimental model output. No endorsement or real distress implied.' > demo-output/CREDITS.txt
+      - name: Build actual free-tier inference image
+        run: docker build -f Dockerfile.render -t beach-demo .
+      - name: Run inference through application API
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name beach-demo-api --memory=512m --memory-swap=512m --cpus=1 -e ENVIRONMENT=production -e INGEST_TOKEN=ci-demo-only -p 127.0.0.1:10000:10000 beach-demo
+          trap 'docker logs --tail 200 beach-demo-api || true; docker rm -f beach-demo-api || true' EXIT
+          api=http://127.0.0.1:10000
+          curl -fsS --retry 30 --retry-all-errors --retry-delay 2 --max-time 5 "$api/health" | tee demo-output/health.json
+          curl -fsS --max-time 60 -F 'file=@demo-output/source.mp4;type=video/mp4' "$api/api/video/upload" > /tmp/upload.json
+          vid=$(python -c 'import json; print(json.load(open("/tmp/upload.json"))["video_id"])')
+          curl -fsS --max-time 120 -X POST "$api/api/video/process/$vid" > /tmp/process.json
+          for i in $(seq 1 120); do
+            curl -fsS --max-time 10 "$api/api/video/status/$vid" > /tmp/status.json
+            status=$(python -c 'import json; print(json.load(open("/tmp/status.json"))["status"])')
+            if [[ "$status" == completed ]]; then break; fi
+            sleep 2
+          done
+          python -c 'import json; d=json.load(open("/tmp/status.json")); assert d["status"]=="completed" and d["return_code"]==0,d'
+          curl -fsS --max-time 30 "$api/api/video/$vid/results" > demo-output/results.json
+      - name: Render video from actual inference results
+        run: |
+          cp scripts/render_operator_demo.py demo-output/
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/demo-output:/work" --entrypoint python beach-demo /work/render_operator_demo.py /work/source.mp4 /work/results.json /work/raw.mp4 --credit '${{ matrix.credit }} / Pexels (modified)' | tee demo-output/render-summary.json
+          ffmpeg -hide_banner -loglevel error -y -i demo-output/raw.mp4 -c:v libx264 -crf 20 -pix_fmt yuv420p -movflags +faststart demo-output/Beach-Assistant-operator-demo.mp4
+          ffmpeg -hide_banner -loglevel error -y -ss 3 -i demo-output/Beach-Assistant-operator-demo.mp4 -frames:v 1 demo-output/operator-demo-still.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-swimmer-demo-${{ matrix.id }}
+          path: |
+            demo-output/Beach-Assistant-operator-demo.mp4
+            demo-output/operator-demo-still.png
+            demo-output/results.json
+            demo-output/render-summary.json
+            demo-output/health.json
+            demo-output/CREDITS.txt
+            demo-output/source-contact.jpg
+            demo-output/source-sha256.txt
+          if-no-files-found: warn
+          retention-days: 7
