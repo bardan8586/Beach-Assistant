@@ -57,6 +57,7 @@ function App() {
     showZones,
     selectedCamera,
     updateSwimmers,
+    setSwimmers,
     setIsConnected,
     toggleBoundingBoxes,
     toggleHeatmap,
@@ -79,6 +80,7 @@ function App() {
 
       if (isFrameResult || swimmers || alertsList) {
         const cam = (fr?.camera_id ?? (message as { camera_id?: string }).camera_id) || selectedCamera
+        if (cam !== selectedCamera) return
 
         if (alertsList && Array.isArray(alertsList)) {
           setAlerts((prev) => {
@@ -109,7 +111,7 @@ function App() {
             last_seen: new Date().toISOString(),
             status: 'active' as const
           }))
-          updateSwimmers(formattedSwimmers)
+          setSwimmers(formattedSwimmers)
         }
 
         // Push frame into frameResults so VideoPlayer can draw overlays (OpenCV-style view)
@@ -153,6 +155,10 @@ function App() {
     },
     autoConnect: true
   })
+
+  useEffect(() => {
+    audioAlertService.setEnabled(audioEnabled)
+  }, [audioEnabled])
 
   // Update connection status
   useEffect(() => {
@@ -213,7 +219,7 @@ function App() {
     const fetchData = async () => {
       try {
         const swimmersData = await apiService.getSwimmers(selectedCamera)
-        if (swimmersData.length > 0) {
+        if (swimmersData.length > 0 && !selectedCamera.startsWith('upload_')) {
           console.log(`📊 Fetched ${swimmersData.length} swimmers from API`)
           updateSwimmers(swimmersData)
         }
@@ -241,7 +247,7 @@ function App() {
     setAlerts([])
     setTimeline([])
     setFocusedSwimmerId(null)
-    updateSwimmers([])
+    setSwimmers([])
     setFrameResults([])
     setPlaybackMode(false)
     setUploadProgress(0)
@@ -297,7 +303,7 @@ function App() {
     setAlerts([])
     setTimeline([])
     setFocusedSwimmerId(null)
-    updateSwimmers([])
+    setSwimmers([])
     setProcessingStatus('processing')
     setProcessing(true)
 
@@ -397,7 +403,8 @@ function App() {
     setAlerts([])
     setTimeline([])
     setFocusedSwimmerId(null)
-    updateSwimmers([])
+    setSwimmers([])
+    setSelectedCamera('cam_001')
   }
 
   // Manual playback mode toggle
