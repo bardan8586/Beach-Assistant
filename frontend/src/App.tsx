@@ -37,7 +37,7 @@ function App() {
   
   // Alert management
   const [alerts, setAlerts] = useState<AlertData[]>([])
-  const [audioEnabled, setAudioEnabled] = useState(true)
+  const [audioEnabled, setAudioEnabled] = useState(false)
   
   // Focus mode
   const [focusedSwimmerId, setFocusedSwimmerId] = useState<number | null>(null)
@@ -237,6 +237,11 @@ function App() {
     }
 
     setUploadedVideo(file)
+    setVideoId(null)
+    setAlerts([])
+    setTimeline([])
+    setFocusedSwimmerId(null)
+    updateSwimmers([])
     setFrameResults([])
     setPlaybackMode(false)
     setUploadProgress(0)
@@ -261,6 +266,9 @@ function App() {
     } catch (error) {
       console.error('Error uploading video:', error)
       setProcessingStatus('error')
+      setUploadedVideo(null)
+      setVideoUrl('')
+      setVideoId(null)
       if (axios.isAxiosError(error)) {
         const ax = error
         const d = ax.response?.data?.detail
@@ -286,6 +294,10 @@ function App() {
     setPlaybackError(null)
     setPlaybackMode(false)
     setFrameResults([])
+    setAlerts([])
+    setTimeline([])
+    setFocusedSwimmerId(null)
+    updateSwimmers([])
     setProcessingStatus('processing')
     setProcessing(true)
 
@@ -298,40 +310,71 @@ function App() {
       })
       console.log('🚀 AI processing started:', processResult)
 
+      let inFlight = false
+      let consecutiveFailures = 0
+      const startedAt = Date.now()
+      const stop = () => {
+        if (statusPollRef.current) clearInterval(statusPollRef.current)
+        statusPollRef.current = null
+        setProcessing(false)
+      }
+      const fail = (message: string) => {
+        stop()
+        setProcessingStatus('error')
+        setPlaybackError(message)
+      }
       statusPollRef.current = setInterval(async () => {
+        if (inFlight) return
+        if (Date.now() - startedAt > 10 * 60 * 1000) {
+          fail('Analysis is taking too long. Try a shorter clip. The server may still be processing the previous request.')
+          return
+        }
+        inFlight = true
         try {
           const status = await videoService.getStatus(vid)
+          consecutiveFailures = 0
+          if (status.status === 'not_found') {
+            fail('The analysis session is no longer available. The free server may have restarted. Upload the clip again.')
+            return
+          }
           if (status.status === 'completed') {
-            if (statusPollRef.current) {
-              clearInterval(statusPollRef.current)
-              statusPollRef.current = null
+            stop()
+            if (status.return_code !== undefined && status.return_code !== 0) {
+              fail('Analysis failed. Try a short MP4 clip; if the issue continues, check server logs.')
+              return
             }
             setProcessingStatus('completed')
-            setProcessing(false)
-            setPlaybackError(null)
-            if (status.return_code !== undefined && status.return_code !== 0) {
-              setPlaybackError(
-                `Processing failed (exit code ${status.return_code}). Check backend logs. If you see "No module named 'torch'" or "ultralytics", run: cd ai && python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt`
-              )
-            } else {
-              try {
-                const results = await playbackService.loadFrameResults(vid)
-                setFrameResults(results)
-                setPlaybackMode(true)
-              } catch {
-                setPlaybackError('Processing finished but results could not be loaded. Use "Load results" to retry.')
+            try {
+              const results = await playbackService.loadFrameResults(vid)
+              if (!results.length) {
+                setPlaybackError('Analysis returned no frames. Try a shorter or different clip.')
+                return
               }
+              setFrameResults(results)
+              setPlaybackMode(true)
+            } catch {
+              setPlaybackError('Processing finished but results could not be loaded. Use "Load saved results" to retry.')
             }
           }
         } catch (error) {
           console.error('Status check error:', error)
+          consecutiveFailures += 1
+          if (consecutiveFailures >= 5) {
+            fail('Lost connection to the analysis server. Try loading results later or uploading again.')
+          }
+        } finally {
+          inFlight = false
         }
       }, 2000)
     } catch (error) {
       console.error('Error starting processing:', error)
       setProcessingStatus('error')
       setProcessing(false)
-      setPlaybackError('Failed to start AI processing. Check backend is running and see browser console.')
+      if (axios.isAxiosError(error) && error.response?.status === 429) {
+        setPlaybackError('The free analysis server is busy. Try again when the current job finishes.')
+      } else {
+        setPlaybackError('Could not start analysis. The free server may be waking up. Try again.')
+      }
     }
   }
   
@@ -352,6 +395,9 @@ function App() {
     setUploadProgress(0)
     setPlaybackError(null)
     setAlerts([])
+    setTimeline([])
+    setFocusedSwimmerId(null)
+    updateSwimmers([])
   }
 
   // Manual playback mode toggle
