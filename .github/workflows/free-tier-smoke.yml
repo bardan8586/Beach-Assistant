@@ -30,7 +30,7 @@ jobs:
             -p 127.0.0.1:10000:10000 beach-assistant-smoke
           trap 'docker logs --tail 200 beach-smoke || true; docker rm -f beach-smoke || true' EXIT
           api=http://127.0.0.1:10000
-          curl -fsS --retry 30 --retry-connrefused --retry-delay 2 --max-time 5 "$api/health" | tee /tmp/health.json
+          curl -fsS --retry 30 --retry-all-errors --retry-connrefused --retry-delay 2 --max-time 5 "$api/health" | tee /tmp/health.json
           python -c 'import json; d=json.load(open("/tmp/health.json")); assert d["status"] in ("healthy", "degraded"); assert d["model"] == "yolov8n.onnx"'
           # Synthetic blank clip only; never upload private footage or claim accuracy.
           docker exec beach-smoke python -c 'import cv2,numpy as np; w=cv2.VideoWriter("/tmp/smoke.mp4",cv2.VideoWriter_fourcc(*"mp4v"),8,(320,240)); assert w.isOpened(); [w.write(np.zeros((240,320,3),dtype=np.uint8)) for _ in range(12)]; w.release()'
